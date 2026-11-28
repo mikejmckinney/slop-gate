@@ -54,7 +54,50 @@ CATEGORIES = {
         "Wrong number of items versus the spec; regular parts that change shape or count; cloned details."
     ),
     "attribute-leak": "One subject inheriting another subject's colors, clothing, or gear.",
+    "invented-details": (
+        "Convincing but wrong real-world details: a landmark, uniform, insignia, instrument, or diagram "
+        "drawn differently from the real thing the spec names."
+    ),
     "spec-mismatch": "Anything else the image does differently from the spec it was generated from.",
+}
+
+# The "generic or overprocessed look" rows of the imagegen antipattern table.
+# They are weaker cues and often deliberate, so a finding in one of these is
+# always advisory, whatever the model called it (parse() enforces that).
+LOOK = {
+    "waxy-skin": "Skin or surfaces smoothed to wax where the intended realism needs variation.",
+    "one-finish": "Cloth, rubber, stone, and metal sharing one glossy highlight.",
+    "detail-soup": "Texture that resolves into meaningless grooves, ornaments, or tangled marks.",
+    "cinematic-default": "Rim light, fog, sparks, bloom, or shallow focus the spec did not ask for.",
+    "oversaturated": "Competing bright colors, crushed shadows, glow everywhere.",
+    "no-focal-point": (
+        "Background as sharp and contrasty as the subject, or smeared; nowhere for the eye to rest."
+    ),
+    "dead-center": (
+        "Subject centered and symmetric, facing camera, nothing cropped, with no reason in the spec."
+    ),
+    "no-empty-space": "Poster or UI art filled edge to edge, with competing type and styles.",
+    "mixed-medium": "Painterly areas meeting photographic or plastic ones with no design reason.",
+    "style-average": "The glossy, semi-realistic house look where the spec names a medium or style.",
+    "same-faces": "A cast with near-identical features, proportions, expressions, or silhouettes.",
+    "empty-staging": (
+        "A polished subject posing with nothing happening; eyes on nothing; blank faces in a busy scene."
+    ),
+}
+
+# The "consistency between images" rows: these need more than one image, so
+# they are judged on a set (review_set), never on a single image.
+CONSISTENCY = {
+    "identity-drift": (
+        "A character or object whose face, costume, proportions, or signature features change between images."
+    ),
+    "view-mismatch": (
+        "Front, side, and back views that describe different objects: parts move, resize, or reattach."
+    ),
+    "frame-flicker": (
+        "Features, accessories, or shading that change between animation frames independently of the motion."
+    ),
+    "pixel-drift": "Pixel art whose grid size, palette, or outline weight changes between images of one set.",
 }
 
 RUBRIC = """You review generated game art for production defects before it ships.
@@ -65,6 +108,11 @@ style are deliberate when the spec asks for them; they are not defects.
 
 Categories (use these ids):
 {categories}
+
+Look (use these ids too, always with severity "advisory"): a generic or
+overprocessed look. These are often deliberate. Report one only when the spec
+does not ask for it and you can point to where it shows.
+{look}
 
 Severity:
 - "blocking": a reviewer would reject the asset for it (wrong finger count, text
@@ -82,7 +130,8 @@ with no defects gets {{"findings": [], "verdict": "pass"}}."""
 
 def rubric() -> str:
     cats = "\n".join(f"- {k}: {v}" for k, v in CATEGORIES.items())
-    return RUBRIC.format(categories=cats)
+    look = "\n".join(f"- {k}: {v}" for k, v in LOOK.items())
+    return RUBRIC.format(categories=cats, look=look)
 
 
 def encode_image(path: str, max_side: int = 1024) -> str:
@@ -105,8 +154,11 @@ def parse(text: str) -> dict:
     if not isinstance(findings, list):
         raise ValueError("reply has no findings list")
     for f in findings:
-        if f.get("category") not in CATEGORIES or f.get("severity") not in ("blocking", "advisory"):
+        known = CATEGORIES.keys() | LOOK.keys()
+        if f.get("category") not in known or f.get("severity") not in ("blocking", "advisory"):
             raise ValueError(f"bad finding: {f}")
+        if f["category"] in LOOK:
+            f["severity"] = "advisory"
     data["verdict"] = "fail" if any(f["severity"] == "blocking" for f in findings) else "pass"
     return data
 
@@ -151,6 +203,200 @@ def review(model: str, image_path: str, spec: str, timeout: int = 180) -> dict:
     except (ValueError, json.JSONDecodeError) as exc:
         result.update({"findings": [], "verdict": "invalid", "error": str(exc)})
     return result
+
+
+# ------------------------------------------------------------------ sets
+
+SET_RUBRIC = """You review a set of generated game-art images that are meant to show the same
+thing: one character or object across scenes, views, or animation frames. The
+images are numbered in the order given. Report only differences you can point
+to in two named images. A change the spec asks for (a pose, an expression, a
+different scene) is not a defect.
+
+Categories (use these ids):
+{categories}
+
+Severity:
+- "blocking": a reviewer would send the set back (a visor that becomes two eyes,
+  a backpack mount that moves between views).
+- "advisory": real but minor, or you are less than sure.
+
+Reply with JSON only, no prose before or after:
+{{"findings": [{{"category": "<id>", "severity": "blocking|advisory",
+"images": [<number>, <number>], "evidence": "<what differs, one sentence>"}}],
+"verdict": "pass|fail"}}
+"verdict" is "fail" if and only if at least one finding is blocking. A
+consistent set gets {{"findings": [], "verdict": "pass"}}."""
+
+MAX_SET_IMAGES = 8
+DEFAULT_MAX_SETS = 5
+
+
+def set_rubric() -> str:
+    return SET_RUBRIC.format(categories="\n".join(f"- {k}: {v}" for k, v in CONSISTENCY.items()))
+
+
+def parse_set(text: str, count: int) -> dict:
+    """Findings for a set of `count` images; each must name two or more of them."""
+    text = re.sub(r"^```(?:json)?|```$", "", text.strip(), flags=re.MULTILINE).strip()
+    start, end = text.find("{"), text.rfind("}")
+    if start < 0 or end < start:
+        raise ValueError("no JSON object in reply")
+    data = json.loads(text[start : end + 1])
+    findings = data.get("findings")
+    if not isinstance(findings, list):
+        raise ValueError("reply has no findings list")
+    for f in findings:
+        imgs = f.get("images")
+        ok = (
+            isinstance(imgs, list)
+            and len(set(imgs)) >= 2
+            and all(isinstance(i, int) and not isinstance(i, bool) and 1 <= i <= count for i in imgs)
+        )
+        if (
+            f.get("category") not in CONSISTENCY
+            or f.get("severity") not in ("blocking", "advisory")
+            or not ok
+        ):
+            raise ValueError(f"bad finding: {f}")
+    data["verdict"] = "fail" if any(f["severity"] == "blocking" for f in findings) else "pass"
+    return data
+
+
+def review_set(model: str, image_paths: list[str], spec: str, timeout: int = 240) -> dict:
+    """One call with every image of a set. Same result shape as review()."""
+    content = [
+        {
+            "type": "text",
+            "text": f"Spec the set was generated from:\n{spec}\n\n"
+            f"{len(image_paths)} images follow, numbered from 1.",
+        }
+    ]
+    for n, path in enumerate(image_paths, 1):
+        content.append({"type": "text", "text": f"Image {n}:"})
+        content.append({"type": "image_url", "image_url": {"url": encode_image(path)}})
+    body = {
+        "model": model,
+        "temperature": 0,
+        "max_tokens": 4000,
+        "messages": [{"role": "system", "content": set_rubric()}, {"role": "user", "content": content}],
+    }
+    req = urllib.request.Request(
+        API,
+        data=json.dumps(body).encode(),
+        headers={
+            "Authorization": f"Bearer {os.environ['OPENROUTER_API_KEY']}",
+            "Content-Type": "application/json",
+        },
+    )
+    t0 = time.time()
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            data = json.load(r)
+    except urllib.error.HTTPError as exc:
+        raise RuntimeError(f"{model}: HTTP {exc.code} {exc.read()[:300]!r}") from exc
+    text = (data["choices"][0]["message"].get("content") or "").strip()
+    result = {
+        "seconds": round(time.time() - t0, 1),
+        "cost": (data.get("usage") or {}).get("cost"),
+        "raw": text,
+        "error": None,
+    }
+    try:
+        result.update(parse_set(text, len(image_paths)))
+    except (ValueError, json.JSONDecodeError) as exc:
+        result.update({"findings": [], "verdict": "invalid", "error": str(exc)})
+    return result
+
+
+def group_sets(
+    images: list[tuple[str, str, str]], set_of: dict[str, str]
+) -> dict[str, list[tuple[str, str, str]]]:
+    """Changed images by the manifest `set` their rule names. A set needs two or more."""
+    groups: dict[str, list[tuple[str, str, str]]] = {}
+    for item in images:
+        name = set_of.get(item[0])
+        if name:
+            groups.setdefault(name, []).append(item)
+    return {name: items for name, items in groups.items() if len(items) >= 2}
+
+
+def run_sets(
+    repo, groups: dict[str, list[tuple[str, str, str]]], models: list[str], review_fn=None
+) -> list[dict]:
+    """Review each set with every model. The first MAX_SET_IMAGES images of a set are sent."""
+    review_fn = review_fn or review_set
+    out = []
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        jobs = {}
+        for name, items in groups.items():
+            sent = items[:MAX_SET_IMAGES]
+            for m in models:
+                jobs[(name, m)] = pool.submit(
+                    review_fn, m, [str(Path(repo) / rel) for rel, _, _ in sent], sent[0][1]
+                )
+        for name, items in groups.items():
+            sent = [rel for rel, _, _ in items[:MAX_SET_IMAGES]]
+            rows, errors, cost = [], [], 0.0
+            for m in models:
+                try:
+                    r = jobs[(name, m)].result()
+                except Exception as exc:  # noqa: BLE001 - one model's outage is reported, not fatal
+                    errors.append(f"{m}: {exc}")
+                    continue
+                if r.get("error"):
+                    errors.append(f"{m}: {r['error']}")
+                    continue
+                cost += r.get("cost") or 0
+                rows += [{**f, "model": m} for f in r["findings"]]
+            out.append(
+                {
+                    "set": name,
+                    "images": sent,
+                    "left_out": len(items) - len(sent),
+                    "rows": rows,
+                    "errors": errors,
+                    "cost": cost,
+                }
+            )
+    return out
+
+
+def report_sets(results: list[dict], models: list[str], skipped: int) -> str:
+    if not results:
+        return ""
+    cost = sum(r["cost"] for r in results)
+    lines = [
+        "## slop-judge: consistency across a set (advisory)",
+        "",
+        f"Compared {len(results)} set(s) of changed images with "
+        f"{', '.join(f'`{_short(m)}`' for m in models)}. "
+        f"Cost ${cost:.3f}."
+        + (f" {skipped} more set(s) were skipped by the `max_sets` limit." if skipped else ""),
+    ]
+    for r in results:
+        lines += ["", f"### set `{r['set']}`", ""]
+        lines += [f"{n}. `{rel}`" for n, rel in enumerate(r["images"], 1)]
+        if r["left_out"]:
+            lines.append(
+                f"\n_{r['left_out']} more image(s) in this set were not sent "
+                f"(at most {MAX_SET_IMAGES} per set)._"
+            )
+        if r["rows"]:
+            lines += ["", "| | Category | Images | Raised by | What differs |", "|---|---|---|---|---|"]
+            order = {"blocking": 0, "advisory": 1}
+            for row in sorted(r["rows"], key=lambda x: order[x["severity"]]):
+                icon = "🔶" if row["severity"] == "blocking" else "▫️"
+                text = str(row.get("evidence", "")).replace("|", "\\|").replace("\n", " ")
+                lines.append(
+                    f"| {icon} | `{row['category']}` | {', '.join(map(str, row['images']))} "
+                    f"| {_short(row['model'])} | {text} |"
+                )
+        elif not r["errors"]:
+            lines.append("\nNo differences found.")
+        for e in r["errors"]:
+            lines.append(f"\n⚠️ Review failed: {e[:300]}")
+    return "\n".join(lines) + "\n"
 
 
 # ------------------------------------------------------------------ PR job

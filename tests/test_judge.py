@@ -1,6 +1,18 @@
+import json
 import unittest
 
-from slopgate.judge import CATEGORIES, parse, rubric
+from slopgate.judge import (
+    CATEGORIES,
+    CONSISTENCY,
+    LOOK,
+    group_sets,
+    parse,
+    parse_set,
+    report_sets,
+    rubric,
+    run_sets,
+    set_rubric,
+)
 
 
 class ParseTests(unittest.TestCase):
@@ -26,6 +38,93 @@ class ParseTests(unittest.TestCase):
         text = rubric()
         for key in CATEGORIES:
             self.assertIn(f"- {key}:", text)
+
+    def test_rubric_lists_every_look_row_and_no_consistency_row(self):
+        text = rubric()
+        for key in LOOK:
+            self.assertIn(f"- {key}:", text)
+        # One image can't show a difference between images.
+        for key in CONSISTENCY:
+            self.assertNotIn(f"- {key}:", text)
+
+    def test_a_look_finding_is_always_advisory(self):
+        reply = (
+            '{"findings": [{"category": "detail-soup", "severity": "blocking", '
+            '"where": "armor", "evidence": "squiggles"}]}'
+        )
+        got = parse(reply)
+        self.assertEqual(got["findings"][0]["severity"], "advisory")
+        self.assertEqual(got["verdict"], "pass")
+
+    def test_invented_details_can_block(self):
+        reply = (
+            '{"findings": [{"category": "invented-details", "severity": "blocking", '
+            '"where": "tower", "evidence": "a spire the real tower lacks"}]}'
+        )
+        self.assertEqual(parse(reply)["verdict"], "fail")
+
+
+class SetTests(unittest.TestCase):
+    def test_set_rubric_lists_the_consistency_rows(self):
+        for key in CONSISTENCY:
+            self.assertIn(f"- {key}:", set_rubric())
+
+    def test_a_set_finding_names_two_images_that_exist(self):
+        def finding(category, images):
+            return json.dumps(
+                {
+                    "findings": [
+                        {"category": category, "severity": "blocking", "images": images, "evidence": "x"}
+                    ]
+                }
+            )
+
+        self.assertEqual(parse_set(finding("identity-drift", [1, 3]), 3)["verdict"], "fail")
+        for bad in (
+            finding("identity-drift", [1]),
+            finding("identity-drift", [1, 4]),
+            finding("lettering", [1, 2]),
+        ):
+            with self.assertRaises(ValueError):
+                parse_set(bad, 3)
+
+    def test_only_sets_with_two_changed_images_are_compared(self):
+        images = [
+            ("a/1.png", "s", "manifest"),
+            ("a/2.png", "s", "manifest"),
+            ("b/1.png", "s", "manifest"),
+            ("c.png", "s", "none"),
+        ]
+        groups = group_sets(images, {"a/1.png": "robot", "a/2.png": "robot", "b/1.png": "ninja"})
+        self.assertEqual(list(groups), ["robot"])
+        self.assertEqual([i[0] for i in groups["robot"]], ["a/1.png", "a/2.png"])
+
+    def test_set_results_and_failures_are_reported(self):
+        groups = {"robot": [("a/1.png", "spec", "manifest"), ("a/2.png", "spec", "manifest")]}
+
+        def fake(model, paths, spec):
+            if model == "m/down":
+                raise RuntimeError("HTTP 503")
+            return {
+                "findings": [
+                    {
+                        "category": "identity-drift",
+                        "severity": "blocking",
+                        "images": [1, 2],
+                        "evidence": "visor | changes",
+                    }
+                ],
+                "cost": 0.01,
+                "error": None,
+            }
+
+        results = run_sets("/repo", groups, ["m/up", "m/down"], review_fn=fake)
+        self.assertEqual(results[0]["images"], ["a/1.png", "a/2.png"])
+        text = report_sets(results, ["m/up", "m/down"], 0)
+        self.assertIn("set `robot`", text)
+        self.assertIn("`identity-drift` | 1, 2 | up |", text)
+        self.assertIn("Review failed: m/down", text)
+        self.assertEqual(report_sets([], ["m/up"], 0), "")
 
 
 class PrJobTests(unittest.TestCase):

@@ -472,6 +472,14 @@ re-runs the review on the images the PR changed and updates one comment.
 - **It judges against a spec when it has one.** A `<name>.prompt.txt` file next
   to the image wins, then a `spec` on the matching media manifest rule.
   Without a spec, only contradictions inside the image are checked.
+- **A generic look is only ever a note.** Waxy skin, detail soup, default
+  cinematic lighting and the other "generic or overprocessed look" rows are
+  reported as advisory, because they are often deliberate.
+- **Sets are compared too.** Give a media manifest rule a `set` name and the
+  images it matches are also sent together, to look for a character or object
+  that changes between scenes, views, or frames. Only images the PR changed
+  are sent, at most 8 to a set and 5 sets a run (`judge.max_sets`). This part
+  has not been through a bakeoff yet.
 - **It caps cost.** At most 20 images per run by default; set `judge.max_images`
   or `judge.models` in `.slop-gate.yml` to change that.
 - **Fork PRs are skipped**, because GitHub doesn't give them repository secrets.
