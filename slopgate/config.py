@@ -78,9 +78,14 @@ def load(repo: Path) -> Config:
         cfg.biome_config = repo / code["biome_config"]
     cfg.media = data.get("media") or {}
     cfg.judge = data.get("judge") or {}
-    unknown_judge = set(cfg.judge) - {"models", "max_images", "audio_models", "transcribe_model", "max_audio"}
+    judge_keys = {"models", "max_images", "max_sets", "audio_models", "transcribe_model", "max_audio"}
+    unknown_judge = set(cfg.judge) - judge_keys
     if unknown_judge:
         raise ValueError(f"{CONFIG_NAME}: unknown judge keys {sorted(unknown_judge)}")
+    for key in ("max_images", "max_sets"):
+        value = cfg.judge.get(key)
+        if value is not None and (isinstance(value, bool) or not isinstance(value, int) or value < 0):
+            raise ValueError(f"{CONFIG_NAME}: judge.{key} must be a whole number, 0 or more")
     for name, level in [("commit_trailers", cfg.commit_trailers), ("code.ruff_format", cfg.ruff_format)]:
         if level not in ("error", "warning", "off"):
             raise ValueError(f"{CONFIG_NAME}: {name} must be error, warning, or off (got {level!r})")

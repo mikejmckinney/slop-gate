@@ -62,7 +62,9 @@ AUDIO_KEYS = {
     "max_duration_s",
     "min_loudness_range_lu",
 }
-COMMON_KEYS = {"glob", "skip", "max_file_mb", "note", "spec"}
+# `set`: a name shared by images meant to show the same thing; slop-judge compares
+# the changed ones with each other (judge.review_set).
+COMMON_KEYS = {"glob", "skip", "max_file_mb", "note", "spec", "set"}
 
 
 def rules_for(path: str, media_cfg: dict) -> dict:

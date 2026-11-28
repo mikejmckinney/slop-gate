@@ -58,6 +58,7 @@ media:
 judge:
   models: [anthropic/claude-opus-5.5, google/gemini-4-argon]
   max_images: 20
+  max_sets: 5 # sets of images compared with each other (a media rule's `set` name)
   audio_models: [google/gemini-3.1-pro-preview, google/gemini-4-argon]
   transcribe_model: thinkingmachines/inkling
   max_audio: 10

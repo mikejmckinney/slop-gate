@@ -88,6 +88,7 @@ def run_judge(args: argparse.Namespace) -> int:
         else cfg.judge.get("max_images", judge.DEFAULT_MAX_IMAGES)
     )
     images, audio = [], []
+    set_of: dict[str, str] = {}
     for rel in sorted(changed):
         ext = PurePosixPath(rel).suffix.lower()
         if ext not in media.IMAGE_EXTS | media.AUDIO_EXTS or cfg.excluded(rel) or not repo_file(repo, rel):
@@ -98,6 +99,8 @@ def run_judge(args: argparse.Namespace) -> int:
         if ext in media.IMAGE_EXTS:
             spec, source = judge.find_spec(repo, rel, rule)
             images.append((rel, spec, source))
+            if rule.get("set"):
+                set_of[rel] = str(rule["set"])
         else:
             audio.append((rel, listen.find_brief(repo, rel, rule)))
 
@@ -105,6 +108,14 @@ def run_judge(args: argparse.Namespace) -> int:
     if images or not audio:
         skipped = max(0, len(images) - limit)
         parts.append(judge.report(judge.run(repo, images[:limit], models), models, skipped))
+        # Images whose manifest rule names a `set` are also compared with each other.
+        # Only images inside the `max_images` budget are sent, so a limit of 0 sends nothing.
+        groups = judge.group_sets(images[:limit], set_of)
+        max_sets = cfg.judge.get("max_sets", judge.DEFAULT_MAX_SETS)
+        kept = dict(list(groups.items())[:max_sets])
+        sets_text = judge.report_sets(judge.run_sets(repo, kept, models), models, len(groups) - len(kept))
+        if sets_text:
+            parts.append(sets_text)
     if audio:
         audio_models = cfg.judge.get("audio_models", listen.DEFAULT_MODELS)
         max_audio = cfg.judge.get("max_audio", listen.DEFAULT_MAX_AUDIO)
