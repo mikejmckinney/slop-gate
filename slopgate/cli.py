@@ -109,7 +109,8 @@ def run_judge(args: argparse.Namespace) -> int:
         skipped = max(0, len(images) - limit)
         parts.append(judge.report(judge.run(repo, images[:limit], models), models, skipped))
         # Images whose manifest rule names a `set` are also compared with each other.
-        groups = judge.group_sets(images, set_of)
+        # Only images inside the `max_images` budget are sent, so a limit of 0 sends nothing.
+        groups = judge.group_sets(images[:limit], set_of)
         max_sets = cfg.judge.get("max_sets", judge.DEFAULT_MAX_SETS)
         kept = dict(list(groups.items())[:max_sets])
         sets_text = judge.report_sets(judge.run_sets(repo, kept, models), models, len(groups) - len(kept))

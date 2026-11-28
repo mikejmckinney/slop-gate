@@ -143,42 +143,44 @@ def encode_image(path: str, max_side: int = 1024) -> str:
     return "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode()
 
 
-def parse(text: str) -> dict:
-    """Pull the JSON object out of a reply; raise ValueError when there is none."""
+def _extract_json(text: str) -> dict:
+    """The JSON object in a reply, with its findings list; ValueError when there is none."""
     text = re.sub(r"^```(?:json)?|```$", "", text.strip(), flags=re.MULTILINE).strip()
     start, end = text.find("{"), text.rfind("}")
     if start < 0 or end < start:
         raise ValueError("no JSON object in reply")
     data = json.loads(text[start : end + 1])
-    findings = data.get("findings")
-    if not isinstance(findings, list):
+    if not isinstance(data.get("findings"), list):
         raise ValueError("reply has no findings list")
-    for f in findings:
-        known = CATEGORIES.keys() | LOOK.keys()
-        if f.get("category") not in known or f.get("severity") not in ("blocking", "advisory"):
-            raise ValueError(f"bad finding: {f}")
-        if f["category"] in LOOK:
-            f["severity"] = "advisory"
-    data["verdict"] = "fail" if any(f["severity"] == "blocking" for f in findings) else "pass"
     return data
 
 
-def review(model: str, image_path: str, spec: str, timeout: int = 180) -> dict:
-    """One review call. Returns parsed findings plus cost, latency, and raw text."""
+def _verdict(data: dict) -> dict:
+    data["verdict"] = "fail" if any(f["severity"] == "blocking" for f in data["findings"]) else "pass"
+    return data
+
+
+SINGLE_IMAGE_IDS = CATEGORIES.keys() | LOOK.keys()
+
+
+def parse(text: str) -> dict:
+    """Pull the JSON object out of a reply; raise ValueError when there is none."""
+    data = _extract_json(text)
+    for f in data["findings"]:
+        if f.get("category") not in SINGLE_IMAGE_IDS or f.get("severity") not in ("blocking", "advisory"):
+            raise ValueError(f"bad finding: {f}")
+        if f["category"] in LOOK:
+            f["severity"] = "advisory"
+    return _verdict(data)
+
+
+def _call(model: str, system: str, content: list, parser, timeout: int) -> dict:
+    """One chat call. Returns the parsed findings plus cost, latency, and raw text."""
     body = {
         "model": model,
         "temperature": 0,
         "max_tokens": 4000,
-        "messages": [
-            {"role": "system", "content": rubric()},
-            {
-                "role": "user",
-                "content": [
-                    {"type": "text", "text": f"Spec the image was generated from:\n{spec}"},
-                    {"type": "image_url", "image_url": {"url": encode_image(image_path)}},
-                ],
-            },
-        ],
+        "messages": [{"role": "system", "content": system}, {"role": "user", "content": content}],
     }
     req = urllib.request.Request(
         API,
@@ -199,10 +201,19 @@ def review(model: str, image_path: str, spec: str, timeout: int = 180) -> dict:
     usage = data.get("usage") or {}
     result = {"seconds": round(seconds, 1), "cost": usage.get("cost"), "raw": text, "error": None}
     try:
-        result.update(parse(text))
+        result.update(parser(text))
     except (ValueError, json.JSONDecodeError) as exc:
         result.update({"findings": [], "verdict": "invalid", "error": str(exc)})
     return result
+
+
+def review(model: str, image_path: str, spec: str, timeout: int = 180) -> dict:
+    """One review call. Returns parsed findings plus cost, latency, and raw text."""
+    content = [
+        {"type": "text", "text": f"Spec the image was generated from:\n{spec}"},
+        {"type": "image_url", "image_url": {"url": encode_image(image_path)}},
+    ]
+    return _call(model, rubric(), content, parse, timeout)
 
 
 # ------------------------------------------------------------------ sets
@@ -238,15 +249,8 @@ def set_rubric() -> str:
 
 def parse_set(text: str, count: int) -> dict:
     """Findings for a set of `count` images; each must name two or more of them."""
-    text = re.sub(r"^```(?:json)?|```$", "", text.strip(), flags=re.MULTILINE).strip()
-    start, end = text.find("{"), text.rfind("}")
-    if start < 0 or end < start:
-        raise ValueError("no JSON object in reply")
-    data = json.loads(text[start : end + 1])
-    findings = data.get("findings")
-    if not isinstance(findings, list):
-        raise ValueError("reply has no findings list")
-    for f in findings:
+    data = _extract_json(text)
+    for f in data["findings"]:
         imgs = f.get("images")
         ok = (
             isinstance(imgs, list)
@@ -259,54 +263,20 @@ def parse_set(text: str, count: int) -> dict:
             or not ok
         ):
             raise ValueError(f"bad finding: {f}")
-    data["verdict"] = "fail" if any(f["severity"] == "blocking" for f in findings) else "pass"
-    return data
+    return _verdict(data)
 
 
-def review_set(model: str, image_paths: list[str], spec: str, timeout: int = 240) -> dict:
-    """One call with every image of a set. Same result shape as review()."""
-    content = [
-        {
-            "type": "text",
-            "text": f"Spec the set was generated from:\n{spec}\n\n"
-            f"{len(image_paths)} images follow, numbered from 1.",
-        }
-    ]
-    for n, path in enumerate(image_paths, 1):
-        content.append({"type": "text", "text": f"Image {n}:"})
+def review_set(model: str, items: list[tuple[str, str]], timeout: int = 240) -> dict:
+    """One call with every image of a set, each beside its own spec. `items` is (path, spec).
+
+    A sidecar prompt can ask one image for a pose or expression the others don't
+    have; sent under the first image's spec alone, that would read as drift.
+    """
+    content = [{"type": "text", "text": f"{len(items)} images follow, numbered from 1, each with its spec."}]
+    for n, (path, spec) in enumerate(items, 1):
+        content.append({"type": "text", "text": f"Image {n}. Spec it was generated from:\n{spec}"})
         content.append({"type": "image_url", "image_url": {"url": encode_image(path)}})
-    body = {
-        "model": model,
-        "temperature": 0,
-        "max_tokens": 4000,
-        "messages": [{"role": "system", "content": set_rubric()}, {"role": "user", "content": content}],
-    }
-    req = urllib.request.Request(
-        API,
-        data=json.dumps(body).encode(),
-        headers={
-            "Authorization": f"Bearer {os.environ['OPENROUTER_API_KEY']}",
-            "Content-Type": "application/json",
-        },
-    )
-    t0 = time.time()
-    try:
-        with urllib.request.urlopen(req, timeout=timeout) as r:
-            data = json.load(r)
-    except urllib.error.HTTPError as exc:
-        raise RuntimeError(f"{model}: HTTP {exc.code} {exc.read()[:300]!r}") from exc
-    text = (data["choices"][0]["message"].get("content") or "").strip()
-    result = {
-        "seconds": round(time.time() - t0, 1),
-        "cost": (data.get("usage") or {}).get("cost"),
-        "raw": text,
-        "error": None,
-    }
-    try:
-        result.update(parse_set(text, len(image_paths)))
-    except (ValueError, json.JSONDecodeError) as exc:
-        result.update({"findings": [], "verdict": "invalid", "error": str(exc)})
-    return result
+    return _call(model, set_rubric(), content, lambda text: parse_set(text, len(items)), timeout)
 
 
 def group_sets(
@@ -332,9 +302,8 @@ def run_sets(
         for name, items in groups.items():
             sent = items[:MAX_SET_IMAGES]
             for m in models:
-                jobs[(name, m)] = pool.submit(
-                    review_fn, m, [str(Path(repo) / rel) for rel, _, _ in sent], sent[0][1]
-                )
+                paired = [(str(Path(repo) / rel), spec) for rel, spec, _ in sent]
+                jobs[(name, m)] = pool.submit(review_fn, m, paired)
         for name, items in groups.items():
             sent = [rel for rel, _, _ in items[:MAX_SET_IMAGES]]
             rows, errors, cost = [], [], 0.0

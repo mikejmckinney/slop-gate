@@ -477,9 +477,11 @@ re-runs the review on the images the PR changed and updates one comment.
   reported as advisory, because they are often deliberate.
 - **Sets are compared too.** Give a media manifest rule a `set` name and the
   images it matches are also sent together, to look for a character or object
-  that changes between scenes, views, or frames. Only images the PR changed
-  are sent, at most 8 to a set and 5 sets a run (`judge.max_sets`). This part
-  has not been through a bakeoff yet.
+  that changes between scenes, views, or frames, each beside its own spec.
+  Only images inside the `max_images` budget are sent (a limit of 0 sends
+  none), at most 8 to a set and 5 sets a run (`judge.max_sets`). An image in a
+  set is sent twice: once alone and once with its set. This part has not been
+  through a bakeoff yet.
 - **It caps cost.** At most 20 images per run by default; set `judge.max_images`
   or `judge.models` in `.slop-gate.yml` to change that.
 - **Fork PRs are skipped**, because GitHub doesn't give them repository secrets.
