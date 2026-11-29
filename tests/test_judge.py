@@ -183,7 +183,19 @@ class PrJobTests(unittest.TestCase):
     def test_judge_limits_must_be_whole_numbers(self):
         from slopgate.config import load
 
-        for bad in ("max_sets: -1", "max_sets: many", "max_images: 1.5", "max_images: true"):
+        for bad in (
+            "max_sets: -1",
+            "max_sets: many",
+            "max_images: 1.5",
+            "max_images: true",
+            "max_cells: -2",
+            # A key with nothing after it is None in YAML, not the default.
+            "max_cells:",
+            "max_images:",
+            "max_sets:",
+            "max_audio:",
+            "max_audio: lots",
+        ):
             (self.repo / ".slop-gate.yml").write_text(f"judge:\n  {bad}\n")
             with self.assertRaises(ValueError, msg=bad):
                 load(self.repo)
@@ -402,6 +414,68 @@ class SheetTests(_RepoCase):
         # Files in path order are 1, 2, 3, sheet: a budget of 3 files leaves the sheet out.
         singles, _ = self.judge("--max-images", "3")
         self.assertEqual(len([p for p in singles if "sheet-" in p]), 0)
+
+    def test_an_empty_budget_stops_the_run_before_any_call(self):
+        from slopgate.cli import main
+
+        for key in ("max_cells", "max_images", "max_sets"):
+            path = self.repo / ".slop-gate.yml"
+            before = path.read_text()
+            path.write_text(before + f"judge:\n  {key}:\n")
+            import io
+            import os
+            import unittest.mock
+            from contextlib import redirect_stderr
+
+            called = []
+            argv = [
+                "judge",
+                "--repo",
+                str(self.repo),
+                "--base",
+                "HEAD~1",
+                "--head",
+                "HEAD",
+                "--models",
+                "m/a",
+            ]
+            with (
+                unittest.mock.patch.dict(os.environ, {"OPENROUTER_API_KEY": "x"}),
+                unittest.mock.patch("slopgate.judge.review", lambda *a, _c=called, **k: _c.append(a)),
+                redirect_stderr(io.StringIO()) as err,
+            ):
+                self.assertEqual(main(argv), 2, key)
+            self.assertEqual(called, [], key)
+            self.assertIn(f"judge.{key} must be a whole number", err.getvalue())
+            path.write_text(before)
+
+    def test_zero_cells_is_a_valid_budget_that_sends_no_cell(self):
+        with (self.repo / ".slop-gate.yml").open("a") as f:
+            f.write("judge:\n  max_cells: 0\n")
+        singles, _ = self.judge()
+        self.assertEqual(sorted(p.rsplit("/", 1)[-1] for p in singles), ["1.png", "2.png", "3.png"])
+
+    def test_a_blank_band_inside_a_drawing_is_not_taken_for_a_gutter(self):
+        import tempfile
+
+        from PIL import Image, ImageDraw
+
+        from slopgate.judge import split_sheet
+
+        with tempfile.TemporaryDirectory() as tmp:
+            # Two rows of drawings 6px apart; inside each drawing a 30px blank band above a caption.
+            im = Image.new("RGB", (200, 246), "white")
+            draw = ImageDraw.Draw(im)
+            for top in (0, 126):
+                draw.rectangle([10, top + 4, 190, top + 60], fill="black")
+                draw.rectangle([60, top + 92, 140, top + 116], fill="black")
+            im.save(f"{tmp}/captioned.png")
+            heights = []
+            for f in split_sheet(f"{tmp}/captioned.png", 1, 2, tmp):
+                with Image.open(f) as cell:
+                    heights.append(cell.height)
+        # Cut at the middle, so each cell holds a drawing and its caption (about 113px), not 60 and 180.
+        self.assertTrue(all(100 <= h <= 125 for h in heights), heights)
 
     def test_a_malformed_sheet_rule_fails_loudly(self):
         from slopgate.media import rules_for

@@ -498,7 +498,10 @@ re-runs the review on the images the PR changed and updates one comment.
   parts.
 - **It caps cost.** At most 20 images per run by default; set `judge.max_images`,
   `judge.models` or `judge.reasoning_effort` (`none` to `xhigh`, default
-  `high`) in `.slop-gate.yml` to change that.
+  `high`) in `.slop-gate.yml` to change that. With the defaults a run sends at
+  most 20 images and 60 sheet cells to two models: about $6 and about 8
+  minutes at the call times and costs of the stamp-sheet tests, which is why
+  the example job's timeout is 30 minutes.
 - **Fork PRs are skipped**, because GitHub doesn't give them repository secrets.
 
 ## Listening review (advisory)

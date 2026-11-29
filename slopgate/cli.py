@@ -123,8 +123,9 @@ def run_judge(args: argparse.Namespace) -> int:
                 items, paths = judge.sheet_cells(repo, rel, spec, source, grid, str(out_dir))
                 cells += items
                 files.update(paths)
-            results = judge.run(repo, plain + cells[:max_cells], models, files=files, effort=effort)
-        parts.append(judge.report(results, models, skipped, len(sheets), max(0, len(cells) - max_cells)))
+            sent = cells[:max_cells]
+            results = judge.run(repo, plain + sent, models, files=files, effort=effort)
+        parts.append(judge.report(results, models, skipped, len(sheets), len(sent), len(cells) - len(sent)))
         # Images whose manifest rule names a `set` are also compared with each other.
         # Only images inside the `max_images` budget are sent, so a limit of 0 sends nothing.
         groups = judge.group_sets(plain, set_of)

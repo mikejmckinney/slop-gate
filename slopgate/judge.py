@@ -16,6 +16,7 @@ import time
 import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
+from itertools import pairwise
 from pathlib import Path, PurePosixPath
 
 from PIL import Image, ImageChops
@@ -398,7 +399,8 @@ def _gutters(profile: list[float], parts: int) -> list[int]:
     """Where to cut a row or column profile (share of non-background pixels) into `parts`.
 
     The widest empty runs that don't touch an edge are the gutters. A sheet
-    without that many clear gutters is cut into equal parts.
+    without that many clear gutters, or whose widest gaps don't make a grid, is
+    cut into equal parts.
     """
     limit = max(0.004, max(profile) * 0.01) if profile else 0
     runs, start = [], None
@@ -409,10 +411,18 @@ def _gutters(profile: list[float], parts: int) -> list[int]:
             if start > 0:
                 runs.append((i - start, (start + i) // 2))
             start = None
+    equal = [round(len(profile) * k / parts) for k in range(1, parts)]
     widest = sorted(runs, reverse=True)[: parts - 1]
-    if len(widest) == parts - 1:
-        return sorted(c for _, c in widest)
-    return [round(len(profile) * k / parts) for k in range(1, parts)]
+    if len(widest) != parts - 1:
+        return equal
+    cuts = sorted(c for _, c in widest)
+    # A blank band inside a drawing (above a caption, say) can be wider than a real
+    # gutter. Cuts that leave a part far from its even share are not a grid.
+    share = len(profile) / parts
+    edges = [0, *cuts, len(profile)]
+    if any(not 0.5 * share <= b - a <= 1.5 * share for a, b in pairwise(edges)):
+        return equal
+    return cuts
 
 
 def split_sheet(path: str, cols: int, rows: int, out_dir: str) -> list[str]:
@@ -578,7 +588,12 @@ MARKER = "<!-- slop-judge-report -->"
 
 
 def report(
-    results: list[dict], models: list[str], skipped: int, sheets: int = 0, skipped_cells: int = 0
+    results: list[dict],
+    models: list[str],
+    skipped: int,
+    sheets: int = 0,
+    cells: int = 0,
+    skipped_cells: int = 0,
 ) -> str:
     marker = MARKER
     flagged = [r for r in results if any(row["severity"] == "blocking" for row in r["rows"])]
@@ -592,7 +607,6 @@ def report(
         + (f" {skipped} more image(s) were skipped by the `max_images` limit." if skipped else ""),
     ]
     if sheets:
-        cells = len([r for r in results if "#r" in r["path"]])
         lines[-1] += (
             f" {cells} of them are cells cut from {sheets} sheet(s); a sheet is reviewed one cell at a time."
             + (

@@ -93,10 +93,14 @@ def load(repo: Path) -> Config:
     unknown_judge = set(cfg.judge) - judge_keys
     if unknown_judge:
         raise ValueError(f"{CONFIG_NAME}: unknown judge keys {sorted(unknown_judge)}")
-    for key in ("max_images", "max_sets", "max_cells"):
-        value = cfg.judge.get(key)
-        if value is not None and (isinstance(value, bool) or not isinstance(value, int) or value < 0):
-            raise ValueError(f"{CONFIG_NAME}: judge.{key} must be a whole number, 0 or more")
+    # A budget left empty in YAML is None, which would slice as "no limit" and then
+    # fail in the report after the calls were paid for. A key that is there needs a number.
+    for key in ("max_images", "max_sets", "max_cells", "max_audio"):
+        if key not in cfg.judge:
+            continue
+        value = cfg.judge[key]
+        if isinstance(value, bool) or not isinstance(value, int) or value < 0:
+            raise ValueError(f"{CONFIG_NAME}: judge.{key} must be a whole number, 0 or more (got {value!r})")
     effort = cfg.judge.get("reasoning_effort", "high")
     if effort not in JUDGE_EFFORTS:
         raise ValueError(f"{CONFIG_NAME}: judge.reasoning_effort must be one of {list(JUDGE_EFFORTS)}")
