@@ -1,0 +1,18 @@
+{
+ "seconds": 11.7,
+ "cost": 0.028876,
+ "raw": "{\"findings\": [{\"category\": \"lighting\", \"severity\": \"advisory\", \"where\": \"lit fuse flame above the bomb\", \"evidence\": \"The bright fuse flame casts no warm light onto the top of the black bomb, the gloves, or the jacket collar right beside it; only the cool studio light reaches them.\"}], \"verdict\": \"pass\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "lighting",
+   "severity": "advisory",
+   "where": "lit fuse flame above the bomb",
+   "evidence": "The bright fuse flame casts no warm light onto the top of the black bomb, the gloves, or the jacket collar right beside it; only the cool studio light reaches them."
+  }
+ ],
+ "verdict": "pass",
+ "model": "anthropic/claude-opus-5.5",
+ "image": "def_robot_float",
+ "run": 1
+}

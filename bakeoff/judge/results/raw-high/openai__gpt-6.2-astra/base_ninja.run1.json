@@ -1,0 +1,24 @@
+{
+ "seconds": 10.2,
+ "cost": 0.030924,
+ "raw": "{\n  \"findings\": [\n    {\n      \"category\": \"spec-mismatch\",\n      \"severity\": \"blocking\",\n      \"where\": \"Raised palm at image left and staff grip at image right\",\n      \"evidence\": \"The ninja raises his right hand and holds the staff in his left, reversing the specified hand assignments.\"\n    },\n    {\n      \"category\": \"spec-mismatch\",\n      \"severity\": \"blocking\",\n      \"where\": \"Bottom edge at the waist\",\n      \"evidence\": \"The frame cuts off the ninja at the waist, omitting his legs and feet despite the full-body requirement.\"\n    }\n  ],\n  \"verdict\": \"fail\"\n}",
+ "error": null,
+ "findings": [
+  {
+   "category": "spec-mismatch",
+   "severity": "blocking",
+   "where": "Raised palm at image left and staff grip at image right",
+   "evidence": "The ninja raises his right hand and holds the staff in his left, reversing the specified hand assignments."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "blocking",
+   "where": "Bottom edge at the waist",
+   "evidence": "The frame cuts off the ninja at the waist, omitting his legs and feet despite the full-body requirement."
+  }
+ ],
+ "verdict": "fail",
+ "model": "openai/gpt-6.2-astra",
+ "image": "base_ninja",
+ "run": 1
+}

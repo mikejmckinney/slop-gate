@@ -1,0 +1,18 @@
+{
+ "seconds": 4.9,
+ "cost": 0.030104,
+ "raw": "{\"findings\": [{\"category\": \"count-repetition\", \"severity\": \"blocking\", \"where\": \"glowing lamps, centre-left of the floor\", \"evidence\": \"There are five glowing lamps, three in the top row and two in the bottom row, instead of exactly four in a 2 by 2 grid; the top-left lamp is the extra one.\"}], \"verdict\": \"fail\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "count-repetition",
+   "severity": "blocking",
+   "where": "glowing lamps, centre-left of the floor",
+   "evidence": "There are five glowing lamps, three in the top row and two in the bottom row, instead of exactly four in a 2 by 2 grid; the top-left lamp is the extra one."
+  }
+ ],
+ "verdict": "fail",
+ "model": "anthropic/claude-fable-5.2",
+ "image": "def_lamps_count",
+ "run": 1
+}

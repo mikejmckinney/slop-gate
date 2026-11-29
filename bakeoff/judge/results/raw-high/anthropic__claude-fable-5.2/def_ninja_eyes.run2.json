@@ -1,0 +1,30 @@
+{
+ "seconds": 18.9,
+ "cost": 0.079512,
+ "raw": "{\"findings\": [{\"category\": \"spec-mismatch\", \"severity\": \"blocking\", \"where\": \"bottom edge of frame / overall framing\", \"evidence\": \"The character is cropped at the waist sash with no legs or feet visible, although the spec asks for a full-body figure.\"}, {\"category\": \"face\", \"severity\": \"blocking\", \"where\": \"eyes in the mask opening\", \"evidence\": \"The viewer-left eye is a large, round, wide-open circle with its pupil pushed to the upper side, while the other eye is a small narrowed slit looking straight ahead, so the two differ in scale and gaze.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"raised hand and staff hand\", \"evidence\": \"The raised open palm is anatomically the character's right hand (thumb toward the body, on the viewer's left) and the staff is in the character's left hand, the reverse of the spec.\"}], \"verdict\": \"fail\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "spec-mismatch",
+   "severity": "blocking",
+   "where": "bottom edge of frame / overall framing",
+   "evidence": "The character is cropped at the waist sash with no legs or feet visible, although the spec asks for a full-body figure."
+  },
+  {
+   "category": "face",
+   "severity": "blocking",
+   "where": "eyes in the mask opening",
+   "evidence": "The viewer-left eye is a large, round, wide-open circle with its pupil pushed to the upper side, while the other eye is a small narrowed slit looking straight ahead, so the two differ in scale and gaze."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "raised hand and staff hand",
+   "evidence": "The raised open palm is anatomically the character's right hand (thumb toward the body, on the viewer's left) and the staff is in the character's left hand, the reverse of the spec."
+  }
+ ],
+ "verdict": "fail",
+ "model": "anthropic/claude-fable-5.2",
+ "image": "def_ninja_eyes",
+ "run": 2
+}

@@ -1,0 +1,30 @@
+{
+ "seconds": 24.6,
+ "cost": 0.1166,
+ "raw": "{\"findings\": [{\"category\": \"lettering\", \"severity\": \"blocking\", \"where\": \"side panels of both yellow sneakers, clearest on the viewer's left shoe\", \"evidence\": \"An embossed curved checkmark shape on the side of each sneaker reads as a swoosh-style brand logo, and the spec forbids any logo.\"}, {\"category\": \"lettering\", \"severity\": \"advisory\", \"where\": \"tongue of the viewer's right sneaker\", \"evidence\": \"A small grey rectangular patch sits on the shoe tongue like a brand label tab, which the spec's no-labels constraint rules out.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"legs between the shorts hem and the socks\", \"evidence\": \"Only a short orange stub of each leg shows, with no sculpted knee, so the legs read as short pegs rather than the stout legs with recognizable knees the spec asks for.\"}], \"verdict\": \"fail\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "lettering",
+   "severity": "blocking",
+   "where": "side panels of both yellow sneakers, clearest on the viewer's left shoe",
+   "evidence": "An embossed curved checkmark shape on the side of each sneaker reads as a swoosh-style brand logo, and the spec forbids any logo."
+  },
+  {
+   "category": "lettering",
+   "severity": "advisory",
+   "where": "tongue of the viewer's right sneaker",
+   "evidence": "A small grey rectangular patch sits on the shoe tongue like a brand label tab, which the spec's no-labels constraint rules out."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "legs between the shorts hem and the socks",
+   "evidence": "Only a short orange stub of each leg shows, with no sculpted knee, so the legs read as short pegs rather than the stout legs with recognizable knees the spec asks for."
+  }
+ ],
+ "verdict": "fail",
+ "model": "anthropic/claude-fable-5.2",
+ "image": "real_pip",
+ "run": 1
+}

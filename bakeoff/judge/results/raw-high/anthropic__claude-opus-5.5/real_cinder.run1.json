@@ -1,0 +1,18 @@
+{
+ "seconds": 11.8,
+ "cost": 0.032884,
+ "raw": "{\"findings\": [{\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"horns on top of head\", \"evidence\": \"The horns rise upward and curve inward like bull horns instead of sweeping back as the spec asks.\"}], \"verdict\": \"pass\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "horns on top of head",
+   "evidence": "The horns rise upward and curve inward like bull horns instead of sweeping back as the spec asks."
+  }
+ ],
+ "verdict": "pass",
+ "model": "anthropic/claude-opus-5.5",
+ "image": "real_cinder",
+ "run": 1
+}

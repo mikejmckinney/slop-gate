@@ -1,0 +1,36 @@
+{
+ "seconds": 32.5,
+ "cost": 0.01582,
+ "raw": "{\"findings\": [{\"category\": \"face\", \"severity\": \"blocking\", \"where\": \"eyes\", \"evidence\": \"The character's right eye is drastically enlarged and bulging with a misaligned pupil compared to the squinting left eye.\"}, {\"category\": \"hands-limbs\", \"severity\": \"blocking\", \"where\": \"hand holding the staff\", \"evidence\": \"The hand gripping the staff shows five fingers wrapped around the handle in addition to the thumb.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"blocking\", \"where\": \"overall framing\", \"evidence\": \"The character is cropped at the waist rather than showing the full body.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"left and right arms\", \"evidence\": \"The character's right hand is raised and the left holds the staff, reversing the requested hands.\"}], \"verdict\": \"fail\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "face",
+   "severity": "blocking",
+   "where": "eyes",
+   "evidence": "The character's right eye is drastically enlarged and bulging with a misaligned pupil compared to the squinting left eye."
+  },
+  {
+   "category": "hands-limbs",
+   "severity": "blocking",
+   "where": "hand holding the staff",
+   "evidence": "The hand gripping the staff shows five fingers wrapped around the handle in addition to the thumb."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "blocking",
+   "where": "overall framing",
+   "evidence": "The character is cropped at the waist rather than showing the full body."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "left and right arms",
+   "evidence": "The character's right hand is raised and the left holds the staff, reversing the requested hands."
+  }
+ ],
+ "verdict": "fail",
+ "model": "google/gemini-4-argon",
+ "image": "def_ninja_eyes",
+ "run": 2
+}

@@ -1,0 +1,24 @@
+{
+ "seconds": 46.8,
+ "cost": 0.08334,
+ "raw": "{\"findings\": [{\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"hands\", \"evidence\": \"The character wears gloves with separated fingers, most visibly four digits on the character's left hand, rather than the rounded white mittens specified.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"top and bottom edges of the frame\", \"evidence\": \"The tallest ear tip and front boot sit close to the image borders rather than leaving the generous margin requested.\"}], \"verdict\": \"pass\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "hands",
+   "evidence": "The character wears gloves with separated fingers, most visibly four digits on the character's left hand, rather than the rounded white mittens specified."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "top and bottom edges of the frame",
+   "evidence": "The tallest ear tip and front boot sit close to the image borders rather than leaving the generous margin requested."
+  }
+ ],
+ "verdict": "pass",
+ "model": "google/gemini-4-neon",
+ "image": "real_mochi",
+ "run": 1
+}

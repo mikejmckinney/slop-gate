@@ -1,0 +1,18 @@
+{
+ "seconds": 9.8,
+ "cost": 0.023496,
+ "raw": "{\"findings\": [{\"category\": \"contact-weight\", \"severity\": \"advisory\", \"where\": \"left track (viewer's left) at the floor\", \"evidence\": \"The left tread has only a faint, diffuse shadow under it and its base sits higher than the right tread, so it reads as slightly lifted off the ground rather than bearing weight.\"}], \"verdict\": \"pass\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "contact-weight",
+   "severity": "advisory",
+   "where": "left track (viewer's left) at the floor",
+   "evidence": "The left tread has only a faint, diffuse shadow under it and its base sits higher than the right tread, so it reads as slightly lifted off the ground rather than bearing weight."
+  }
+ ],
+ "verdict": "pass",
+ "model": "anthropic/claude-opus-5.5",
+ "image": "def_robot_float",
+ "run": 2
+}

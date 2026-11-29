@@ -1,0 +1,30 @@
+{
+ "seconds": 42.5,
+ "cost": 0.06999,
+ "raw": "{\"findings\": [{\"category\": \"mismatched-pair\", \"severity\": \"advisory\", \"where\": \"ear horns\", \"evidence\": \"The viewer's left horn is noticeably thicker and blunter with a flush base, whereas the right horn is slimmer, sharper, and pinched at its attachment.\"}, {\"category\": \"mismatched-pair\", \"severity\": \"advisory\", \"where\": \"upper shell seams\", \"evidence\": \"A recessed panel seam rises from the viewer's right brow corner to the top ridge, while the matching seam is missing above the left brow.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"top of head\", \"evidence\": \"The pair of appendages read as upward-pointing conical horns rather than short backward-curving ear fins.\"}], \"verdict\": \"pass\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "mismatched-pair",
+   "severity": "advisory",
+   "where": "ear horns",
+   "evidence": "The viewer's left horn is noticeably thicker and blunter with a flush base, whereas the right horn is slimmer, sharper, and pinched at its attachment."
+  },
+  {
+   "category": "mismatched-pair",
+   "severity": "advisory",
+   "where": "upper shell seams",
+   "evidence": "A recessed panel seam rises from the viewer's right brow corner to the top ridge, while the matching seam is missing above the left brow."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "top of head",
+   "evidence": "The pair of appendages read as upward-pointing conical horns rather than short backward-curving ear fins."
+  }
+ ],
+ "verdict": "pass",
+ "model": "google/gemini-4-neon",
+ "image": "real_drifter",
+ "run": 1
+}

@@ -1,0 +1,30 @@
+{
+ "seconds": 20.2,
+ "cost": 0.098464,
+ "raw": "{\"findings\": [{\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"both cream mittens and knit cuffs\", \"evidence\": \"The mittens have a fuzzy felt-like nap and ribbed knit cuffs, not the matte painted vinyl the spec asks for with no fabric fuzz.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"air cylinder behind the character's right shoulder (image left)\", \"evidence\": \"The cylinder sticks out to one side at shoulder height instead of sitting centred on the back, which makes its placement unclear for 3D modelling at a 10-degree turn.\"}, {\"category\": \"mismatched-pair\", \"severity\": \"advisory\", \"where\": \"brown shoulder straps on the chest\", \"evidence\": \"The strap on the image left has a brass buckle while the strap on the image right is a plain narrow band with no buckle.\"}], \"verdict\": \"pass\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "both cream mittens and knit cuffs",
+   "evidence": "The mittens have a fuzzy felt-like nap and ribbed knit cuffs, not the matte painted vinyl the spec asks for with no fabric fuzz."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "air cylinder behind the character's right shoulder (image left)",
+   "evidence": "The cylinder sticks out to one side at shoulder height instead of sitting centred on the back, which makes its placement unclear for 3D modelling at a 10-degree turn."
+  },
+  {
+   "category": "mismatched-pair",
+   "severity": "advisory",
+   "where": "brown shoulder straps on the chest",
+   "evidence": "The strap on the image left has a brass buckle while the strap on the image right is a plain narrow band with no buckle."
+  }
+ ],
+ "verdict": "pass",
+ "model": "anthropic/claude-fable-5.2",
+ "image": "real_brine",
+ "run": 2
+}

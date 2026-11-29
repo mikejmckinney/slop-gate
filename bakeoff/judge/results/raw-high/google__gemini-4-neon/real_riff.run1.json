@@ -1,0 +1,36 @@
+{
+ "seconds": 62.4,
+ "cost": 0.105843,
+ "raw": "{\"findings\": [{\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"tail behind the right leg\", \"evidence\": \"The tail curls out prominently to the viewer's left instead of staying directly behind the body as specified.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"both hands\", \"evidence\": \"The hands have separated fingers rather than the rounded mitten hands requested in the spec.\"}, {\"category\": \"mismatched-pair\", \"severity\": \"advisory\", \"where\": \"sneaker toe caps\", \"evidence\": \"The toe mudguard on the viewer's left sneaker is a paler muted teal than the darker teal mudguard on the right sneaker.\"}, {\"category\": \"lighting\", \"severity\": \"advisory\", \"where\": \"eyes\", \"evidence\": \"The primary catchlights sit on opposite inner edges of the two eyes rather than reflecting a consistent light direction.\"}], \"verdict\": \"pass\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "tail behind the right leg",
+   "evidence": "The tail curls out prominently to the viewer's left instead of staying directly behind the body as specified."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "both hands",
+   "evidence": "The hands have separated fingers rather than the rounded mitten hands requested in the spec."
+  },
+  {
+   "category": "mismatched-pair",
+   "severity": "advisory",
+   "where": "sneaker toe caps",
+   "evidence": "The toe mudguard on the viewer's left sneaker is a paler muted teal than the darker teal mudguard on the right sneaker."
+  },
+  {
+   "category": "lighting",
+   "severity": "advisory",
+   "where": "eyes",
+   "evidence": "The primary catchlights sit on opposite inner edges of the two eyes rather than reflecting a consistent light direction."
+  }
+ ],
+ "verdict": "pass",
+ "model": "google/gemini-4-neon",
+ "image": "real_riff",
+ "run": 1
+}

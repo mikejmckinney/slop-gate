@@ -1,0 +1,24 @@
+{
+ "seconds": 11.2,
+ "cost": 0.034812,
+ "raw": "{\"findings\": [{\"category\": \"contact-weight\", \"severity\": \"advisory\", \"where\": \"ground beneath both boot soles\", \"evidence\": \"The spec asks for a soft contact shadow, but there is barely any shadow under the boots, so the character reads as slightly unanchored on the seamless background.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"cream mittens\", \"evidence\": \"The mittens have a fine felted, fuzzy surface texture, which leans toward the fabric fuzz the spec excludes instead of smooth sculpted vinyl.\"}], \"verdict\": \"pass\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "contact-weight",
+   "severity": "advisory",
+   "where": "ground beneath both boot soles",
+   "evidence": "The spec asks for a soft contact shadow, but there is barely any shadow under the boots, so the character reads as slightly unanchored on the seamless background."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "cream mittens",
+   "evidence": "The mittens have a fine felted, fuzzy surface texture, which leans toward the fabric fuzz the spec excludes instead of smooth sculpted vinyl."
+  }
+ ],
+ "verdict": "pass",
+ "model": "anthropic/claude-opus-5.5",
+ "image": "real_brine",
+ "run": 1
+}

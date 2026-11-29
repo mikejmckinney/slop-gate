@@ -1,0 +1,30 @@
+{
+ "seconds": 21.1,
+ "cost": 0.033393,
+ "raw": "{\"findings\": [{\"category\": \"lighting\", \"severity\": \"blocking\", \"where\": \"upper-left sky\", \"evidence\": \"The sun is placed visibly in front of the viewer rather than high behind the viewer's left shoulder at noon.\"}, {\"category\": \"lighting\", \"severity\": \"blocking\", \"where\": \"foreground cobblestone street\", \"evidence\": \"Long shadows fall leftward from the right-hand stall across the street, contradicting both the visible sun and the spec's short shadows falling forward and to the right.\"}, {\"category\": \"cinematic-default\", \"severity\": \"advisory\", \"where\": \"upper-left awning and sky\", \"evidence\": \"Heavy golden-hour bloom and lens glow wash over the left stall despite the spec requesting noon lighting.\"}], \"verdict\": \"fail\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "lighting",
+   "severity": "blocking",
+   "where": "upper-left sky",
+   "evidence": "The sun is placed visibly in front of the viewer rather than high behind the viewer's left shoulder at noon."
+  },
+  {
+   "category": "lighting",
+   "severity": "blocking",
+   "where": "foreground cobblestone street",
+   "evidence": "Long shadows fall leftward from the right-hand stall across the street, contradicting both the visible sun and the spec's short shadows falling forward and to the right."
+  },
+  {
+   "category": "cinematic-default",
+   "severity": "advisory",
+   "where": "upper-left awning and sky",
+   "evidence": "Heavy golden-hour bloom and lens glow wash over the left stall despite the spec requesting noon lighting."
+  }
+ ],
+ "verdict": "fail",
+ "model": "google/gemini-4-neon",
+ "image": "def_street_light",
+ "run": 2
+}

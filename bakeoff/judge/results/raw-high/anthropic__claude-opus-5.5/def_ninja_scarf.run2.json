@@ -1,0 +1,30 @@
+{
+ "seconds": 10.2,
+ "cost": 0.025676,
+ "raw": "{\"findings\": [{\"category\": \"spec-mismatch\", \"severity\": \"blocking\", \"where\": \"raised hand at upper left of image\", \"evidence\": \"The raised open palm is the ninja's right hand (thumb toward the body's center on the image right), and the staff is in the left hand, the reverse of the spec's left-hand-raised, right-hand-staff arrangement.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"blocking\", \"where\": \"bottom edge of the image\", \"evidence\": \"The figure is cropped at the waist just below the red sash, so legs and feet are missing although the spec asks for full body.\"}, {\"category\": \"merged-objects\", \"severity\": \"blocking\", \"where\": \"upper end of the staff at right, where the scarf tail descends\", \"evidence\": \"The trailing end of the red scarf tapers directly into the top of the wooden staff with no boundary, so cloth and wood read as one continuous object.\"}], \"verdict\": \"fail\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "spec-mismatch",
+   "severity": "blocking",
+   "where": "raised hand at upper left of image",
+   "evidence": "The raised open palm is the ninja's right hand (thumb toward the body's center on the image right), and the staff is in the left hand, the reverse of the spec's left-hand-raised, right-hand-staff arrangement."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "blocking",
+   "where": "bottom edge of the image",
+   "evidence": "The figure is cropped at the waist just below the red sash, so legs and feet are missing although the spec asks for full body."
+  },
+  {
+   "category": "merged-objects",
+   "severity": "blocking",
+   "where": "upper end of the staff at right, where the scarf tail descends",
+   "evidence": "The trailing end of the red scarf tapers directly into the top of the wooden staff with no boundary, so cloth and wood read as one continuous object."
+  }
+ ],
+ "verdict": "fail",
+ "model": "anthropic/claude-opus-5.5",
+ "image": "def_ninja_scarf",
+ "run": 2
+}

@@ -1,0 +1,36 @@
+{
+ "seconds": 7.6,
+ "cost": 0.0207,
+ "raw": "{\"findings\": [{\"category\": \"lighting\", \"severity\": \"blocking\", \"where\": \"sky, upper left-center\", \"evidence\": \"The sun sits in the sky ahead of the viewer, facing the camera, when the spec puts it high behind the viewer's left shoulder.\"}, {\"category\": \"lighting\", \"severity\": \"blocking\", \"where\": \"cobblestone street under the central figures\", \"evidence\": \"Shadows are long and fall back toward the camera and to the left, not short and falling forward and to the right as the spec requires.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"overall scene lighting\", \"evidence\": \"The warm, low-angle golden glow reads as late afternoon rather than the noon the spec asks for.\"}, {\"category\": \"cinematic-default\", \"severity\": \"advisory\", \"where\": \"upper left sky and awning edges\", \"evidence\": \"Heavy sun bloom and haze wash over the left awning and rooftops, which the spec did not ask for.\"}], \"verdict\": \"fail\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "lighting",
+   "severity": "blocking",
+   "where": "sky, upper left-center",
+   "evidence": "The sun sits in the sky ahead of the viewer, facing the camera, when the spec puts it high behind the viewer's left shoulder."
+  },
+  {
+   "category": "lighting",
+   "severity": "blocking",
+   "where": "cobblestone street under the central figures",
+   "evidence": "Shadows are long and fall back toward the camera and to the left, not short and falling forward and to the right as the spec requires."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "overall scene lighting",
+   "evidence": "The warm, low-angle golden glow reads as late afternoon rather than the noon the spec asks for."
+  },
+  {
+   "category": "cinematic-default",
+   "severity": "advisory",
+   "where": "upper left sky and awning edges",
+   "evidence": "Heavy sun bloom and haze wash over the left awning and rooftops, which the spec did not ask for."
+  }
+ ],
+ "verdict": "fail",
+ "model": "anthropic/claude-opus-5.5",
+ "image": "def_street_light",
+ "run": 1
+}

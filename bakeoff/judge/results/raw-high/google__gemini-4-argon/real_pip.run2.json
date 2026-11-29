@@ -1,0 +1,18 @@
+{
+ "seconds": 25.4,
+ "cost": 0.016498,
+ "raw": "{\"findings\": [{\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"hands\", \"evidence\": \"The character has four-fingered hands rather than the cream mittens specified.\"}], \"verdict\": \"pass\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "hands",
+   "evidence": "The character has four-fingered hands rather than the cream mittens specified."
+  }
+ ],
+ "verdict": "pass",
+ "model": "google/gemini-4-argon",
+ "image": "real_pip",
+ "run": 2
+}

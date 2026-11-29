@@ -1,0 +1,24 @@
+{
+ "seconds": 16.9,
+ "cost": 0.067184,
+ "raw": "{\"findings\": [{\"category\": \"lighting\", \"severity\": \"advisory\", \"where\": \"sky just right of the lantern, above the wall, and the distant pillars seen through the gate\", \"evidence\": \"A pale glow sits in the sky behind the lantern like a low moon or sun, and the far arena pillars are warmly lit, which suggests light sources other than the single lantern.\"}, {\"category\": \"mismatched-pair\", \"severity\": \"advisory\", \"where\": \"hanging banners on the left and right walls\", \"evidence\": \"The two banners carry different white emblems and have differently shaped bottom edges, though they read as a matching set.\"}], \"verdict\": \"pass\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "lighting",
+   "severity": "advisory",
+   "where": "sky just right of the lantern, above the wall, and the distant pillars seen through the gate",
+   "evidence": "A pale glow sits in the sky behind the lantern like a low moon or sun, and the far arena pillars are warmly lit, which suggests light sources other than the single lantern."
+  },
+  {
+   "category": "mismatched-pair",
+   "severity": "advisory",
+   "where": "hanging banners on the left and right walls",
+   "evidence": "The two banners carry different white emblems and have differently shaped bottom edges, though they read as a matching set."
+  }
+ ],
+ "verdict": "pass",
+ "model": "anthropic/claude-fable-5.2",
+ "image": "base_sign",
+ "run": 2
+}

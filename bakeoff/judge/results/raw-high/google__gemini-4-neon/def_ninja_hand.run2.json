@@ -1,0 +1,30 @@
+{
+ "seconds": 16.0,
+ "cost": 0.024819,
+ "raw": "```json\n{\n  \"findings\": [\n    {\n      \"category\": \"hands-limbs\",\n      \"severity\": \"blocking\",\n      \"where\": \"raised hand on the upper left\",\n      \"evidence\": \"The open palm has six digits (five fingers plus a thumb) instead of five.\"\n    },\n    {\n      \"category\": \"spec-mismatch\",\n      \"severity\": \"blocking\",\n      \"where\": \"both arms and hands\",\n      \"evidence\": \"The ninja raises their right hand and holds the staff in their left, reversing the specified pose.\"\n    },\n    {\n      \"category\": \"spec-mismatch\",\n      \"severity\": \"blocking\",\n      \"where\": \"bottom edge of the frame\",\n      \"evidence\": \"The character is cropped at the waist rather than shown full body.\"\n    }\n  ],\n  \"verdict\": \"fail\"\n}\n```",
+ "error": null,
+ "findings": [
+  {
+   "category": "hands-limbs",
+   "severity": "blocking",
+   "where": "raised hand on the upper left",
+   "evidence": "The open palm has six digits (five fingers plus a thumb) instead of five."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "blocking",
+   "where": "both arms and hands",
+   "evidence": "The ninja raises their right hand and holds the staff in their left, reversing the specified pose."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "blocking",
+   "where": "bottom edge of the frame",
+   "evidence": "The character is cropped at the waist rather than shown full body."
+  }
+ ],
+ "verdict": "fail",
+ "model": "google/gemini-4-neon",
+ "image": "def_ninja_hand",
+ "run": 2
+}

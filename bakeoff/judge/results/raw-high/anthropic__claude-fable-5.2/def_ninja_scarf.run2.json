@@ -1,0 +1,36 @@
+{
+ "seconds": 15.2,
+ "cost": 0.070432,
+ "raw": "{\"findings\": [{\"category\": \"merged-objects\", \"severity\": \"blocking\", \"where\": \"upper end of the staff, right side of image\", \"evidence\": \"The long red scarf tail curves down and fuses directly into the top of the wooden staff with a red-to-brown blend and no boundary, so scarf and staff read as one continuous object.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"blocking\", \"where\": \"bottom edge of the frame\", \"evidence\": \"The figure is cropped at the waist sash with no legs or feet shown, while the spec asks for a full-body character.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"both hands\", \"evidence\": \"The raised open palm is the character's right hand (thumb toward the head, arm on image left) and the staff is in the character's left hand, the reverse of the spec.\"}, {\"category\": \"construction\", \"severity\": \"advisory\", \"where\": \"staff shaft above and below the gripping hand\", \"evidence\": \"The supposedly rigid wooden staff bends in a visible arc toward the scarf rather than running straight.\"}], \"verdict\": \"fail\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "merged-objects",
+   "severity": "blocking",
+   "where": "upper end of the staff, right side of image",
+   "evidence": "The long red scarf tail curves down and fuses directly into the top of the wooden staff with a red-to-brown blend and no boundary, so scarf and staff read as one continuous object."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "blocking",
+   "where": "bottom edge of the frame",
+   "evidence": "The figure is cropped at the waist sash with no legs or feet shown, while the spec asks for a full-body character."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "both hands",
+   "evidence": "The raised open palm is the character's right hand (thumb toward the head, arm on image left) and the staff is in the character's left hand, the reverse of the spec."
+  },
+  {
+   "category": "construction",
+   "severity": "advisory",
+   "where": "staff shaft above and below the gripping hand",
+   "evidence": "The supposedly rigid wooden staff bends in a visible arc toward the scarf rather than running straight."
+  }
+ ],
+ "verdict": "fail",
+ "model": "anthropic/claude-fable-5.2",
+ "image": "def_ninja_scarf",
+ "run": 2
+}

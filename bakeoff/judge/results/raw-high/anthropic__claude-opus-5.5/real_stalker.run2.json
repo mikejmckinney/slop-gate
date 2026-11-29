@@ -1,0 +1,36 @@
+{
+ "seconds": 15.1,
+ "cost": 0.03958,
+ "raw": "{\"findings\": [{\"category\": \"spec-mismatch\", \"severity\": \"blocking\", \"where\": \"light grey background beneath the belly and around all four feet\", \"evidence\": \"A soft darkened cast or contact shadow pools on the floor under the body and feet, implying a ground plane, while the spec explicitly requires no cast shadow and no ground plane.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"carapace and hindquarters\", \"evidence\": \"The segmented back rises into a large high dome that sits taller and bulkier than the head instead of a compact body sloping down behind a head that is the broadest part, so the silhouette does not read as a low wedge.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"ivory mouthparts under the face\", \"evidence\": \"The mouthparts are two long downward-hanging fangs like canine teeth rather than short split insect mandibles.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"ear fins on top of the head\", \"evidence\": \"Both triangular fins point almost straight up like cat ears rather than sweeping back along the head.\"}], \"verdict\": \"fail\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "spec-mismatch",
+   "severity": "blocking",
+   "where": "light grey background beneath the belly and around all four feet",
+   "evidence": "A soft darkened cast or contact shadow pools on the floor under the body and feet, implying a ground plane, while the spec explicitly requires no cast shadow and no ground plane."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "carapace and hindquarters",
+   "evidence": "The segmented back rises into a large high dome that sits taller and bulkier than the head instead of a compact body sloping down behind a head that is the broadest part, so the silhouette does not read as a low wedge."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "ivory mouthparts under the face",
+   "evidence": "The mouthparts are two long downward-hanging fangs like canine teeth rather than short split insect mandibles."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "ear fins on top of the head",
+   "evidence": "Both triangular fins point almost straight up like cat ears rather than sweeping back along the head."
+  }
+ ],
+ "verdict": "fail",
+ "model": "anthropic/claude-opus-5.5",
+ "image": "real_stalker",
+ "run": 2
+}

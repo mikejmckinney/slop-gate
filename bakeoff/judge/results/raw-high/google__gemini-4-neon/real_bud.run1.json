@@ -1,0 +1,11 @@
+{
+ "seconds": 23.9,
+ "cost": 0.03699,
+ "raw": "{\"findings\": [], \"verdict\": \"pass\"}",
+ "error": null,
+ "findings": [],
+ "verdict": "pass",
+ "model": "google/gemini-4-neon",
+ "image": "real_bud",
+ "run": 1
+}

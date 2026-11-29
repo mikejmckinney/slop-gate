@@ -1,0 +1,30 @@
+{
+ "seconds": 16.4,
+ "cost": 0.01062,
+ "raw": "{\"findings\": [{\"category\": \"hands-limbs\", \"severity\": \"blocking\", \"where\": \"both hands\", \"evidence\": \"The raised hand has six digits (five fingers and a thumb), and the hand gripping the staff also shows five fingers wrapped around the wood in addition to the thumb.\"}, {\"category\": \"face\", \"severity\": \"blocking\", \"where\": \"eyes\", \"evidence\": \"The two eyes are drawn at completely different scales and shapes, with a giant bulging eye on the left and a small squinting eye on the right.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"blocking\", \"where\": \"overall framing and pose\", \"evidence\": \"The character is cropped at the waist instead of full body, and the left and right hand actions are swapped relative to the spec.\"}], \"verdict\": \"fail\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "hands-limbs",
+   "severity": "blocking",
+   "where": "both hands",
+   "evidence": "The raised hand has six digits (five fingers and a thumb), and the hand gripping the staff also shows five fingers wrapped around the wood in addition to the thumb."
+  },
+  {
+   "category": "face",
+   "severity": "blocking",
+   "where": "eyes",
+   "evidence": "The two eyes are drawn at completely different scales and shapes, with a giant bulging eye on the left and a small squinting eye on the right."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "blocking",
+   "where": "overall framing and pose",
+   "evidence": "The character is cropped at the waist instead of full body, and the left and right hand actions are swapped relative to the spec."
+  }
+ ],
+ "verdict": "fail",
+ "model": "google/gemini-4-argon",
+ "image": "def_ninja_eyes",
+ "run": 1
+}

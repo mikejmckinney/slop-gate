@@ -1,0 +1,24 @@
+{
+ "seconds": 14.5,
+ "cost": 0.011136,
+ "raw": "{\"findings\": [{\"category\": \"hands-limbs\", \"severity\": \"blocking\", \"where\": \"fingers gripping the handle\", \"evidence\": \"The extended middle finger has a fingernail on its palm-facing side and emerges from an impossible angle inside the handle loop.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"blocking\", \"where\": \"hand\", \"evidence\": \"The hand shown is a left hand rather than the requested right hand.\"}], \"verdict\": \"fail\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "hands-limbs",
+   "severity": "blocking",
+   "where": "fingers gripping the handle",
+   "evidence": "The extended middle finger has a fingernail on its palm-facing side and emerges from an impossible angle inside the handle loop."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "blocking",
+   "where": "hand",
+   "evidence": "The hand shown is a left hand rather than the requested right hand."
+  }
+ ],
+ "verdict": "fail",
+ "model": "google/gemini-4-argon",
+ "image": "def_mug_grip",
+ "run": 1
+}

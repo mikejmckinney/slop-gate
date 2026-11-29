@@ -1,0 +1,18 @@
+{
+ "seconds": 11.9,
+ "cost": 0.038874,
+ "raw": "{\n  \"findings\": [\n    {\n      \"category\": \"lighting\",\n      \"severity\": \"blocking\",\n      \"where\": \"Grey background beneath the belly and between the feet\",\n      \"evidence\": \"A soft cast shadow spreads between the feet, making the background read as a floor despite the requirement for no ground plane or cast shadow.\"\n    }\n  ],\n  \"verdict\": \"fail\"\n}",
+ "error": null,
+ "findings": [
+  {
+   "category": "lighting",
+   "severity": "blocking",
+   "where": "Grey background beneath the belly and between the feet",
+   "evidence": "A soft cast shadow spreads between the feet, making the background read as a floor despite the requirement for no ground plane or cast shadow."
+  }
+ ],
+ "verdict": "fail",
+ "model": "openai/gpt-6.2-astra",
+ "image": "real_stalker",
+ "run": 1
+}

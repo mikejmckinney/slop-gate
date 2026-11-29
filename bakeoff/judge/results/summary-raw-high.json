@@ -1,0 +1,57 @@
+{
+ "anthropic/claude-fable-5.2": {
+  "planted_recall": 0.95,
+  "natural_recall": 0.312,
+  "precision": 1.0,
+  "false_alarm_rate": 0.0,
+  "consistency": 0.923,
+  "invalid_rate": 0.0,
+  "cost_per_image_usd": 0.07234,
+  "median_seconds": 15.7,
+  "calls": 52
+ },
+ "anthropic/claude-opus-5.5": {
+  "planted_recall": 0.65,
+  "natural_recall": 0.688,
+  "precision": 1.0,
+  "false_alarm_rate": 0.0,
+  "consistency": 0.923,
+  "invalid_rate": 0.0,
+  "cost_per_image_usd": 0.02864,
+  "median_seconds": 10.2,
+  "calls": 52
+ },
+ "google/gemini-4-argon": {
+  "planted_recall": 1.0,
+  "natural_recall": 0.188,
+  "precision": 0.939,
+  "false_alarm_rate": 0.0,
+  "consistency": 0.923,
+  "invalid_rate": 0.0,
+  "cost_per_image_usd": 0.01185,
+  "median_seconds": 17.3,
+  "calls": 52
+ },
+ "google/gemini-4-neon": {
+  "planted_recall": 0.9,
+  "natural_recall": 0.188,
+  "precision": 1.0,
+  "false_alarm_rate": 0.0,
+  "consistency": 0.962,
+  "invalid_rate": 0.0,
+  "cost_per_image_usd": 0.04986,
+  "median_seconds": 34.2,
+  "calls": 52
+ },
+ "openai/gpt-6.2-astra": {
+  "planted_recall": 1.0,
+  "natural_recall": 0.375,
+  "precision": 1.0,
+  "false_alarm_rate": 0.0,
+  "consistency": 1.0,
+  "invalid_rate": 0.0,
+  "cost_per_image_usd": 0.03012,
+  "median_seconds": 12.6,
+  "calls": 52
+ }
+}

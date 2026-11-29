@@ -17,11 +17,20 @@ Metrics per model, both runs pooled:
 """
 
 import json
+import os
 from collections import defaultdict
 from pathlib import Path
 from statistics import mean, median
 
 HERE = Path(__file__).resolve().parent
+# BAKEOFF_RAW names the folder under results/ for a rerun, so an earlier run stays as it
+# was. run.py and analyze.py take it, and the output names, from here.
+RAW = os.environ.get("BAKEOFF_RAW", "raw")
+
+
+def out_name(stem: str) -> str:
+    """results/<stem>.json for the first run, results/<stem>-<folder>.json for a rerun."""
+    return f"{stem}.json" if RAW == "raw" else f"{stem}-{RAW}.json"
 
 
 def load():
@@ -29,7 +38,7 @@ def load():
     pairs = adj["pairs"]
     defects = {k: v for k, v in adj["defects"].items() if not k.startswith("_")}
     raw = defaultdict(lambda: defaultdict(dict))
-    for f in (HERE / "results" / "raw").glob("*/*.json"):
+    for f in (HERE / "results" / RAW).glob("*/*.json"):
         r = json.loads(f.read_text())
         raw[r["model"]][r["image"]][r["run"]] = r
     items = [i["id"] for i in json.loads((HERE / "labels.json").read_text())]
@@ -105,7 +114,7 @@ def score():
 
 def main() -> None:
     summary, unadjudicated = score()
-    (HERE / "results" / "summary.json").write_text(json.dumps(summary, indent=1))
+    (HERE / "results" / out_name("summary")).write_text(json.dumps(summary, indent=1))
     cols = [
         "planted_recall",
         "natural_recall",

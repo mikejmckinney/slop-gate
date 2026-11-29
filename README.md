@@ -1,6 +1,6 @@
 # slop-gate
 
-https://github.com/user-attachments/assets/30dbca3a-f3fc-464f-a058-2352f997d84b
+https://github.com/user-attachments/assets/ee9677a7-3db7-4aab-9b89-4d0eb6be7c6c
 
 A 98-second tour of the prose, code, image, audio and MIDI checks, built from
 recordings and real reports. Turn the sound on for the music loop at 1:01 and
@@ -173,7 +173,7 @@ None of the five delivered it; the gate reported 16 blocking findings.
 
 | Model | Output | Findings |
 |---|---|---|
-| `gpt-image-2.5-sunburst` | <img src="docs/media/before-after/sprites/gpt-image-2.5-sunburst.webp" width="96" alt="Knight with red plume, shield with a gold cross, sword raised, on a transparent background."> | 1024×1024, 52,461 colors, 328,245 semi-transparent pixels: the knight itself is at alpha 252–254, slightly see-through in a game |
+| `gpt-image-2.5-sunburst` | <img src="docs/media/before-after/sprites/gpt-image-2.5-sunburst.webp" width="96" alt="Knight with red plume, shield with a gold cross, sword raised, on a transparent background."> | 1024×1024, 60,167 colors, 343,644 semi-transparent pixels: the knight itself is at alpha 252–254, slightly see-through in a game |
 | `gemini-3-pro-image` | <img src="docs/media/before-after/sprites/gemini-3-pro-image.webp" width="96" alt="Horned knight with a red lion shield, on a gray checkerboard painted into the image."> | 1024×1024, 65,818 colors, no transparency: the checkerboard is painted in |
 | `gemini-3.1-flash-image` | <img src="docs/media/before-after/sprites/gemini-3.1-flash-image.webp" width="96" alt="Knight with red plume and cape, on a light checkerboard painted into the image."> | 1024×1024, 65,759 colors, painted checkerboard |
 | `mai-image-2.5-pro` | <img src="docs/media/before-after/sprites/mai-image-2.5-pro.webp" width="96" alt="Gray knight with a red lion shield, on a faint checkerboard painted into the image."> | 1024×1024, 77,346 colors, painted checkerboard |
@@ -457,9 +457,15 @@ the repo leans on that sound.
 Deterministic checks can't see six fingers, a floating character, or text on
 a sign that should be blank. The optional `slop-judge` job sends each changed
 image to two vision models, `anthropic/claude-opus-5.5` and
-`google/gemini-4-argon`, chosen by the [bakeoff](bakeoff/judge/README.md):
-together they caught 18 known defects in 33 of 36 defect-runs (two runs each)
-with no false claims, at about $0.03 per image.
+`google/gemini-4-argon`, at reasoning effort high. In the
+[bakeoff](bakeoff/judge/README.md) of characters, objects and scenes, rerun at
+high effort on 2026-11-28 with five models (ten pairs), they caught 32 of 36
+defect-runs, more than any other pair, at about $0.04 per image, with two false
+claims. Opus with `openai/gpt-6.2-astra` caught 31 with none, at about $0.06: set
+`judge.models` to that pair if a false claim costs you more than a miss. Opus catches an image that
+doesn't match its spec; Argon catches anatomy, contact and counting. The
+[stamp-sheet tests](bakeoff/judge/sheets/README.md) are why a sheet is judged
+one cell at a time.
 
 To use it, add an `OPENROUTER_API_KEY` repository secret, add the
 `slop-judge` job from the [example workflow](examples/.github/workflows/slop-gate.yml),
@@ -472,8 +478,30 @@ re-runs the review on the images the PR changed and updates one comment.
 - **It judges against a spec when it has one.** A `<name>.prompt.txt` file next
   to the image wins, then a `spec` on the matching media manifest rule.
   Without a spec, only contradictions inside the image are checked.
-- **It caps cost.** At most 20 images per run by default; set `judge.max_images`
-  or `judge.models` in `.slop-gate.yml` to change that.
+- **A generic look is only ever a note.** Waxy skin, detail soup, default
+  cinematic lighting and the other "generic or overprocessed look" rows are
+  reported as advisory, because they are often deliberate.
+- **Sets are compared too.** Give a media manifest rule a `set` name and the
+  images it matches are also sent together, to look for a character or object
+  that changes between scenes, views, or frames, each beside its own spec.
+  Only images inside the `max_images` budget are sent (a limit of 0 sends
+  none), at most 8 to a set and 5 sets a run (`judge.max_sets`). An image in a
+  set is sent twice: once alone and once with its set. This part has not been
+  through a bakeoff yet.
+- **A sheet is reviewed one cell at a time.** Give a media manifest rule
+  `sheet: {cols: 6, rows: 5}` and an image it matches is cut at its gutters
+  into that many cells, each sent as its own image with the sheet's spec and
+  its cell number. The whole sheet is not sent: models reviewing 30 stamps in
+  one image missed most of the defects they found one stamp at a time. A sheet
+  counts as one image toward `max_images`, and at most 60 cells are sent per
+  run (`judge.max_cells`). Without clear gutters the sheet is cut into equal
+  parts.
+- **It caps cost.** At most 20 images per run by default; set `judge.max_images`,
+  `judge.models` or `judge.reasoning_effort` (`none` to `xhigh`, default
+  `high`) in `.slop-gate.yml` to change that. With the defaults a run sends at
+  most 20 images and 60 sheet cells to two models: about $6 and about 8
+  minutes at the call times and costs of the stamp-sheet tests, which is why
+  the example job's timeout is 30 minutes.
 - **Fork PRs are skipped**, because GitHub doesn't give them repository secrets.
 
 ## Listening review (advisory)
@@ -545,8 +573,11 @@ and made no medium or high finding on the clean clips, at about $0.014 per
 
   In every case only a line that holds nothing but the footer is removed (a
   sentence that mentions one stays), only text by owners, members and
-  collaborators is edited, slop-gate's own report comments are skipped, and a
-  footer quoted inside a code fence stays. Edits made with the workflow token
+  collaborators is edited, slop-gate's own report comments are skipped, and
+  only the footer block at the very end goes: a footer-like line further up, or
+  one in code (a fence of either style, closed or not, or indented code), stays.
+  The gate's check still reports a footer-like line anywhere in a PR
+  description; removal is narrower on purpose, because it edits the text. Edits made with the workflow token
   don't start new workflow runs, so nothing loops. One gap: whether editing a closed PR's
   description triggers a gate run is untested, so such a footer may stay until
   the next backfill.

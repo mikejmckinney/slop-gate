@@ -1,0 +1,18 @@
+{
+ "seconds": 19.5,
+ "cost": 0.085344,
+ "raw": "{\"findings\": [{\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"tail, lower left beside the character's right leg\", \"evidence\": \"The tail sweeps out sideways and curls well past the leg and shorts, rather than being kept directly behind the body as the spec asks.\"}], \"verdict\": \"pass\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "tail, lower left beside the character's right leg",
+   "evidence": "The tail sweeps out sideways and curls well past the leg and shorts, rather than being kept directly behind the body as the spec asks."
+  }
+ ],
+ "verdict": "pass",
+ "model": "anthropic/claude-fable-5.2",
+ "image": "real_riff",
+ "run": 1
+}

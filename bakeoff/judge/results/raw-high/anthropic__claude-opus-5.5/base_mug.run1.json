@@ -1,0 +1,24 @@
+{
+ "seconds": 27.2,
+ "cost": 0.05476,
+ "raw": "{\"findings\": [{\"category\": \"hands-limbs\", \"severity\": \"blocking\", \"where\": \"four fingers wrapped around the mug handle\", \"evidence\": \"The back of the hand and its knuckle creases face the camera, yet each curled finger shows its fingernail facing the camera at the end nearest the palm, which is impossible because curled fingertips would point away with the nails hidden.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"whole hand and forearm entering from the right edge\", \"evidence\": \"A thumb-up fist seen from the back of the hand, with the arm entering from the right and pointing left, reads as a left hand, but the spec asks for a right hand.\"}], \"verdict\": \"fail\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "hands-limbs",
+   "severity": "blocking",
+   "where": "four fingers wrapped around the mug handle",
+   "evidence": "The back of the hand and its knuckle creases face the camera, yet each curled finger shows its fingernail facing the camera at the end nearest the palm, which is impossible because curled fingertips would point away with the nails hidden."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "whole hand and forearm entering from the right edge",
+   "evidence": "A thumb-up fist seen from the back of the hand, with the arm entering from the right and pointing left, reads as a left hand, but the spec asks for a right hand."
+  }
+ ],
+ "verdict": "fail",
+ "model": "anthropic/claude-opus-5.5",
+ "image": "base_mug",
+ "run": 1
+}

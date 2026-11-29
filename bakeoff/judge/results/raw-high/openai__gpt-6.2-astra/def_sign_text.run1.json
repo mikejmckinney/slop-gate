@@ -1,0 +1,18 @@
+{
+ "seconds": 4.8,
+ "cost": 0.023654,
+ "raw": "{\n  \"findings\": [\n    {\n      \"category\": \"lettering\",\n      \"severity\": \"blocking\",\n      \"where\": \"Wooden sign beneath the lantern, left of the gate\",\n      \"evidence\": \"Dark, word-like lettering spans the center of the sign, which must be blank.\"\n    }\n  ],\n  \"verdict\": \"fail\"\n}",
+ "error": null,
+ "findings": [
+  {
+   "category": "lettering",
+   "severity": "blocking",
+   "where": "Wooden sign beneath the lantern, left of the gate",
+   "evidence": "Dark, word-like lettering spans the center of the sign, which must be blank."
+  }
+ ],
+ "verdict": "fail",
+ "model": "openai/gpt-6.2-astra",
+ "image": "def_sign_text",
+ "run": 1
+}

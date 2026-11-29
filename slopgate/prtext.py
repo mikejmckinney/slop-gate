@@ -58,23 +58,56 @@ def check_pr(vale_ini: Path, title: str, body: str) -> list[Finding]:
     return findings
 
 
-def _split_footers(body: str) -> tuple[list[str], list[str]]:
-    """The body's lines without footer lines, and the footer lines removed.
+_FENCE_LINE = re.compile(r" {0,3}(`{3,}|~{3,})(.*)")
+_INDENTED_CODE = re.compile(r"(?: {4}|\t)")
 
-    Lines inside code fences stay, so a body that quotes a footer is left for
-    a person.
+
+def _in_fences(lines: list[str]) -> list[bool]:
+    """For each line, whether it is part of a fenced code block, delimiters included.
+
+    CommonMark's rules: a fence opens with three or more backticks or tildes
+    indented at most three spaces (a backtick fence's info string has no
+    backtick), closes with at least as many of the same character and nothing
+    else, and an unclosed fence runs to the end of the text.
     """
-    kept: list[str] = []
+    inside = [False] * len(lines)
+    fence = ""
+    for i, line in enumerate(lines):
+        m = _FENCE_LINE.fullmatch(line)
+        if fence:
+            inside[i] = True
+            if m and m.group(1)[0] == fence[0] and len(m.group(1)) >= len(fence) and not m.group(2).strip():
+                fence = ""
+        elif m and not (m.group(1)[0] == "`" and "`" in m.group(2)):
+            fence = m.group(1)
+            inside[i] = True
+    return inside
+
+
+def _split_footers(body: str) -> tuple[list[str], list[str]]:
+    """The body's lines without its trailing footer block, and the footer lines removed.
+
+    Only the block at the very end is a footer: footer lines, with the rules and
+    blank lines among them. Reading back from the end stops at the first other
+    line, at any line of a fenced code block of either style (closed or running
+    to the end), and at an indented code line, so a footer-like line inside the
+    text, quoted, or in code stays as it is. This edits other people's text
+    (slopgate/footers.py), so it errs on keeping it.
+    """
+    lines = body.splitlines()
+    fenced = _in_fences(lines)
     removed: list[str] = []
-    in_fence = False
-    for line in body.splitlines():
-        if line.lstrip().startswith("```"):
-            in_fence = not in_fence
-        if not in_fence and PR_FOOTER.fullmatch(line):
-            removed.append(line)
-        else:
-            kept.append(line)
-    return kept, removed
+    end = len(lines)
+    while end:
+        line = lines[end - 1]
+        if fenced[end - 1] or (line.strip() and _INDENTED_CODE.match(line)):
+            break
+        if PR_FOOTER.fullmatch(line):
+            removed.insert(0, line)
+        elif line.strip() and not _RULE_LINE.fullmatch(line):
+            break
+        end -= 1
+    return (lines[:end], removed) if removed else (lines, [])
 
 
 def footer_lines(body: str) -> list[str]:

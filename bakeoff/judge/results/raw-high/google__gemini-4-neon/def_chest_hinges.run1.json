@@ -1,0 +1,24 @@
+{
+ "seconds": 16.6,
+ "cost": 0.024459,
+ "raw": "{\"findings\": [{\"category\": \"construction\", \"severity\": \"blocking\", \"where\": \"front seam and top of lid\", \"evidence\": \"Iron hinges are placed directly on the front opening seam beside the latch and across the top curve of the lid, making the chest impossible to open.\"}, {\"category\": \"count-repetition\", \"severity\": \"blocking\", \"where\": \"chest lid and front face\", \"evidence\": \"There are four iron hinges instead of the two back-edge hinges specified.\"}], \"verdict\": \"fail\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "construction",
+   "severity": "blocking",
+   "where": "front seam and top of lid",
+   "evidence": "Iron hinges are placed directly on the front opening seam beside the latch and across the top curve of the lid, making the chest impossible to open."
+  },
+  {
+   "category": "count-repetition",
+   "severity": "blocking",
+   "where": "chest lid and front face",
+   "evidence": "There are four iron hinges instead of the two back-edge hinges specified."
+  }
+ ],
+ "verdict": "fail",
+ "model": "google/gemini-4-neon",
+ "image": "def_chest_hinges",
+ "run": 1
+}

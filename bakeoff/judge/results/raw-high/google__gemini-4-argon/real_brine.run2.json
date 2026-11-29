@@ -1,0 +1,18 @@
+{
+ "seconds": 31.2,
+ "cost": 0.015436,
+ "raw": "{\"findings\": [{\"category\": \"mismatched-pair\", \"severity\": \"advisory\", \"where\": \"brown backpack straps on the chest\", \"evidence\": \"The strap on the viewer's left has a brass buckle at mid-chest while the matching strap on the right is plain at the same height.\"}], \"verdict\": \"pass\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "mismatched-pair",
+   "severity": "advisory",
+   "where": "brown backpack straps on the chest",
+   "evidence": "The strap on the viewer's left has a brass buckle at mid-chest while the matching strap on the right is plain at the same height."
+  }
+ ],
+ "verdict": "pass",
+ "model": "google/gemini-4-argon",
+ "image": "real_brine",
+ "run": 2
+}

@@ -1,0 +1,30 @@
+{
+ "seconds": 13.0,
+ "cost": 0.062192,
+ "raw": "{\"findings\": [{\"category\": \"hands-limbs\", \"severity\": \"blocking\", \"where\": \"raised open hand, upper left\", \"evidence\": \"The open palm shows six digits (five upright fingers plus a thumb), where the spec asks for exactly five.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"blocking\", \"where\": \"bottom edge of the frame\", \"evidence\": \"The character is cropped at the waist sash with no legs or feet visible, although the spec asks for a full body.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"both arms\", \"evidence\": \"The raised open palm is the character's anatomical right hand and the staff is in the character's left, which is reversed from the spec unless it meant the viewer's left and right.\"}], \"verdict\": \"fail\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "hands-limbs",
+   "severity": "blocking",
+   "where": "raised open hand, upper left",
+   "evidence": "The open palm shows six digits (five upright fingers plus a thumb), where the spec asks for exactly five."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "blocking",
+   "where": "bottom edge of the frame",
+   "evidence": "The character is cropped at the waist sash with no legs or feet visible, although the spec asks for a full body."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "both arms",
+   "evidence": "The raised open palm is the character's anatomical right hand and the staff is in the character's left, which is reversed from the spec unless it meant the viewer's left and right."
+  }
+ ],
+ "verdict": "fail",
+ "model": "anthropic/claude-fable-5.2",
+ "image": "def_ninja_hand",
+ "run": 1
+}

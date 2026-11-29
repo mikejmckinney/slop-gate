@@ -1,0 +1,18 @@
+{
+ "seconds": 56.1,
+ "cost": 0.093198,
+ "raw": "{\"findings\": [{\"category\": \"contact-weight\", \"severity\": \"advisory\", \"where\": \"bottom of both treads\", \"evidence\": \"Both treads lack tight contact shadows directly beneath their resting edges, with the soft shadow pooled in the gap between them so the left tread appears slightly ungrounded.\"}], \"verdict\": \"pass\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "contact-weight",
+   "severity": "advisory",
+   "where": "bottom of both treads",
+   "evidence": "Both treads lack tight contact shadows directly beneath their resting edges, with the soft shadow pooled in the gap between them so the left tread appears slightly ungrounded."
+  }
+ ],
+ "verdict": "pass",
+ "model": "google/gemini-4-neon",
+ "image": "def_robot_float",
+ "run": 2
+}

@@ -51,13 +51,19 @@ media:
       loudness_tolerance: 3
     - glob: "assets/tiles/**/*.png"
       spec: "Seamless 64x64 stone floor tile, top-down, no text" # read by slop-judge
+    - glob: "assets/stamps/sheet-*.png"
+      sheet: { cols: 6, rows: 5 } # slop-judge reviews each cell alone
+      spec: "30 black ink landmark stamps on white, no text"
     - glob: "assets/concept/**"
       skip: true
 
 # Advisory model review of images and audio (the slop-judge job). Every key is optional.
 judge:
   models: [anthropic/claude-opus-5.5, google/gemini-4-argon]
+  reasoning_effort: high # none, minimal, low, medium, high, xhigh
   max_images: 20
+  max_cells: 60 # cells cut from sheets (a media rule's `sheet: {cols, rows}`)
+  max_sets: 5 # sets of images compared with each other (a media rule's `set` name)
   audio_models: [google/gemini-3.1-pro-preview, google/gemini-4-argon]
   transcribe_model: thinkingmachines/inkling
   max_audio: 10

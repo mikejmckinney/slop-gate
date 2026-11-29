@@ -1,0 +1,18 @@
+{
+ "seconds": 17.0,
+ "cost": 0.014404,
+ "raw": "{\"findings\": [{\"category\": \"mismatched-pair\", \"severity\": \"advisory\", \"where\": \"ear fins and upper shell seams\", \"evidence\": \"The right ear fin has a recessed base seam and sits outside the main vertical panel line, while the left fin merges smoothly into the upper shell inside the panel line.\"}], \"verdict\": \"pass\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "mismatched-pair",
+   "severity": "advisory",
+   "where": "ear fins and upper shell seams",
+   "evidence": "The right ear fin has a recessed base seam and sits outside the main vertical panel line, while the left fin merges smoothly into the upper shell inside the panel line."
+  }
+ ],
+ "verdict": "pass",
+ "model": "google/gemini-4-argon",
+ "image": "real_drifter",
+ "run": 1
+}

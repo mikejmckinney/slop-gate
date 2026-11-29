@@ -1,0 +1,24 @@
+{
+ "seconds": 48.2,
+ "cost": 0.073608,
+ "raw": "```json\n{\"findings\": [{\"category\": \"hands-limbs\", \"severity\": \"blocking\", \"where\": \"middle finger\", \"evidence\": \"The straight middle finger extends left with its fingernail facing the camera, which is anatomically backwards for a palm-forward hand.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"middle finger and mug body\", \"evidence\": \"The middle finger sticks straight out across the mug instead of wrapping around the handle as specified.\"}], \"verdict\": \"fail\"}\n```",
+ "error": null,
+ "findings": [
+  {
+   "category": "hands-limbs",
+   "severity": "blocking",
+   "where": "middle finger",
+   "evidence": "The straight middle finger extends left with its fingernail facing the camera, which is anatomically backwards for a palm-forward hand."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "middle finger and mug body",
+   "evidence": "The middle finger sticks straight out across the mug instead of wrapping around the handle as specified."
+  }
+ ],
+ "verdict": "fail",
+ "model": "google/gemini-4-neon",
+ "image": "def_mug_grip",
+ "run": 1
+}

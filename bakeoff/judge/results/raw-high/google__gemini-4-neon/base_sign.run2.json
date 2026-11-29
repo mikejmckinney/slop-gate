@@ -1,0 +1,24 @@
+{
+ "seconds": 34.9,
+ "cost": 0.045663,
+ "raw": "{\"findings\": [{\"category\": \"lighting\", \"severity\": \"blocking\", \"where\": \"inner arena behind the archway\", \"evidence\": \"Warm orange light illuminates the left stone pillar and right inner wall inside the arena, showing extra light sources beyond the single lantern specified.\"}, {\"category\": \"lighting\", \"severity\": \"advisory\", \"where\": \"background awning behind the lantern\", \"evidence\": \"Warm orange light from the foreground lantern falls onto the distant arena canopy and poles behind the stone wall despite their separation in depth.\"}], \"verdict\": \"fail\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "lighting",
+   "severity": "blocking",
+   "where": "inner arena behind the archway",
+   "evidence": "Warm orange light illuminates the left stone pillar and right inner wall inside the arena, showing extra light sources beyond the single lantern specified."
+  },
+  {
+   "category": "lighting",
+   "severity": "advisory",
+   "where": "background awning behind the lantern",
+   "evidence": "Warm orange light from the foreground lantern falls onto the distant arena canopy and poles behind the stone wall despite their separation in depth."
+  }
+ ],
+ "verdict": "fail",
+ "model": "google/gemini-4-neon",
+ "image": "base_sign",
+ "run": 2
+}

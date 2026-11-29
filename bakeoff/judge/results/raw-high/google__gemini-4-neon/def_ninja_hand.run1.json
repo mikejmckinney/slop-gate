@@ -1,0 +1,30 @@
+{
+ "seconds": 12.4,
+ "cost": 0.019764,
+ "raw": "```json\n{\n  \"findings\": [\n    {\n      \"category\": \"hands-limbs\",\n      \"severity\": \"blocking\",\n      \"where\": \"raised open hand (upper left)\",\n      \"evidence\": \"The raised hand has six digits instead of five.\"\n    },\n    {\n      \"category\": \"spec-mismatch\",\n      \"severity\": \"blocking\",\n      \"where\": \"bottom framing\",\n      \"evidence\": \"The character is cropped at the waist rather than full body.\"\n    },\n    {\n      \"category\": \"spec-mismatch\",\n      \"severity\": \"blocking\",\n      \"where\": \"left and right hands\",\n      \"evidence\": \"The raised hand and staff-holding hand are swapped from the spec.\"\n    }\n  ],\n  \"verdict\": \"fail\"\n}\n```",
+ "error": null,
+ "findings": [
+  {
+   "category": "hands-limbs",
+   "severity": "blocking",
+   "where": "raised open hand (upper left)",
+   "evidence": "The raised hand has six digits instead of five."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "blocking",
+   "where": "bottom framing",
+   "evidence": "The character is cropped at the waist rather than full body."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "blocking",
+   "where": "left and right hands",
+   "evidence": "The raised hand and staff-holding hand are swapped from the spec."
+  }
+ ],
+ "verdict": "fail",
+ "model": "google/gemini-4-neon",
+ "image": "def_ninja_hand",
+ "run": 1
+}

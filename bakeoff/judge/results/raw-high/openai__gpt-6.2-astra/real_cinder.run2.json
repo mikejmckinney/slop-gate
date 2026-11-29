@@ -1,0 +1,18 @@
+{
+ "seconds": 24.9,
+ "cost": 0.0329172,
+ "raw": "{\n  \"findings\": [\n    {\n      \"category\": \"construction\",\n      \"severity\": \"blocking\",\n      \"where\": \"Copper buckle at the center of the apron belt\",\n      \"evidence\": \"Two short copper tabs point inward from opposite sides of the frame, but neither reaches the belt hole visible between them.\"\n    }\n  ],\n  \"verdict\": \"fail\"\n}",
+ "error": null,
+ "findings": [
+  {
+   "category": "construction",
+   "severity": "blocking",
+   "where": "Copper buckle at the center of the apron belt",
+   "evidence": "Two short copper tabs point inward from opposite sides of the frame, but neither reaches the belt hole visible between them."
+  }
+ ],
+ "verdict": "fail",
+ "model": "openai/gpt-6.2-astra",
+ "image": "real_cinder",
+ "run": 2
+}

@@ -1,0 +1,30 @@
+{
+ "seconds": 12.7,
+ "cost": 0.020169,
+ "raw": "{\"findings\": [{\"category\": \"merged-objects\", \"severity\": \"blocking\", \"where\": \"right side, wooden staff and scarf\", \"evidence\": \"The trailing red scarf seamlessly merges into the top of the wooden staff.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"blocking\", \"where\": \"bottom edge\", \"evidence\": \"The character is cropped at the waist instead of full body.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"blocking\", \"where\": \"character's hands\", \"evidence\": \"The right hand is raised and the left holds the staff, reversing the spec.\"}], \"verdict\": \"fail\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "merged-objects",
+   "severity": "blocking",
+   "where": "right side, wooden staff and scarf",
+   "evidence": "The trailing red scarf seamlessly merges into the top of the wooden staff."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "blocking",
+   "where": "bottom edge",
+   "evidence": "The character is cropped at the waist instead of full body."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "blocking",
+   "where": "character's hands",
+   "evidence": "The right hand is raised and the left holds the staff, reversing the spec."
+  }
+ ],
+ "verdict": "fail",
+ "model": "google/gemini-4-neon",
+ "image": "def_ninja_scarf",
+ "run": 2
+}

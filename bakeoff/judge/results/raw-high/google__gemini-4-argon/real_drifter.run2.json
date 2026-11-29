@@ -1,0 +1,18 @@
+{
+ "seconds": 25.8,
+ "cost": 0.017144,
+ "raw": "{\"findings\": [{\"category\": \"mismatched-pair\", \"severity\": \"advisory\", \"where\": \"ear fins\", \"evidence\": \"The right ear fin has a recessed seam around its base while the left ear fin blends smoothly into the shell with no base seam.\"}], \"verdict\": \"pass\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "mismatched-pair",
+   "severity": "advisory",
+   "where": "ear fins",
+   "evidence": "The right ear fin has a recessed seam around its base while the left ear fin blends smoothly into the shell with no base seam."
+  }
+ ],
+ "verdict": "pass",
+ "model": "google/gemini-4-argon",
+ "image": "real_drifter",
+ "run": 2
+}

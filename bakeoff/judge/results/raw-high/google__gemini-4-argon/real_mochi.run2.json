@@ -1,0 +1,18 @@
+{
+ "seconds": 26.4,
+ "cost": 0.0138758,
+ "raw": "{\"findings\": [{\"category\": \"mismatched-pair\", \"severity\": \"blocking\", \"where\": \"hands / mittens\", \"evidence\": \"The character's right hand is a smooth mitten while the left hand is sculpted with three separate fingers and a thumb.\"}], \"verdict\": \"fail\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "mismatched-pair",
+   "severity": "blocking",
+   "where": "hands / mittens",
+   "evidence": "The character's right hand is a smooth mitten while the left hand is sculpted with three separate fingers and a thumb."
+  }
+ ],
+ "verdict": "fail",
+ "model": "google/gemini-4-argon",
+ "image": "real_mochi",
+ "run": 2
+}

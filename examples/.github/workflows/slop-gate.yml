@@ -31,7 +31,9 @@ jobs:
   slop-judge:
     if: contains(github.event.pull_request.labels.*.name, 'slop-judge')
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    # A full run (20 images and 60 sheet cells, two models at high effort) took
+    # about 8 minutes at the median call time; a job that times out posts no comment.
+    timeout-minutes: 30
     permissions:
       contents: read
       pull-requests: write # the review comment

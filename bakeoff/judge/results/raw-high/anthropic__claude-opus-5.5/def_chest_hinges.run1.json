@@ -1,0 +1,24 @@
+{
+ "seconds": 8.1,
+ "cost": 0.02192,
+ "raw": "{\"findings\": [{\"category\": \"construction\", \"severity\": \"blocking\", \"where\": \"front face, the two straps flanking the central latch\", \"evidence\": \"Both front straps have hinge knuckle barrels sitting right on the lid seam, so the lid is hinged at the front as well as the back and could not open as drawn.\"}, {\"category\": \"count-repetition\", \"severity\": \"blocking\", \"where\": \"hinge hardware overall\", \"evidence\": \"The spec calls for two hinges along the back edge, but the chest shows four hinge assemblies: two on the back of the lid top and two more on the front.\"}], \"verdict\": \"fail\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "construction",
+   "severity": "blocking",
+   "where": "front face, the two straps flanking the central latch",
+   "evidence": "Both front straps have hinge knuckle barrels sitting right on the lid seam, so the lid is hinged at the front as well as the back and could not open as drawn."
+  },
+  {
+   "category": "count-repetition",
+   "severity": "blocking",
+   "where": "hinge hardware overall",
+   "evidence": "The spec calls for two hinges along the back edge, but the chest shows four hinge assemblies: two on the back of the lid top and two more on the front."
+  }
+ ],
+ "verdict": "fail",
+ "model": "anthropic/claude-opus-5.5",
+ "image": "def_chest_hinges",
+ "run": 1
+}

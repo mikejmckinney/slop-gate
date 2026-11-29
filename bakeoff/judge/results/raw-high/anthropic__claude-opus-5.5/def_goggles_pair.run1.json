@@ -1,0 +1,30 @@
+{
+ "seconds": 8.2,
+ "cost": 0.022932,
+ "raw": "{\"findings\": [{\"category\": \"mismatched-pair\", \"severity\": \"blocking\", \"where\": \"lenses, left vs right eyepiece\", \"evidence\": \"The left eyepiece is a round brass cup with a circular lens, but the right eyepiece is a square frame with corner screws, so the two lenses do not match and are not both round as the spec requires.\"}, {\"category\": \"construction\", \"severity\": \"advisory\", \"where\": \"right side of goggles, outer edge of square eyepiece\", \"evidence\": \"The strap attaches to the left eyecup through a buckle and rivet, but nothing comes off the right eyepiece, so the strap cannot form a working loop around the head.\"}, {\"category\": \"lighting\", \"severity\": \"advisory\", \"where\": \"table surface and shadows below goggles\", \"evidence\": \"The light reads as hard, low-angle sunlight with crisp, high-contrast shadow streaks across the table rather than the soft window light the spec asks for.\"}], \"verdict\": \"fail\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "mismatched-pair",
+   "severity": "blocking",
+   "where": "lenses, left vs right eyepiece",
+   "evidence": "The left eyepiece is a round brass cup with a circular lens, but the right eyepiece is a square frame with corner screws, so the two lenses do not match and are not both round as the spec requires."
+  },
+  {
+   "category": "construction",
+   "severity": "advisory",
+   "where": "right side of goggles, outer edge of square eyepiece",
+   "evidence": "The strap attaches to the left eyecup through a buckle and rivet, but nothing comes off the right eyepiece, so the strap cannot form a working loop around the head."
+  },
+  {
+   "category": "lighting",
+   "severity": "advisory",
+   "where": "table surface and shadows below goggles",
+   "evidence": "The light reads as hard, low-angle sunlight with crisp, high-contrast shadow streaks across the table rather than the soft window light the spec asks for."
+  }
+ ],
+ "verdict": "fail",
+ "model": "anthropic/claude-opus-5.5",
+ "image": "def_goggles_pair",
+ "run": 1
+}
