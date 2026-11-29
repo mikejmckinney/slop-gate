@@ -1,0 +1,30 @@
+{
+ "seconds": 13.5,
+ "cost": 0.063392,
+ "raw": "{\"findings\": [{\"category\": \"merged-objects\", \"severity\": \"blocking\", \"where\": \"upper end of the staff, right side of image where the scarf tail curls down\", \"evidence\": \"The long red scarf tail curves down and fades directly into the wooden staff, red becoming brown with no boundary, so the staff has no distinct top end.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"blocking\", \"where\": \"bottom edge of the frame\", \"evidence\": \"The figure is cropped at the waist sash with no legs or feet visible, although the spec asks for a full-body character.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"both arms\", \"evidence\": \"The raised open palm is the character's anatomical right hand (viewer's left) and the staff is in the character's left hand, the reverse of the spec unless it meant viewer's left and right.\"}], \"verdict\": \"fail\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "merged-objects",
+   "severity": "blocking",
+   "where": "upper end of the staff, right side of image where the scarf tail curls down",
+   "evidence": "The long red scarf tail curves down and fades directly into the wooden staff, red becoming brown with no boundary, so the staff has no distinct top end."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "blocking",
+   "where": "bottom edge of the frame",
+   "evidence": "The figure is cropped at the waist sash with no legs or feet visible, although the spec asks for a full-body character."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "both arms",
+   "evidence": "The raised open palm is the character's anatomical right hand (viewer's left) and the staff is in the character's left hand, the reverse of the spec unless it meant viewer's left and right."
+  }
+ ],
+ "verdict": "fail",
+ "model": "anthropic/claude-fable-5.2",
+ "image": "def_ninja_scarf",
+ "run": 1
+}

@@ -1,0 +1,36 @@
+{
+ "seconds": 23.5,
+ "cost": 0.09608,
+ "raw": "{\"findings\": [{\"category\": \"hands-limbs\", \"severity\": \"blocking\", \"where\": \"curled fingers at the mug handle\", \"evidence\": \"Three fingers curl back toward the palm with their tips pointing right, yet their fingernails face the camera on the same side as the creased palm, which a real hand cannot do.\"}, {\"category\": \"hands-limbs\", \"severity\": \"blocking\", \"where\": \"middle finger extended across the mug body\", \"evidence\": \"One finger points straight left with its nail facing the viewer while the adjacent fingers point right with nails also facing the viewer, so digits of one hand show their backs in opposite directions.\"}, {\"category\": \"hands-limbs\", \"severity\": \"advisory\", \"where\": \"top digit above the handle\", \"evidence\": \"The topmost digit reads as another bent finger growing from the knuckle line rather than a thumb, leaving the hand with no clearly formed opposable thumb.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"finger poking through the handle\", \"evidence\": \"The spec asks for fingers wrapped around the handle, but one finger extends straight out and rests its tip against the mug body.\"}], \"verdict\": \"fail\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "hands-limbs",
+   "severity": "blocking",
+   "where": "curled fingers at the mug handle",
+   "evidence": "Three fingers curl back toward the palm with their tips pointing right, yet their fingernails face the camera on the same side as the creased palm, which a real hand cannot do."
+  },
+  {
+   "category": "hands-limbs",
+   "severity": "blocking",
+   "where": "middle finger extended across the mug body",
+   "evidence": "One finger points straight left with its nail facing the viewer while the adjacent fingers point right with nails also facing the viewer, so digits of one hand show their backs in opposite directions."
+  },
+  {
+   "category": "hands-limbs",
+   "severity": "advisory",
+   "where": "top digit above the handle",
+   "evidence": "The topmost digit reads as another bent finger growing from the knuckle line rather than a thumb, leaving the hand with no clearly formed opposable thumb."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "finger poking through the handle",
+   "evidence": "The spec asks for fingers wrapped around the handle, but one finger extends straight out and rests its tip against the mug body."
+  }
+ ],
+ "verdict": "fail",
+ "model": "anthropic/claude-fable-5.2",
+ "image": "def_mug_grip",
+ "run": 1
+}

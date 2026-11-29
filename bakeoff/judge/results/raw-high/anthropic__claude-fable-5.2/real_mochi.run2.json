@@ -1,0 +1,30 @@
+{
+ "seconds": 16.6,
+ "cost": 0.085768,
+ "raw": "{\"findings\": [{\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"whole figure orientation\", \"evidence\": \"The body is turned roughly 25-30 degrees, with the backpack and its side pouch clearly visible behind the shoulder, rather than the near-front 10 degrees the spec asks for.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"ears\", \"evidence\": \"The ears are tall, well over half the head's height, rather than the short thick ears specified.\"}, {\"category\": \"mismatched-pair\", \"severity\": \"advisory\", \"where\": \"shoulder patches\", \"evidence\": \"The viewer-right shoulder has a distinct tan oval patch, while the viewer-left shoulder shows only a faint pale shape with no matching colour.\"}], \"verdict\": \"pass\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "whole figure orientation",
+   "evidence": "The body is turned roughly 25-30 degrees, with the backpack and its side pouch clearly visible behind the shoulder, rather than the near-front 10 degrees the spec asks for."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "ears",
+   "evidence": "The ears are tall, well over half the head's height, rather than the short thick ears specified."
+  },
+  {
+   "category": "mismatched-pair",
+   "severity": "advisory",
+   "where": "shoulder patches",
+   "evidence": "The viewer-right shoulder has a distinct tan oval patch, while the viewer-left shoulder shows only a faint pale shape with no matching colour."
+  }
+ ],
+ "verdict": "pass",
+ "model": "anthropic/claude-fable-5.2",
+ "image": "real_mochi",
+ "run": 2
+}

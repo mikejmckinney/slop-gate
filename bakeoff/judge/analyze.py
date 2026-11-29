@@ -9,7 +9,7 @@ import json
 from itertools import combinations
 from pathlib import Path
 
-from score import RAW, load
+from score import load, out_name
 
 HERE = Path(__file__).resolve().parent
 
@@ -31,8 +31,7 @@ def false_claims(raw, model, image, run, pairs):
 
 def main() -> None:
     pairs, defects, raw, _ = load()
-    suffix = "" if RAW == "raw" else f"-{RAW}"
-    summary = json.loads((HERE / "results" / f"summary{suffix}.json").read_text())
+    summary = json.loads((HERE / "results" / out_name("summary")).read_text())
     models = sorted(raw)
     per_defect = {
         key: {
@@ -64,7 +63,7 @@ def main() -> None:
         )
     ensembles.sort(key=lambda e: (-e["recall"], e["cost_per_image_usd"]))
     out = {"per_defect": per_defect, "ensembles_top10": ensembles[:10]}
-    (HERE / "results" / f"analysis{suffix}.json").write_text(json.dumps(out, indent=1))
+    (HERE / "results" / out_name("analysis")).write_text(json.dumps(out, indent=1))
     short = {m: m.split("/")[1][:14] for m in models}
     print(f"{'defect':40s} " + " ".join(f"{short[m]:>14s}" for m in models))
     for key, row in per_defect.items():

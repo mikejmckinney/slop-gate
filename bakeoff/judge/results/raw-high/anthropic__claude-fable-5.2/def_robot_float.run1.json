@@ -1,0 +1,18 @@
+{
+ "seconds": 12.1,
+ "cost": 0.055952,
+ "raw": "{\"findings\": [{\"category\": \"contact-weight\", \"severity\": \"blocking\", \"where\": \"both tread feet and the ground shadow beneath them\", \"evidence\": \"The treads sit tilted above a soft shadow that is detached and offset below them, with no contact shadow where either tread meets the floor, so the heavy robot reads as floating rather than standing.\"}], \"verdict\": \"fail\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "contact-weight",
+   "severity": "blocking",
+   "where": "both tread feet and the ground shadow beneath them",
+   "evidence": "The treads sit tilted above a soft shadow that is detached and offset below them, with no contact shadow where either tread meets the floor, so the heavy robot reads as floating rather than standing."
+  }
+ ],
+ "verdict": "fail",
+ "model": "anthropic/claude-fable-5.2",
+ "image": "def_robot_float",
+ "run": 1
+}

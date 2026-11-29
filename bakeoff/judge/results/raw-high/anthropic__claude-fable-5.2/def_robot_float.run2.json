@@ -1,0 +1,24 @@
+{
+ "seconds": 12.3,
+ "cost": 0.057392,
+ "raw": "{\"findings\": [{\"category\": \"contact-weight\", \"severity\": \"blocking\", \"where\": \"both tread feet and the ground shadow beneath them\", \"evidence\": \"The left tread is tilted with its bottom edge sloping off the ground and both treads sit above a soft, detached shadow with a visible gap, so the heavy robot reads as hovering rather than standing.\"}, {\"category\": \"mismatched-pair\", \"severity\": \"advisory\", \"where\": \"left versus right tread units\", \"evidence\": \"The two treads are drawn at different tilts and with different silhouettes, one a slanted parallelogram and the other taller and more upright, so they do not read as a matching pair planted on the same ground plane.\"}], \"verdict\": \"fail\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "contact-weight",
+   "severity": "blocking",
+   "where": "both tread feet and the ground shadow beneath them",
+   "evidence": "The left tread is tilted with its bottom edge sloping off the ground and both treads sit above a soft, detached shadow with a visible gap, so the heavy robot reads as hovering rather than standing."
+  },
+  {
+   "category": "mismatched-pair",
+   "severity": "advisory",
+   "where": "left versus right tread units",
+   "evidence": "The two treads are drawn at different tilts and with different silhouettes, one a slanted parallelogram and the other taller and more upright, so they do not read as a matching pair planted on the same ground plane."
+  }
+ ],
+ "verdict": "fail",
+ "model": "anthropic/claude-fable-5.2",
+ "image": "def_robot_float",
+ "run": 2
+}

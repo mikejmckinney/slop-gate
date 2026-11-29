@@ -1,0 +1,18 @@
+{
+ "seconds": 16.5,
+ "cost": 0.07096,
+ "raw": "{\"findings\": [{\"category\": \"construction\", \"severity\": \"blocking\", \"where\": \"two iron hinges on top of the lid\", \"evidence\": \"Both hinges sit on the lid's top surface with their barrels at a seam between two lid planks, not at the back edge where lid meets body as the spec asks, so they could not pivot the lid open.\"}], \"verdict\": \"fail\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "construction",
+   "severity": "blocking",
+   "where": "two iron hinges on top of the lid",
+   "evidence": "Both hinges sit on the lid's top surface with their barrels at a seam between two lid planks, not at the back edge where lid meets body as the spec asks, so they could not pivot the lid open."
+  }
+ ],
+ "verdict": "fail",
+ "model": "anthropic/claude-fable-5.2",
+ "image": "base_chest",
+ "run": 1
+}

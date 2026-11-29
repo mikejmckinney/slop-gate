@@ -1,0 +1,30 @@
+{
+ "seconds": 13.7,
+ "cost": 0.06096,
+ "raw": "{\"findings\": [{\"category\": \"count-repetition\", \"severity\": \"blocking\", \"where\": \"front face of the chest, either side of the latch\", \"evidence\": \"Two extra iron strap hinges with barrels sit on the front face flanking the latch, making four hinges in total where the spec asks for two along the back edge only.\"}, {\"category\": \"construction\", \"severity\": \"blocking\", \"where\": \"front hinges and lid seam\", \"evidence\": \"Hinges are mounted on the opening side of the lid next to the latch, so the lid would be pinned shut, and their barrels sit at different heights that do not follow a single lid seam.\"}, {\"category\": \"construction\", \"severity\": \"advisory\", \"where\": \"two hinges on top of the lid\", \"evidence\": \"The upper hinges sit on the top of the curved lid with their barrels at a plank ridge rather than at the joint between lid and body at the back, so they do not hinge anything.\"}], \"verdict\": \"fail\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "count-repetition",
+   "severity": "blocking",
+   "where": "front face of the chest, either side of the latch",
+   "evidence": "Two extra iron strap hinges with barrels sit on the front face flanking the latch, making four hinges in total where the spec asks for two along the back edge only."
+  },
+  {
+   "category": "construction",
+   "severity": "blocking",
+   "where": "front hinges and lid seam",
+   "evidence": "Hinges are mounted on the opening side of the lid next to the latch, so the lid would be pinned shut, and their barrels sit at different heights that do not follow a single lid seam."
+  },
+  {
+   "category": "construction",
+   "severity": "advisory",
+   "where": "two hinges on top of the lid",
+   "evidence": "The upper hinges sit on the top of the curved lid with their barrels at a plank ridge rather than at the joint between lid and body at the back, so they do not hinge anything."
+  }
+ ],
+ "verdict": "fail",
+ "model": "anthropic/claude-fable-5.2",
+ "image": "def_chest_hinges",
+ "run": 1
+}

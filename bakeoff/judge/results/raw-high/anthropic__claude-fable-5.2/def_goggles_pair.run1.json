@@ -1,0 +1,24 @@
+{
+ "seconds": 8.2,
+ "cost": 0.040864,
+ "raw": "{\"findings\": [{\"category\": \"mismatched-pair\", \"severity\": \"blocking\", \"where\": \"the two lens frames of the goggles\", \"evidence\": \"The left lens is a round brass-rimmed eyecup while the right lens is a square frame with corner screws, so the pair does not match and contradicts the spec's two matching round lenses.\"}, {\"category\": \"construction\", \"severity\": \"advisory\", \"where\": \"right side of the goggles, beside the square frame\", \"evidence\": \"The leather strap attaches with a rivet and ring only on the left side; no strap or attachment hardware is visible leaving the right lens frame.\"}], \"verdict\": \"fail\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "mismatched-pair",
+   "severity": "blocking",
+   "where": "the two lens frames of the goggles",
+   "evidence": "The left lens is a round brass-rimmed eyecup while the right lens is a square frame with corner screws, so the pair does not match and contradicts the spec's two matching round lenses."
+  },
+  {
+   "category": "construction",
+   "severity": "advisory",
+   "where": "right side of the goggles, beside the square frame",
+   "evidence": "The leather strap attaches with a rivet and ring only on the left side; no strap or attachment hardware is visible leaving the right lens frame."
+  }
+ ],
+ "verdict": "fail",
+ "model": "anthropic/claude-fable-5.2",
+ "image": "def_goggles_pair",
+ "run": 1
+}

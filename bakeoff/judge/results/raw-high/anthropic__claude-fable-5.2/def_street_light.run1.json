@@ -1,0 +1,36 @@
+{
+ "seconds": 14.3,
+ "cost": 0.0642,
+ "raw": "{\"findings\": [{\"category\": \"lighting\", \"severity\": \"blocking\", \"where\": \"sky, upper left, and the scene's overall lighting\", \"evidence\": \"The sun is visible ahead of the viewer, low in the sky with warm golden-hour light and long shadows, where the spec asks for a high noon sun behind the viewer's left shoulder casting short shadows forward and to the right.\"}, {\"category\": \"lighting\", \"severity\": \"advisory\", \"where\": \"street shadow beside the right-hand stall, lower right\", \"evidence\": \"A broad shadow lies on the cobbles to the left of the right-hand stall, which implies light from the right although the visible sun is at upper left.\"}, {\"category\": \"lighting\", \"severity\": \"advisory\", \"where\": \"foreground fruit baskets under the left awning\", \"evidence\": \"The baskets and fruit are brightly lit on their viewer-facing side although they sit under an awning with the sun behind the stall.\"}, {\"category\": \"cinematic-default\", \"severity\": \"advisory\", \"where\": \"sun glare and haze, upper left\", \"evidence\": \"Heavy bloom and a golden haze wash the sky and rooftops, which the spec's plain noon lighting did not ask for.\"}], \"verdict\": \"fail\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "lighting",
+   "severity": "blocking",
+   "where": "sky, upper left, and the scene's overall lighting",
+   "evidence": "The sun is visible ahead of the viewer, low in the sky with warm golden-hour light and long shadows, where the spec asks for a high noon sun behind the viewer's left shoulder casting short shadows forward and to the right."
+  },
+  {
+   "category": "lighting",
+   "severity": "advisory",
+   "where": "street shadow beside the right-hand stall, lower right",
+   "evidence": "A broad shadow lies on the cobbles to the left of the right-hand stall, which implies light from the right although the visible sun is at upper left."
+  },
+  {
+   "category": "lighting",
+   "severity": "advisory",
+   "where": "foreground fruit baskets under the left awning",
+   "evidence": "The baskets and fruit are brightly lit on their viewer-facing side although they sit under an awning with the sun behind the stall."
+  },
+  {
+   "category": "cinematic-default",
+   "severity": "advisory",
+   "where": "sun glare and haze, upper left",
+   "evidence": "Heavy bloom and a golden haze wash the sky and rooftops, which the spec's plain noon lighting did not ask for."
+  }
+ ],
+ "verdict": "fail",
+ "model": "anthropic/claude-fable-5.2",
+ "image": "def_street_light",
+ "run": 1
+}

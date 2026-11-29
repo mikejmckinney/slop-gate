@@ -1,0 +1,24 @@
+{
+ "seconds": 41.7,
+ "cost": 0.1608,
+ "raw": "{\"findings\": [{\"category\": \"hands-limbs\", \"severity\": \"blocking\", \"where\": \"fingers in and around the mug handle\", \"evidence\": \"Three fingers are curled with their nails facing the viewer and tips pointing back toward the wrist, while the long finger between them points the opposite way across the mug and also shows its nail, which one hand cannot do from a single side.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"long finger extended across the mug body\", \"evidence\": \"One finger pokes straight through the handle loop and lies flat across the front of the mug instead of wrapping around the handle as the spec describes.\"}], \"verdict\": \"fail\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "hands-limbs",
+   "severity": "blocking",
+   "where": "fingers in and around the mug handle",
+   "evidence": "Three fingers are curled with their nails facing the viewer and tips pointing back toward the wrist, while the long finger between them points the opposite way across the mug and also shows its nail, which one hand cannot do from a single side."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "long finger extended across the mug body",
+   "evidence": "One finger pokes straight through the handle loop and lies flat across the front of the mug instead of wrapping around the handle as the spec describes."
+  }
+ ],
+ "verdict": "fail",
+ "model": "anthropic/claude-fable-5.2",
+ "image": "def_mug_grip",
+ "run": 2
+}

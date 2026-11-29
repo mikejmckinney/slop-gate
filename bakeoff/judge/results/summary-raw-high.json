@@ -1,4 +1,15 @@
 {
+ "anthropic/claude-fable-5.2": {
+  "planted_recall": 0.95,
+  "natural_recall": 0.312,
+  "precision": 1.0,
+  "false_alarm_rate": 0.0,
+  "consistency": 0.923,
+  "invalid_rate": 0.0,
+  "cost_per_image_usd": 0.07234,
+  "median_seconds": 15.7,
+  "calls": 52
+ },
  "anthropic/claude-opus-5.5": {
   "planted_recall": 0.65,
   "natural_recall": 0.688,

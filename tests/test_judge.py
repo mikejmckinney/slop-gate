@@ -517,7 +517,7 @@ class CallTests(unittest.TestCase):
             judge._call("m/a", "sys", [], judge.parse, 5, effort="low")
         self.assertEqual([b["reasoning"] for b in sent], [{"effort": "high"}, {"effort": "low"}])
         self.assertEqual(sent[0]["max_tokens"], 16000)
-        self.assertEqual(judge.DEFAULT_MODELS, ["google/gemini-4-neon", "openai/gpt-6.2-astra"])
+        self.assertEqual(judge.DEFAULT_MODELS, ["anthropic/claude-opus-5.5", "google/gemini-4-argon"])
 
 
 if __name__ == "__main__":

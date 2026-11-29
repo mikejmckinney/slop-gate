@@ -1,0 +1,11 @@
+{
+ "seconds": 9.2,
+ "cost": 0.039024,
+ "raw": "{\"findings\": [], \"verdict\": \"pass\"}",
+ "error": null,
+ "findings": [],
+ "verdict": "pass",
+ "model": "anthropic/claude-fable-5.2",
+ "image": "base_sign",
+ "run": 1
+}

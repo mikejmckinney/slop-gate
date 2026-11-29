@@ -1,0 +1,30 @@
+{
+ "seconds": 17.8,
+ "cost": 0.078792,
+ "raw": "{\"findings\": [{\"category\": \"spec-mismatch\", \"severity\": \"blocking\", \"where\": \"bottom edge of the frame, at the ninja's waist\", \"evidence\": \"The figure is cropped at the red waist sash with no hips, legs, or feet visible, though the spec asks for a full body.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"both arms\", \"evidence\": \"The raised open palm is on the character's anatomical right arm (viewer's left) and the staff is in the character's left hand, the reverse of the spec unless it meant screen-left and screen-right.\"}, {\"category\": \"face\", \"severity\": \"advisory\", \"where\": \"eyes in the mask opening\", \"evidence\": \"The viewer-left eye is a large round circle with a small pupil looking up and sideways, while the other eye is a narrow slit looking forward, so the two differ in scale and gaze.\"}], \"verdict\": \"fail\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "spec-mismatch",
+   "severity": "blocking",
+   "where": "bottom edge of the frame, at the ninja's waist",
+   "evidence": "The figure is cropped at the red waist sash with no hips, legs, or feet visible, though the spec asks for a full body."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "both arms",
+   "evidence": "The raised open palm is on the character's anatomical right arm (viewer's left) and the staff is in the character's left hand, the reverse of the spec unless it meant screen-left and screen-right."
+  },
+  {
+   "category": "face",
+   "severity": "advisory",
+   "where": "eyes in the mask opening",
+   "evidence": "The viewer-left eye is a large round circle with a small pupil looking up and sideways, while the other eye is a narrow slit looking forward, so the two differ in scale and gaze."
+  }
+ ],
+ "verdict": "fail",
+ "model": "anthropic/claude-fable-5.2",
+ "image": "def_ninja_eyes",
+ "run": 1
+}

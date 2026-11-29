@@ -59,7 +59,7 @@ media:
 
 # Advisory model review of images and audio (the slop-judge job). Every key is optional.
 judge:
-  models: [google/gemini-4-neon, openai/gpt-6.2-astra]
+  models: [anthropic/claude-opus-5.5, google/gemini-4-argon]
   reasoning_effort: high # none, minimal, low, medium, high, xhigh
   max_images: 20
   max_cells: 60 # cells cut from sheets (a media rule's `sheet: {cols, rows}`)

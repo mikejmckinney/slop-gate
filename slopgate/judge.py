@@ -483,12 +483,11 @@ def sheet_cells(
 
 # ------------------------------------------------------------------ PR job
 
-# Chosen by the owner on 2026-11-28 from the stamp-sheet tests (bakeoff/judge/sheets):
-# on known defects Neon found the most one stamp at a time (14 of 16) and Astra
-# the most on a whole sheet (5 of 8). They replace Opus and Argon, the pair the
-# 2026-10-27 bakeoff chose (bakeoff/judge/README.md). That bakeoff has not been
-# rerun with the new pair, and the README says what that leaves unknown.
-DEFAULT_MODELS = ["google/gemini-4-neon", "openai/gpt-6.2-astra"]
+# Opus finds when an image doesn't match its spec; Argon finds anatomy, contact and
+# counting. In the high-effort rerun of the 2026-10-27 bakeoff (bakeoff/judge/README.md)
+# they caught 32 of 36 defect-runs, more than any other pair tried, at $0.040 an image.
+# Neon with Astra (the defaults for a day) caught 27, Opus with Neon 29, Fable with Neon 26.
+DEFAULT_MODELS = ["anthropic/claude-opus-5.5", "google/gemini-4-argon"]
 DEFAULT_MAX_IMAGES = 20
 NO_SPEC = (
     "No spec was provided. Judge only defects that are wrong in any style: contradictions "
