@@ -90,7 +90,7 @@ spots ([`results/analysis.json`](results/analysis.json)):
 
 The defaults changed to Neon and Astra on the strength of the
 [stamp-sheet tests](sheets/README.md), so the same 26 images were run again,
-twice each, through four models at reasoning effort high with the current
+twice each, through five models at reasoning effort high with the current
 rubric. The replies are in [`results/raw-high`](results/raw-high); the first
 run's stay in `results/raw`.
 
@@ -106,12 +106,14 @@ run's stay in `results/raw`.
 |---|---|---|---|
 | Opus 5.5 + Gemini 4 Argon | **0.89** (32) | 2 | $0.040 |
 | Opus 5.5 + GPT-6.2 Astra | 0.86 (31) | 0 | $0.059 |
+| Fable 5.2 + Opus 5.5 | 0.83 (30) | 0 | $0.101 |
 | Opus 5.5 + Gemini 4 Neon | 0.81 (29) | 0 | $0.079 |
 | Gemini 4 Argon + GPT-6.2 Astra | 0.75 (27) | 2 | $0.042 |
 | Gemini 4 Neon + GPT-6.2 Astra | 0.75 (27) | 0 | $0.080 |
-| Gemini 4 Argon + Gemini 4 Neon | 0.67 (24) | 2 | $0.062 |
+| Fable 5.2 + GPT-6.2 Astra | 0.75 (27) | 0 | $0.102 |
+| Fable 5.2 + Gemini 4 Argon | 0.72 (26) | 2 | $0.084 |
 | Fable 5.2 + Gemini 4 Neon | 0.72 (26) | 0 | $0.122 |
-| Fable 5.2 + Opus 5.5 | 0.83 (30) | 0 | $0.101 |
+| Gemini 4 Argon + Gemini 4 Neon | 0.67 (24) | 2 | $0.062 |
 
 What it says:
 
