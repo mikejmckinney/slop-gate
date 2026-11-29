@@ -16,8 +16,8 @@ white, no text, no border ring. Each was drawn by
 
 - **Names:** `b3` is the third stamp bakeoff. **firm** is the version of the
   prompt that says the sheet is plain white paper at its start and again at
-  its end; the 30-stamp sheet drawn without those sentences came back on a
-  dark background. **a** and **b** are two draws of the same prompt.
+  its end; the 30-stamp sheet drawn about half an hour earlier without those
+  sentences came back on a dark background. **a** and **b** are two draws of the same prompt.
   `regions30-a` and `-b` are the same prompt with the regions.
 - **Subjects:** [`subjects-landmarks.json`](subjects-landmarks.json) (ten
   cities, then twenty well-known ones) and
