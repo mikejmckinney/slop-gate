@@ -573,7 +573,9 @@ and made no medium or high finding on the clean clips, at about $0.014 per
   sentence that mentions one stays), only text by owners, members and
   collaborators is edited, slop-gate's own report comments are skipped, and
   only the footer block at the very end goes: a footer-like line further up, or
-  one quoted in a code fence, stays. Edits made with the workflow token
+  one in code (a fence of either style, closed or not, or indented code), stays.
+  The gate's check still reports a footer-like line anywhere in a PR
+  description; removal is narrower on purpose, because it edits the text. Edits made with the workflow token
   don't start new workflow runs, so nothing loops. One gap: whether editing a closed PR's
   description triggers a gate run is untested, so such a footer may stay until
   the next backfill.

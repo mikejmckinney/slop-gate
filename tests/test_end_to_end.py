@@ -128,6 +128,25 @@ class StripFooterTests(unittest.TestCase):
         body = f"The footer looks like:\n\n~~~\n{self.footer}\n~~~\n"
         self.assertEqual(strip_footers(body), (body, 0))
 
+    def test_leaves_a_footer_in_a_fence_that_is_never_closed(self):
+        # An unclosed fence runs to the end of the text, so its last line is code.
+        for fence in ("```", "~~~", "````text"):
+            with self.subTest(fence=fence):
+                body = f"Logs:\n\n{fence}\nstep one\n{self.footer}\n"
+                self.assertEqual(strip_footers(body), (body, 0))
+
+    def test_a_shorter_or_other_fence_does_not_close_a_fence(self):
+        body = f"Example:\n\n````\n```\n~~~\n{self.footer}\n"
+        self.assertEqual(strip_footers(body), (body, 0))
+
+    def test_leaves_a_footer_in_indented_code_at_the_end(self):
+        body = f"Example:\n\n    {self.footer}\n"
+        self.assertEqual(strip_footers(body), (body, 0))
+
+    def test_removes_the_footer_after_a_closed_fence(self):
+        body = f"Logs:\n\n~~~\nstep one\n~~~\n\n---\n{self.footer}\n"
+        self.assertEqual(strip_footers(body), ("Logs:\n\n~~~\nstep one\n~~~\n", 1))
+
     def test_keeps_a_footer_like_line_above_the_real_footer(self):
         body = f"Notes.\n\n{self.footer}\n\nThe last paragraph.\n\n---\n{self.footer}\n"
         self.assertEqual(strip_footers(body), (f"Notes.\n\n{self.footer}\n\nThe last paragraph.\n", 1))
