@@ -59,22 +59,25 @@ def check_pr(vale_ini: Path, title: str, body: str) -> list[Finding]:
 
 
 def _split_footers(body: str) -> tuple[list[str], list[str]]:
-    """The body's lines without footer lines, and the footer lines removed.
+    """The body's lines without its trailing footer block, and the footer lines removed.
 
-    Lines inside code fences stay, so a body that quotes a footer is left for
-    a person.
+    Only the block at the very end is a footer: footer lines, with the rules and
+    blank lines among them. Reading back from the end stops at the first other
+    line, so a footer-like line inside the text, a quoted one, or one in a code
+    fence of either style (its closing ``` or ~~~ stops the read) stays as it is.
+    This edits other people's text (slopgate/footers.py), so it errs on keeping it.
     """
-    kept: list[str] = []
+    lines = body.splitlines()
     removed: list[str] = []
-    in_fence = False
-    for line in body.splitlines():
-        if line.lstrip().startswith("```"):
-            in_fence = not in_fence
-        if not in_fence and PR_FOOTER.fullmatch(line):
-            removed.append(line)
-        else:
-            kept.append(line)
-    return kept, removed
+    end = len(lines)
+    while end:
+        line = lines[end - 1]
+        if PR_FOOTER.fullmatch(line):
+            removed.insert(0, line)
+        elif line.strip() and not _RULE_LINE.fullmatch(line):
+            break
+        end -= 1
+    return (lines[:end], removed) if removed else (lines, [])
 
 
 def footer_lines(body: str) -> list[str]:
