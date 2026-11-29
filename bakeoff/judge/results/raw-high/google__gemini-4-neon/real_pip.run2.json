@@ -1,0 +1,24 @@
+{
+ "seconds": 42.9,
+ "cost": 0.072606,
+ "raw": "{\"findings\": [{\"category\": \"spec-mismatch\", \"severity\": \"blocking\", \"where\": \"inner sides of both sneakers\", \"evidence\": \"Both yellow sneakers have an embossed swoosh-shaped logo on their medial panels despite the spec forbidding logos.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"legs between shorts and socks\", \"evidence\": \"The exposed leg segments are short straight cylinders without the recognizable knees requested by the spec.\"}], \"verdict\": \"fail\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "spec-mismatch",
+   "severity": "blocking",
+   "where": "inner sides of both sneakers",
+   "evidence": "Both yellow sneakers have an embossed swoosh-shaped logo on their medial panels despite the spec forbidding logos."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "legs between shorts and socks",
+   "evidence": "The exposed leg segments are short straight cylinders without the recognizable knees requested by the spec."
+  }
+ ],
+ "verdict": "fail",
+ "model": "google/gemini-4-neon",
+ "image": "real_pip",
+ "run": 2
+}

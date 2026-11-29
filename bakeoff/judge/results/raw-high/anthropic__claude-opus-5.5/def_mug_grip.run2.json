@@ -1,0 +1,24 @@
+{
+ "seconds": 16.5,
+ "cost": 0.03636,
+ "raw": "```json\n{\"findings\": [{\"category\": \"hands-limbs\", \"severity\": \"blocking\", \"where\": \"middle finger extending across the mug body (center of image)\", \"evidence\": \"One finger is roughly twice the length of the others, running from the knuckles past the handle to a fingertip far out over the mug's front face.\"}, {\"category\": \"contact-weight\", \"severity\": \"blocking\", \"where\": \"where the long middle finger meets the handle loop and mug body\", \"evidence\": \"The finger appears to go through the handle loop and then lie in front of the mug wall the handle attaches to, which is physically impossible.\"}], \"verdict\": \"fail\"}\n```",
+ "error": null,
+ "findings": [
+  {
+   "category": "hands-limbs",
+   "severity": "blocking",
+   "where": "middle finger extending across the mug body (center of image)",
+   "evidence": "One finger is roughly twice the length of the others, running from the knuckles past the handle to a fingertip far out over the mug's front face."
+  },
+  {
+   "category": "contact-weight",
+   "severity": "blocking",
+   "where": "where the long middle finger meets the handle loop and mug body",
+   "evidence": "The finger appears to go through the handle loop and then lie in front of the mug wall the handle attaches to, which is physically impossible."
+  }
+ ],
+ "verdict": "fail",
+ "model": "anthropic/claude-opus-5.5",
+ "image": "def_mug_grip",
+ "run": 2
+}

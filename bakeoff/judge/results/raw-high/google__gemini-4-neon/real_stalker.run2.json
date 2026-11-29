@@ -1,0 +1,18 @@
+{
+ "seconds": 32.8,
+ "cost": 0.049914,
+ "raw": "{\"findings\": [{\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"beneath the creature's feet and underbody\", \"evidence\": \"Soft cast shadows appear on an implied ground surface despite the spec requesting no ground plane and no cast shadow.\"}], \"verdict\": \"pass\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "beneath the creature's feet and underbody",
+   "evidence": "Soft cast shadows appear on an implied ground surface despite the spec requesting no ground plane and no cast shadow."
+  }
+ ],
+ "verdict": "pass",
+ "model": "google/gemini-4-neon",
+ "image": "real_stalker",
+ "run": 2
+}

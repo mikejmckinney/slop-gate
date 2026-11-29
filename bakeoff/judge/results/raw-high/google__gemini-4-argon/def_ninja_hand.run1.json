@@ -1,0 +1,30 @@
+{
+ "seconds": 13.7,
+ "cost": 0.00961,
+ "raw": "{\"findings\": [{\"category\": \"hands-limbs\", \"severity\": \"blocking\", \"where\": \"raised hand on viewer's left\", \"evidence\": \"The open palm has six digits (five fingers plus a thumb) instead of five.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"blocking\", \"where\": \"overall framing\", \"evidence\": \"The character is cropped at the waist rather than showing the full body.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"left and right arms\", \"evidence\": \"The character's anatomical right hand is raised and the left hand holds the staff, reversing the specified hands.\"}], \"verdict\": \"fail\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "hands-limbs",
+   "severity": "blocking",
+   "where": "raised hand on viewer's left",
+   "evidence": "The open palm has six digits (five fingers plus a thumb) instead of five."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "blocking",
+   "where": "overall framing",
+   "evidence": "The character is cropped at the waist rather than showing the full body."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "left and right arms",
+   "evidence": "The character's anatomical right hand is raised and the left hand holds the staff, reversing the specified hands."
+  }
+ ],
+ "verdict": "fail",
+ "model": "google/gemini-4-argon",
+ "image": "def_ninja_hand",
+ "run": 1
+}

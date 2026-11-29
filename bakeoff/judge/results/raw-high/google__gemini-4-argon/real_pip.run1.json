@@ -1,0 +1,24 @@
+{
+ "seconds": 24.4,
+ "cost": 0.015668,
+ "raw": "{\"findings\": [{\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"hands\", \"evidence\": \"The character has four-fingered gloves or hands instead of the requested cream mittens.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"legs\", \"evidence\": \"The short leg segments between the shorts and socks are smooth cylinders without recognizable knees.\"}], \"verdict\": \"pass\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "hands",
+   "evidence": "The character has four-fingered gloves or hands instead of the requested cream mittens."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "legs",
+   "evidence": "The short leg segments between the shorts and socks are smooth cylinders without recognizable knees."
+  }
+ ],
+ "verdict": "pass",
+ "model": "google/gemini-4-argon",
+ "image": "real_pip",
+ "run": 1
+}

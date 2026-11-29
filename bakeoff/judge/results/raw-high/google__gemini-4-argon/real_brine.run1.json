@@ -1,0 +1,24 @@
+{
+ "seconds": 32.2,
+ "cost": 0.017576,
+ "raw": "{\"findings\": [{\"category\": \"mismatched-pair\", \"severity\": \"advisory\", \"where\": \"brown backpack shoulder straps\", \"evidence\": \"The strap on the character's right shoulder has a brass buckle while the matching strap on the left shoulder has none.\"}, {\"category\": \"construction\", \"severity\": \"advisory\", \"where\": \"air cylinder on the back\", \"evidence\": \"The air cylinder sits far to the character's right side behind the arm rather than centered between the two shoulder straps.\"}], \"verdict\": \"pass\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "mismatched-pair",
+   "severity": "advisory",
+   "where": "brown backpack shoulder straps",
+   "evidence": "The strap on the character's right shoulder has a brass buckle while the matching strap on the left shoulder has none."
+  },
+  {
+   "category": "construction",
+   "severity": "advisory",
+   "where": "air cylinder on the back",
+   "evidence": "The air cylinder sits far to the character's right side behind the arm rather than centered between the two shoulder straps."
+  }
+ ],
+ "verdict": "pass",
+ "model": "google/gemini-4-argon",
+ "image": "real_brine",
+ "run": 1
+}

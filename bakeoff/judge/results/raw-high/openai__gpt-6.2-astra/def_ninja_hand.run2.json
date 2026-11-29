@@ -1,0 +1,30 @@
+{
+ "seconds": 10.0,
+ "cost": 0.0145512,
+ "raw": "{\n  \"findings\": [\n    {\n      \"category\": \"hands-limbs\",\n      \"severity\": \"blocking\",\n      \"where\": \"Raised palm at upper left\",\n      \"evidence\": \"Five fingers fan out above the palm, with a separate thumb on the right, making six digits instead of five.\"\n    },\n    {\n      \"category\": \"spec-mismatch\",\n      \"severity\": \"blocking\",\n      \"where\": \"Both arms\",\n      \"evidence\": \"The ninja raises the right hand and holds the staff in the left, reversing the specified pose.\"\n    },\n    {\n      \"category\": \"spec-mismatch\",\n      \"severity\": \"blocking\",\n      \"where\": \"Bottom edge of the frame\",\n      \"evidence\": \"The frame cuts the ninja off at the waist, omitting the legs and feet from the requested full-body view.\"\n    }\n  ],\n  \"verdict\": \"fail\"\n}",
+ "error": null,
+ "findings": [
+  {
+   "category": "hands-limbs",
+   "severity": "blocking",
+   "where": "Raised palm at upper left",
+   "evidence": "Five fingers fan out above the palm, with a separate thumb on the right, making six digits instead of five."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "blocking",
+   "where": "Both arms",
+   "evidence": "The ninja raises the right hand and holds the staff in the left, reversing the specified pose."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "blocking",
+   "where": "Bottom edge of the frame",
+   "evidence": "The frame cuts the ninja off at the waist, omitting the legs and feet from the requested full-body view."
+  }
+ ],
+ "verdict": "fail",
+ "model": "openai/gpt-6.2-astra",
+ "image": "def_ninja_hand",
+ "run": 2
+}

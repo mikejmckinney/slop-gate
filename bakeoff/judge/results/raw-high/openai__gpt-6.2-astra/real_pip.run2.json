@@ -1,0 +1,24 @@
+{
+ "seconds": 46.4,
+ "cost": 0.0594904,
+ "raw": "{\n  \"findings\": [\n    {\n      \"category\": \"spec-mismatch\",\n      \"severity\": \"advisory\",\n      \"where\": \"Cream hand beside the satchel, on the viewer\u2019s left\",\n      \"evidence\": \"Separate curled fingertips are visible beneath the thumb instead of the single joined finger section of a mitten.\"\n    },\n    {\n      \"category\": \"spec-mismatch\",\n      \"severity\": \"advisory\",\n      \"where\": \"Both legs between the shorts cuffs and socks\",\n      \"evidence\": \"The exposed orange sections have nearly straight sides with no change in contour to indicate the requested knees.\"\n    }\n  ],\n  \"verdict\": \"pass\"\n}",
+ "error": null,
+ "findings": [
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "Cream hand beside the satchel, on the viewer\u2019s left",
+   "evidence": "Separate curled fingertips are visible beneath the thumb instead of the single joined finger section of a mitten."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "Both legs between the shorts cuffs and socks",
+   "evidence": "The exposed orange sections have nearly straight sides with no change in contour to indicate the requested knees."
+  }
+ ],
+ "verdict": "pass",
+ "model": "openai/gpt-6.2-astra",
+ "image": "real_pip",
+ "run": 2
+}

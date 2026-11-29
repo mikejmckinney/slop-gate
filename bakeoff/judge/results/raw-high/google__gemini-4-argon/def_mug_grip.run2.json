@@ -1,0 +1,24 @@
+{
+ "seconds": 19.4,
+ "cost": 0.012286,
+ "raw": "{\"findings\": [{\"category\": \"hands-limbs\", \"severity\": \"blocking\", \"where\": \"fingers on the mug handle\", \"evidence\": \"The middle finger extends backward to the left across the mug with a fingernail on its left tip, which is anatomically impossible relative to the palm and other curled fingers.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"hand\", \"evidence\": \"The anatomy shows a left hand with the palm facing the viewer, rather than the requested right hand.\"}], \"verdict\": \"fail\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "hands-limbs",
+   "severity": "blocking",
+   "where": "fingers on the mug handle",
+   "evidence": "The middle finger extends backward to the left across the mug with a fingernail on its left tip, which is anatomically impossible relative to the palm and other curled fingers."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "hand",
+   "evidence": "The anatomy shows a left hand with the palm facing the viewer, rather than the requested right hand."
+  }
+ ],
+ "verdict": "fail",
+ "model": "google/gemini-4-argon",
+ "image": "def_mug_grip",
+ "run": 2
+}

@@ -1,0 +1,18 @@
+{
+ "seconds": 16.3,
+ "cost": 0.044734,
+ "raw": "{\"findings\":[{\"category\":\"spec-mismatch\",\"severity\":\"advisory\",\"where\":\"Paired projections on the upper sides of the shell\",\"evidence\":\"Their conical sections and upward-pointing tips read as horns rather than backward-swept ear fins.\"}],\"verdict\":\"pass\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "Paired projections on the upper sides of the shell",
+   "evidence": "Their conical sections and upward-pointing tips read as horns rather than backward-swept ear fins."
+  }
+ ],
+ "verdict": "pass",
+ "model": "openai/gpt-6.2-astra",
+ "image": "real_drifter",
+ "run": 1
+}

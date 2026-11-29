@@ -1,0 +1,24 @@
+{
+ "seconds": 17.6,
+ "cost": 0.01126,
+ "raw": "{\"findings\": [{\"category\": \"construction\", \"severity\": \"blocking\", \"where\": \"top and front of the chest lid\", \"evidence\": \"Hinges are bolted across the solid top planks rather than the back seam, and two additional hinges are bolted across the front seam beside the latch, preventing the lid from opening.\"}, {\"category\": \"count-repetition\", \"severity\": \"blocking\", \"where\": \"chest iron hardware\", \"evidence\": \"The chest has four hinges across the top and front instead of the specified two hinges along the back edge.\"}], \"verdict\": \"fail\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "construction",
+   "severity": "blocking",
+   "where": "top and front of the chest lid",
+   "evidence": "Hinges are bolted across the solid top planks rather than the back seam, and two additional hinges are bolted across the front seam beside the latch, preventing the lid from opening."
+  },
+  {
+   "category": "count-repetition",
+   "severity": "blocking",
+   "where": "chest iron hardware",
+   "evidence": "The chest has four hinges across the top and front instead of the specified two hinges along the back edge."
+  }
+ ],
+ "verdict": "fail",
+ "model": "google/gemini-4-argon",
+ "image": "def_chest_hinges",
+ "run": 1
+}

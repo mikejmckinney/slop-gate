@@ -1,0 +1,36 @@
+{
+ "seconds": 11.0,
+ "cost": 0.03302,
+ "raw": "{\"findings\":[{\"category\":\"spec-mismatch\",\"severity\":\"blocking\",\"where\":\"carapace / overall silhouette\",\"evidence\":\"The segmented carapace forms a tall dome that rises above the head and is larger than it, so the head is not the broadest part and the body does not slope down behind it into a low wedge.\"},{\"category\":\"spec-mismatch\",\"severity\":\"blocking\",\"where\":\"floor area beneath body and around all four feet\",\"evidence\":\"A soft grey cast and contact shadow is baked under the creature and around its feet, although the spec requires no ground plane and no cast shadow.\"},{\"category\":\"spec-mismatch\",\"severity\":\"advisory\",\"where\":\"mouth below the dark face plate\",\"evidence\":\"The ivory pieces are two downward-pointing sabre fangs rather than short split insect mandibles.\"},{\"category\":\"spec-mismatch\",\"severity\":\"advisory\",\"where\":\"two ear fins on top of head\",\"evidence\":\"The fins stand nearly vertical instead of sweeping back.\"}],\"verdict\":\"fail\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "spec-mismatch",
+   "severity": "blocking",
+   "where": "carapace / overall silhouette",
+   "evidence": "The segmented carapace forms a tall dome that rises above the head and is larger than it, so the head is not the broadest part and the body does not slope down behind it into a low wedge."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "blocking",
+   "where": "floor area beneath body and around all four feet",
+   "evidence": "A soft grey cast and contact shadow is baked under the creature and around its feet, although the spec requires no ground plane and no cast shadow."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "mouth below the dark face plate",
+   "evidence": "The ivory pieces are two downward-pointing sabre fangs rather than short split insect mandibles."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "two ear fins on top of head",
+   "evidence": "The fins stand nearly vertical instead of sweeping back."
+  }
+ ],
+ "verdict": "fail",
+ "model": "anthropic/claude-opus-5.5",
+ "image": "real_stalker",
+ "run": 1
+}

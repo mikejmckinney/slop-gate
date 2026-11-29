@@ -1,0 +1,30 @@
+{
+ "seconds": 12.7,
+ "cost": 0.0191912,
+ "raw": "{\n  \"findings\": [\n    {\n      \"category\": \"spec-mismatch\",\n      \"severity\": \"blocking\",\n      \"where\": \"Bottom edge at the waist\",\n      \"evidence\": \"The frame cuts through the ninja\u2019s sash, leaving the legs and feet out of the requested full-body view.\"\n    },\n    {\n      \"category\": \"spec-mismatch\",\n      \"severity\": \"blocking\",\n      \"where\": \"Raised palm and staff grip\",\n      \"evidence\": \"The ninja raises the anatomical right hand and holds the staff in the left, reversing the specified hand assignments.\"\n    },\n    {\n      \"category\": \"face\",\n      \"severity\": \"blocking\",\n      \"where\": \"Eyes beneath the hood\",\n      \"evidence\": \"The viewer-left eye is round and enlarged with its pupil aimed up-left, while the viewer-right eye is narrow with its pupil aimed rightward.\"\n    }\n  ],\n  \"verdict\": \"fail\"\n}",
+ "error": null,
+ "findings": [
+  {
+   "category": "spec-mismatch",
+   "severity": "blocking",
+   "where": "Bottom edge at the waist",
+   "evidence": "The frame cuts through the ninja\u2019s sash, leaving the legs and feet out of the requested full-body view."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "blocking",
+   "where": "Raised palm and staff grip",
+   "evidence": "The ninja raises the anatomical right hand and holds the staff in the left, reversing the specified hand assignments."
+  },
+  {
+   "category": "face",
+   "severity": "blocking",
+   "where": "Eyes beneath the hood",
+   "evidence": "The viewer-left eye is round and enlarged with its pupil aimed up-left, while the viewer-right eye is narrow with its pupil aimed rightward."
+  }
+ ],
+ "verdict": "fail",
+ "model": "openai/gpt-6.2-astra",
+ "image": "def_ninja_eyes",
+ "run": 2
+}

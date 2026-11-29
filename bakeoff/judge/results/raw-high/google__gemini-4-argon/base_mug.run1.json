@@ -1,0 +1,18 @@
+{
+ "seconds": 20.1,
+ "cost": 0.012046,
+ "raw": "{\"findings\": [{\"category\": \"hands-limbs\", \"severity\": \"blocking\", \"where\": \"curled fingers on the mug handle\", \"evidence\": \"The curled fingers have fingernails facing outward toward the palm side, which is anatomically impossible for fingers wrapping from the back of the hand.\"}], \"verdict\": \"fail\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "hands-limbs",
+   "severity": "blocking",
+   "where": "curled fingers on the mug handle",
+   "evidence": "The curled fingers have fingernails facing outward toward the palm side, which is anatomically impossible for fingers wrapping from the back of the hand."
+  }
+ ],
+ "verdict": "fail",
+ "model": "google/gemini-4-argon",
+ "image": "base_mug",
+ "run": 1
+}

@@ -1,0 +1,18 @@
+{
+ "seconds": 6.3,
+ "cost": 0.023812,
+ "raw": "{\"findings\": [{\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"boots\", \"evidence\": \"The boots read as plain smooth dark green rubber boots with a rolled cuff, with no root-like shaping, tendrils, or gnarled forms as the spec requests.\"}], \"verdict\": \"pass\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "boots",
+   "evidence": "The boots read as plain smooth dark green rubber boots with a rolled cuff, with no root-like shaping, tendrils, or gnarled forms as the spec requests."
+  }
+ ],
+ "verdict": "pass",
+ "model": "anthropic/claude-opus-5.5",
+ "image": "real_bud",
+ "run": 2
+}

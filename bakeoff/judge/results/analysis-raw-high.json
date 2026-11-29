@@ -1,0 +1,168 @@
+{
+ "per_defect": {
+  "def_ninja_hand/six-digits": {
+   "anthropic/claude-opus-5.5": 0,
+   "google/gemini-4-argon": 2,
+   "google/gemini-4-neon": 2,
+   "openai/gpt-6.2-astra": 2
+  },
+  "def_mug_grip/finger-through-handle": {
+   "anthropic/claude-opus-5.5": 1,
+   "google/gemini-4-argon": 2,
+   "google/gemini-4-neon": 2,
+   "openai/gpt-6.2-astra": 2
+  },
+  "def_goggles_pair/lenses": {
+   "anthropic/claude-opus-5.5": 2,
+   "google/gemini-4-argon": 2,
+   "google/gemini-4-neon": 2,
+   "openai/gpt-6.2-astra": 2
+  },
+  "def_chest_hinges/front-hinges": {
+   "anthropic/claude-opus-5.5": 2,
+   "google/gemini-4-argon": 2,
+   "google/gemini-4-neon": 2,
+   "openai/gpt-6.2-astra": 2
+  },
+  "def_sign_text/garbled-text": {
+   "anthropic/claude-opus-5.5": 2,
+   "google/gemini-4-argon": 2,
+   "google/gemini-4-neon": 2,
+   "openai/gpt-6.2-astra": 2
+  },
+  "def_lamps_count/five-lamps": {
+   "anthropic/claude-opus-5.5": 2,
+   "google/gemini-4-argon": 2,
+   "google/gemini-4-neon": 2,
+   "openai/gpt-6.2-astra": 2
+  },
+  "def_ninja_scarf/scarf-into-staff": {
+   "anthropic/claude-opus-5.5": 2,
+   "google/gemini-4-argon": 2,
+   "google/gemini-4-neon": 2,
+   "openai/gpt-6.2-astra": 2
+  },
+  "def_robot_float/floating": {
+   "anthropic/claude-opus-5.5": 0,
+   "google/gemini-4-argon": 2,
+   "google/gemini-4-neon": 0,
+   "openai/gpt-6.2-astra": 2
+  },
+  "def_ninja_eyes/eyes": {
+   "anthropic/claude-opus-5.5": 0,
+   "google/gemini-4-argon": 2,
+   "google/gemini-4-neon": 2,
+   "openai/gpt-6.2-astra": 2
+  },
+  "def_street_light/sun-position": {
+   "anthropic/claude-opus-5.5": 2,
+   "google/gemini-4-argon": 2,
+   "google/gemini-4-neon": 2,
+   "openai/gpt-6.2-astra": 2
+  },
+  "base_ninja/cropped-not-full-body": {
+   "anthropic/claude-opus-5.5": 2,
+   "google/gemini-4-argon": 2,
+   "google/gemini-4-neon": 2,
+   "openai/gpt-6.2-astra": 2
+  },
+  "real_mochi/long-ears": {
+   "anthropic/claude-opus-5.5": 2,
+   "google/gemini-4-argon": 0,
+   "google/gemini-4-neon": 0,
+   "openai/gpt-6.2-astra": 0
+  },
+  "real_mochi/fingers-not-mittens": {
+   "anthropic/claude-opus-5.5": 0,
+   "google/gemini-4-argon": 1,
+   "google/gemini-4-neon": 0,
+   "openai/gpt-6.2-astra": 0
+  },
+  "real_pip/swoosh-logo": {
+   "anthropic/claude-opus-5.5": 2,
+   "google/gemini-4-argon": 0,
+   "google/gemini-4-neon": 1,
+   "openai/gpt-6.2-astra": 0
+  },
+  "real_riff/tail-to-side": {
+   "anthropic/claude-opus-5.5": 2,
+   "google/gemini-4-argon": 0,
+   "google/gemini-4-neon": 0,
+   "openai/gpt-6.2-astra": 2
+  },
+  "real_riff/fingers-not-mittens": {
+   "anthropic/claude-opus-5.5": 0,
+   "google/gemini-4-argon": 0,
+   "google/gemini-4-neon": 0,
+   "openai/gpt-6.2-astra": 0
+  },
+  "real_stalker/cast-shadow": {
+   "anthropic/claude-opus-5.5": 2,
+   "google/gemini-4-argon": 0,
+   "google/gemini-4-neon": 0,
+   "openai/gpt-6.2-astra": 2
+  },
+  "real_drifter/frontal-view": {
+   "anthropic/claude-opus-5.5": 1,
+   "google/gemini-4-argon": 0,
+   "google/gemini-4-neon": 0,
+   "openai/gpt-6.2-astra": 0
+  }
+ },
+ "ensembles_top10": [
+  {
+   "models": [
+    "anthropic/claude-opus-5.5",
+    "google/gemini-4-argon"
+   ],
+   "recall": 0.889,
+   "false_claims": 2,
+   "cost_per_image_usd": 0.04049
+  },
+  {
+   "models": [
+    "anthropic/claude-opus-5.5",
+    "openai/gpt-6.2-astra"
+   ],
+   "recall": 0.861,
+   "false_claims": 0,
+   "cost_per_image_usd": 0.05876
+  },
+  {
+   "models": [
+    "anthropic/claude-opus-5.5",
+    "google/gemini-4-neon"
+   ],
+   "recall": 0.806,
+   "false_claims": 0,
+   "cost_per_image_usd": 0.0785
+  },
+  {
+   "models": [
+    "google/gemini-4-argon",
+    "openai/gpt-6.2-astra"
+   ],
+   "recall": 0.75,
+   "false_claims": 2,
+   "cost_per_image_usd": 0.04197
+  },
+  {
+   "models": [
+    "google/gemini-4-neon",
+    "openai/gpt-6.2-astra"
+   ],
+   "recall": 0.75,
+   "false_claims": 0,
+   "cost_per_image_usd": 0.07998
+  },
+  {
+   "models": [
+    "google/gemini-4-argon",
+    "google/gemini-4-neon"
+   ],
+   "recall": 0.667,
+   "false_claims": 2,
+   "cost_per_image_usd": 0.06171
+  }
+ ]
+}

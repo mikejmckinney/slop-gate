@@ -6,6 +6,7 @@ reused on re-run, so an interrupted bakeoff resumes where it stopped.
 """
 
 import json
+import os
 import sys
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
@@ -28,10 +29,12 @@ MODELS = [
     "nvidia/nemotron-3.5-super-vl",
 ]
 RUNS = 2
+# BAKEOFF_RAW names the folder under results/ for a rerun, so an earlier run stays as it was.
+RAW = os.environ.get("BAKEOFF_RAW", "raw")
 
 
 def job(model: str, item: dict, run: int) -> str:
-    out = HERE / "results" / "raw" / model.replace("/", "__") / f"{item['id']}.run{run}.json"
+    out = HERE / "results" / RAW / model.replace("/", "__") / f"{item['id']}.run{run}.json"
     if out.exists():
         return "cached"
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -49,7 +52,8 @@ def main() -> None:
     items = json.loads((HERE / "labels.json").read_text())
     tasks = [(m, it, r) for m in models for it in items for r in range(1, RUNS + 1)]
     done = 0
-    with ThreadPoolExecutor(max_workers=10) as pool:
+    # Each call in flight reserves its whole max_tokens against the balance; fewer workers avoid HTTP 402.
+    with ThreadPoolExecutor(max_workers=int(os.environ.get("BAKEOFF_WORKERS", "10"))) as pool:
         futures = {pool.submit(job, *t): t for t in tasks}
         for fut in as_completed(futures):
             done += 1

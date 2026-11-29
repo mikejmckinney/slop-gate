@@ -1,0 +1,18 @@
+{
+ "seconds": 8.4,
+ "cost": 0.021512,
+ "raw": "{\"findings\": [{\"category\": \"lighting\", \"severity\": \"advisory\", \"where\": \"cobblestone path in the lower center and right foreground\", \"evidence\": \"The stones on the right are lit bright and pale with crisp highlights, even though they are far from the left-hand lantern, which the spec names as the only light source.\"}], \"verdict\": \"pass\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "lighting",
+   "severity": "advisory",
+   "where": "cobblestone path in the lower center and right foreground",
+   "evidence": "The stones on the right are lit bright and pale with crisp highlights, even though they are far from the left-hand lantern, which the spec names as the only light source."
+  }
+ ],
+ "verdict": "pass",
+ "model": "anthropic/claude-opus-5.5",
+ "image": "base_sign",
+ "run": 1
+}

@@ -1,0 +1,24 @@
+{
+ "seconds": 10.8,
+ "cost": 0.023872,
+ "raw": "{\"findings\": [{\"category\": \"construction\", \"severity\": \"advisory\", \"where\": \"right side of the goggles, outer edge of the right lens cup\", \"evidence\": \"The leather strap attaches only at the left lens cup; the right cup ends in a small stud with no strap, so the strap could not loop around a head as drawn.\"}, {\"category\": \"lighting\", \"severity\": \"advisory\", \"where\": \"cast shadows on the tabletop to the right of and below the goggles\", \"evidence\": \"The light reads as strong, warm direct sun with hard-edged, high-contrast shadows rather than the soft window light the spec asks for.\"}], \"verdict\": \"pass\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "construction",
+   "severity": "advisory",
+   "where": "right side of the goggles, outer edge of the right lens cup",
+   "evidence": "The leather strap attaches only at the left lens cup; the right cup ends in a small stud with no strap, so the strap could not loop around a head as drawn."
+  },
+  {
+   "category": "lighting",
+   "severity": "advisory",
+   "where": "cast shadows on the tabletop to the right of and below the goggles",
+   "evidence": "The light reads as strong, warm direct sun with hard-edged, high-contrast shadows rather than the soft window light the spec asks for."
+  }
+ ],
+ "verdict": "pass",
+ "model": "anthropic/claude-opus-5.5",
+ "image": "base_goggles",
+ "run": 1
+}

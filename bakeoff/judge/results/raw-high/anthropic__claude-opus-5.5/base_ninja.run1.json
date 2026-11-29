@@ -1,0 +1,24 @@
+{
+ "seconds": 6.9,
+ "cost": 0.020076,
+ "raw": "{\"findings\": [{\"category\": \"spec-mismatch\", \"severity\": \"blocking\", \"where\": \"bottom edge of the frame at the waist and red sash\", \"evidence\": \"The spec asks for full body, but the figure is cropped at the waist, so the legs and feet are missing.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"blocking\", \"where\": \"raised hand (image left) and staff hand (image right)\", \"evidence\": \"The ninja faces the viewer, so the raised open palm on the image's left is the character's right hand and the staff is in the left hand, which reverses the spec.\"}], \"verdict\": \"fail\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "spec-mismatch",
+   "severity": "blocking",
+   "where": "bottom edge of the frame at the waist and red sash",
+   "evidence": "The spec asks for full body, but the figure is cropped at the waist, so the legs and feet are missing."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "blocking",
+   "where": "raised hand (image left) and staff hand (image right)",
+   "evidence": "The ninja faces the viewer, so the raised open palm on the image's left is the character's right hand and the staff is in the left hand, which reverses the spec."
+  }
+ ],
+ "verdict": "fail",
+ "model": "anthropic/claude-opus-5.5",
+ "image": "base_ninja",
+ "run": 1
+}

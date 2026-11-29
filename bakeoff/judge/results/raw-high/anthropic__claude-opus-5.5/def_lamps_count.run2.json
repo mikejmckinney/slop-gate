@@ -1,0 +1,24 @@
+{
+ "seconds": 6.1,
+ "cost": 0.018052,
+ "raw": "{\"findings\": [{\"category\": \"count-repetition\", \"severity\": \"blocking\", \"where\": \"glowing floor lamps across the center of the floor\", \"evidence\": \"There are five glowing lamps (three in the top row, two in the bottom row) where the spec asks for exactly four.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"blocking\", \"where\": \"lamp layout, left half of the lit area\", \"evidence\": \"The lamps form a lopsided 3-over-2 arrangement with an empty slot below the leftmost lamp, not the 2 by 2 grid the spec asks for.\"}], \"verdict\": \"fail\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "count-repetition",
+   "severity": "blocking",
+   "where": "glowing floor lamps across the center of the floor",
+   "evidence": "There are five glowing lamps (three in the top row, two in the bottom row) where the spec asks for exactly four."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "blocking",
+   "where": "lamp layout, left half of the lit area",
+   "evidence": "The lamps form a lopsided 3-over-2 arrangement with an empty slot below the leftmost lamp, not the 2 by 2 grid the spec asks for."
+  }
+ ],
+ "verdict": "fail",
+ "model": "anthropic/claude-opus-5.5",
+ "image": "def_lamps_count",
+ "run": 2
+}

@@ -1,0 +1,30 @@
+{
+ "seconds": 14.3,
+ "cost": 0.039412,
+ "raw": "{\"findings\": [{\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"cream mittens and their knit cuffs\", \"evidence\": \"The mittens have a felted, fuzzy fabric surface and the cuffs have realistic ribbed knit texture, which goes against the spec's \\\"no fabric fuzz\\\" and matte painted-vinyl look.\"}, {\"category\": \"contact-weight\", \"severity\": \"advisory\", \"where\": \"floor beneath both boots\", \"evidence\": \"The soft contact shadow under the boot soles is barely visible, so the figure reads as weakly grounded on the seamless background.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"top of hood against the upper frame edge\", \"evidence\": \"The hood crown sits close to the top edge, leaving noticeably less margin above the head than the spec's generous margin requires.\"}], \"verdict\": \"pass\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "cream mittens and their knit cuffs",
+   "evidence": "The mittens have a felted, fuzzy fabric surface and the cuffs have realistic ribbed knit texture, which goes against the spec's \"no fabric fuzz\" and matte painted-vinyl look."
+  },
+  {
+   "category": "contact-weight",
+   "severity": "advisory",
+   "where": "floor beneath both boots",
+   "evidence": "The soft contact shadow under the boot soles is barely visible, so the figure reads as weakly grounded on the seamless background."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "top of hood against the upper frame edge",
+   "evidence": "The hood crown sits close to the top edge, leaving noticeably less margin above the head than the spec's generous margin requires."
+  }
+ ],
+ "verdict": "pass",
+ "model": "anthropic/claude-opus-5.5",
+ "image": "real_brine",
+ "run": 2
+}

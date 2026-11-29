@@ -1,0 +1,11 @@
+{
+ "seconds": 7.9,
+ "cost": 0.023224,
+ "raw": "{\"findings\":[],\"verdict\":\"pass\"}",
+ "error": null,
+ "findings": [],
+ "verdict": "pass",
+ "model": "openai/gpt-6.2-astra",
+ "image": "base_robot",
+ "run": 1
+}

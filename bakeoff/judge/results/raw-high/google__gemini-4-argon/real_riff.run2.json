@@ -1,0 +1,24 @@
+{
+ "seconds": 18.5,
+ "cost": 0.013946,
+ "raw": "{\"findings\": [{\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"hands\", \"evidence\": \"The character has separated fingers instead of the requested rounded mitten hands.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"tail\", \"evidence\": \"The tail curves out to the side behind the right leg rather than staying directly behind the body.\"}], \"verdict\": \"pass\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "hands",
+   "evidence": "The character has separated fingers instead of the requested rounded mitten hands."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "tail",
+   "evidence": "The tail curves out to the side behind the right leg rather than staying directly behind the body."
+  }
+ ],
+ "verdict": "pass",
+ "model": "google/gemini-4-argon",
+ "image": "real_riff",
+ "run": 2
+}

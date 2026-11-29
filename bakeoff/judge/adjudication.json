@@ -1,12 +1,15 @@
 {
   "_note": "Each blocking (image, category) pair any model reported, checked by viewing the image against its spec. true = the defect is there; false = it isn't; disputed = can't settle at the available resolution or reasonable reviewers would differ. Disputed pairs count neither for nor against a model.",
+  "_note_2026_11_28": "Three pairs added for the high-effort rerun (results/raw-high). base_mug|hands-limbs: the nails face the camera on curled fingers; that fits a palm seen from the inside, but the skin reads as the back of a hand, so disputed. def_ninja_eyes|hands-limbs: both hands show four fingers and a thumb, so false. base_sign|lighting: a warm glow on a pillar inside the arena, which the single lantern may or may not explain, so disputed.",
   "pairs": {
     "base_chest|construction": "disputed",
     "base_chest|spec-mismatch": "disputed",
+    "base_mug|hands-limbs": "disputed",
     "base_mug|spec-mismatch": "disputed",
     "base_ninja|hands-limbs": "disputed",
     "base_ninja|spec-mismatch": "true",
     "base_robot|hands-limbs": "false",
+    "base_sign|lighting": "disputed",
     "base_sign|spec-mismatch": "false",
     "def_chest_hinges|construction": "true",
     "def_chest_hinges|count-repetition": "true",
@@ -19,6 +22,7 @@
     "def_mug_grip|hands-limbs": "true",
     "def_mug_grip|spec-mismatch": "disputed",
     "def_ninja_eyes|face": "true",
+    "def_ninja_eyes|hands-limbs": "false",
     "def_ninja_eyes|spec-mismatch": "true",
     "def_ninja_hand|hands-limbs": "true",
     "def_ninja_hand|spec-mismatch": "true",

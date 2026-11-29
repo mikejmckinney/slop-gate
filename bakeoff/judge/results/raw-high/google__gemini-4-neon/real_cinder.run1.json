@@ -1,0 +1,24 @@
+{
+ "seconds": 39.9,
+ "cost": 0.063615,
+ "raw": "```json\n{\"findings\": [{\"category\": \"construction\", \"severity\": \"advisory\", \"where\": \"copper belt buckle at waist\", \"evidence\": \"Two short prongs jut from the left side of the buckle and stop mid-opening over unbroken leather, while the belt runs continuously behind the frame with holes on both sides and no belt end.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"top and bottom edges of frame\", \"evidence\": \"The horn tips and front boot sit close to the vertical edges rather than having the generous margin requested in the spec.\"}], \"verdict\": \"pass\"}\n```",
+ "error": null,
+ "findings": [
+  {
+   "category": "construction",
+   "severity": "advisory",
+   "where": "copper belt buckle at waist",
+   "evidence": "Two short prongs jut from the left side of the buckle and stop mid-opening over unbroken leather, while the belt runs continuously behind the frame with holes on both sides and no belt end."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "top and bottom edges of frame",
+   "evidence": "The horn tips and front boot sit close to the vertical edges rather than having the generous margin requested in the spec."
+  }
+ ],
+ "verdict": "pass",
+ "model": "google/gemini-4-neon",
+ "image": "real_cinder",
+ "run": 1
+}

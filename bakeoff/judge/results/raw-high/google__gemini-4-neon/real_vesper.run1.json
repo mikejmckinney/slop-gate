@@ -1,0 +1,18 @@
+{
+ "seconds": 38.6,
+ "cost": 0.068421,
+ "raw": "```json\n{\"findings\": [{\"category\": \"construction\", \"severity\": \"advisory\", \"where\": \"front of the plum-purple coat\", \"evidence\": \"Both cream buttons sit centered directly over the edge-to-edge front split with no overlapping placket to fasten the coat.\"}], \"verdict\": \"pass\"}\n```",
+ "error": null,
+ "findings": [
+  {
+   "category": "construction",
+   "severity": "advisory",
+   "where": "front of the plum-purple coat",
+   "evidence": "Both cream buttons sit centered directly over the edge-to-edge front split with no overlapping placket to fasten the coat."
+  }
+ ],
+ "verdict": "pass",
+ "model": "google/gemini-4-neon",
+ "image": "real_vesper",
+ "run": 1
+}

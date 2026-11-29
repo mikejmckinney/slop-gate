@@ -1,0 +1,30 @@
+{
+ "seconds": 19.8,
+ "cost": 0.0287912,
+ "raw": "{\n  \"findings\": [\n    {\n      \"category\": \"spec-mismatch\",\n      \"severity\": \"blocking\",\n      \"where\": \"Hands on either side of the torso\",\n      \"evidence\": \"The ninja raises the right palm and grips the staff with the left hand, reversing the requested pose.\"\n    },\n    {\n      \"category\": \"merged-objects\",\n      \"severity\": \"blocking\",\n      \"where\": \"Curved scarf tail above the staff grip on the viewer\u2019s right\",\n      \"evidence\": \"The red scarf tail narrows and changes to brown as it becomes the wooden shaft, with no boundary between fabric and wood.\"\n    },\n    {\n      \"category\": \"spec-mismatch\",\n      \"severity\": \"blocking\",\n      \"where\": \"Bottom edge at the red waist sash\",\n      \"evidence\": \"The frame cuts the ninja off at the waist, leaving the legs and feet out of the requested full-body view.\"\n    }\n  ],\n  \"verdict\": \"fail\"\n}",
+ "error": null,
+ "findings": [
+  {
+   "category": "spec-mismatch",
+   "severity": "blocking",
+   "where": "Hands on either side of the torso",
+   "evidence": "The ninja raises the right palm and grips the staff with the left hand, reversing the requested pose."
+  },
+  {
+   "category": "merged-objects",
+   "severity": "blocking",
+   "where": "Curved scarf tail above the staff grip on the viewer\u2019s right",
+   "evidence": "The red scarf tail narrows and changes to brown as it becomes the wooden shaft, with no boundary between fabric and wood."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "blocking",
+   "where": "Bottom edge at the red waist sash",
+   "evidence": "The frame cuts the ninja off at the waist, leaving the legs and feet out of the requested full-body view."
+  }
+ ],
+ "verdict": "fail",
+ "model": "openai/gpt-6.2-astra",
+ "image": "def_ninja_scarf",
+ "run": 1
+}

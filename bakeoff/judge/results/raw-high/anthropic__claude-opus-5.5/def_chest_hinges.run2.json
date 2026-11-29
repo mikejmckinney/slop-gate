@@ -1,0 +1,24 @@
+{
+ "seconds": 7.2,
+ "cost": 0.01982,
+ "raw": "{\"findings\": [{\"category\": \"construction\", \"severity\": \"blocking\", \"where\": \"front face, the two hinge plates flanking the central latch\", \"evidence\": \"Two hinge assemblies with knuckles and pins bridge the lid-to-body seam on the front, so with the back hinges the lid is pinned on both edges and could not open.\"}, {\"category\": \"count-repetition\", \"severity\": \"blocking\", \"where\": \"chest hardware overall\", \"evidence\": \"The spec calls for two hinges on the back edge, but the image shows four hinge-style straps: two on top toward the back and two more on the front face.\"}], \"verdict\": \"fail\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "construction",
+   "severity": "blocking",
+   "where": "front face, the two hinge plates flanking the central latch",
+   "evidence": "Two hinge assemblies with knuckles and pins bridge the lid-to-body seam on the front, so with the back hinges the lid is pinned on both edges and could not open."
+  },
+  {
+   "category": "count-repetition",
+   "severity": "blocking",
+   "where": "chest hardware overall",
+   "evidence": "The spec calls for two hinges on the back edge, but the image shows four hinge-style straps: two on top toward the back and two more on the front face."
+  }
+ ],
+ "verdict": "fail",
+ "model": "anthropic/claude-opus-5.5",
+ "image": "def_chest_hinges",
+ "run": 2
+}

@@ -1,0 +1,18 @@
+{
+ "seconds": 21.6,
+ "cost": 0.023946,
+ "raw": "{\n  \"findings\": [\n    {\n      \"category\": \"lighting\",\n      \"severity\": \"advisory\",\n      \"where\": \"Tabletop to the lower right of the goggles\",\n      \"evidence\": \"The rims cast sharply outlined shadows, indicating harder light than the specified soft window light.\"\n    }\n  ],\n  \"verdict\": \"pass\"\n}",
+ "error": null,
+ "findings": [
+  {
+   "category": "lighting",
+   "severity": "advisory",
+   "where": "Tabletop to the lower right of the goggles",
+   "evidence": "The rims cast sharply outlined shadows, indicating harder light than the specified soft window light."
+  }
+ ],
+ "verdict": "pass",
+ "model": "openai/gpt-6.2-astra",
+ "image": "base_goggles",
+ "run": 2
+}

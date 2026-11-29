@@ -1,0 +1,24 @@
+{
+ "seconds": 38.5,
+ "cost": 0.0642,
+ "raw": "```json\n{\n  \"findings\": [\n    {\n      \"category\": \"construction\",\n      \"severity\": \"advisory\",\n      \"where\": \"copper belt buckle on the apron\",\n      \"evidence\": \"Two small prongs jut inward from opposite sides of the buckle frame over an unbroken strap with belt holes on both sides.\"\n    },\n    {\n      \"category\": \"spec-mismatch\",\n      \"severity\": \"advisory\",\n      \"where\": \"top and bottom edges of the frame\",\n      \"evidence\": \"The horn tips and front boot sit close to the image borders instead of leaving the generous margin requested.\"\n    }\n  ],\n  \"verdict\": \"pass\"\n}\n```",
+ "error": null,
+ "findings": [
+  {
+   "category": "construction",
+   "severity": "advisory",
+   "where": "copper belt buckle on the apron",
+   "evidence": "Two small prongs jut inward from opposite sides of the buckle frame over an unbroken strap with belt holes on both sides."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "top and bottom edges of the frame",
+   "evidence": "The horn tips and front boot sit close to the image borders instead of leaving the generous margin requested."
+  }
+ ],
+ "verdict": "pass",
+ "model": "google/gemini-4-neon",
+ "image": "real_cinder",
+ "run": 2
+}

@@ -1,0 +1,30 @@
+{
+ "seconds": 12.7,
+ "cost": 0.020289,
+ "raw": "{\"findings\": [{\"category\": \"merged-objects\", \"severity\": \"blocking\", \"where\": \"right side, scarf and staff\", \"evidence\": \"The red scarf melts seamlessly into the upper end of the wooden staff with no boundary.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"blocking\", \"where\": \"character framing\", \"evidence\": \"The character is cropped at the waist instead of showing the full body.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"blocking\", \"where\": \"character's hands\", \"evidence\": \"The raised open palm is the ninja's right hand and the staff is held in the left hand, opposite to the spec.\"}], \"verdict\": \"fail\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "merged-objects",
+   "severity": "blocking",
+   "where": "right side, scarf and staff",
+   "evidence": "The red scarf melts seamlessly into the upper end of the wooden staff with no boundary."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "blocking",
+   "where": "character framing",
+   "evidence": "The character is cropped at the waist instead of showing the full body."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "blocking",
+   "where": "character's hands",
+   "evidence": "The raised open palm is the ninja's right hand and the staff is held in the left hand, opposite to the spec."
+  }
+ ],
+ "verdict": "fail",
+ "model": "google/gemini-4-neon",
+ "image": "def_ninja_scarf",
+ "run": 1
+}

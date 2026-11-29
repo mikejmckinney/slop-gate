@@ -1,0 +1,24 @@
+{
+ "seconds": 13.2,
+ "cost": 0.008476,
+ "raw": "{\"findings\": [{\"category\": \"lettering\", \"severity\": \"blocking\", \"where\": \"wooden sign on the left post\", \"evidence\": \"The sign displays the garbled text 'NoR\u00ebdsnd' instead of being blank with no text.\"}, {\"category\": \"lighting\", \"severity\": \"advisory\", \"where\": \"interior arena walls visible through the archway\", \"evidence\": \"Warm orange illumination appears on the inner walls despite the spec requiring the hanging lantern to be the only light source.\"}], \"verdict\": \"fail\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "lettering",
+   "severity": "blocking",
+   "where": "wooden sign on the left post",
+   "evidence": "The sign displays the garbled text 'NoR\u00ebdsnd' instead of being blank with no text."
+  },
+  {
+   "category": "lighting",
+   "severity": "advisory",
+   "where": "interior arena walls visible through the archway",
+   "evidence": "Warm orange illumination appears on the inner walls despite the spec requiring the hanging lantern to be the only light source."
+  }
+ ],
+ "verdict": "fail",
+ "model": "google/gemini-4-argon",
+ "image": "def_sign_text",
+ "run": 2
+}

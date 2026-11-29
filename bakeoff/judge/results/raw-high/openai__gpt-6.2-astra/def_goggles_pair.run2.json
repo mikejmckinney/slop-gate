@@ -1,0 +1,24 @@
+{
+ "seconds": 5.5,
+ "cost": 0.008546,
+ "raw": "{\n  \"findings\": [\n    {\n      \"category\": \"mismatched-pair\",\n      \"severity\": \"blocking\",\n      \"where\": \"Left and right lenses\",\n      \"evidence\": \"The left lens is round, but the right lens is rectangular with rounded corners rather than matching the left.\"\n    },\n    {\n      \"category\": \"lighting\",\n      \"severity\": \"advisory\",\n      \"where\": \"Tabletop to the lower right of the goggles\",\n      \"evidence\": \"The frames cast dark, sharply edged shadows rather than the diffuse shadows expected from soft window light.\"\n    }\n  ],\n  \"verdict\": \"fail\"\n}",
+ "error": null,
+ "findings": [
+  {
+   "category": "mismatched-pair",
+   "severity": "blocking",
+   "where": "Left and right lenses",
+   "evidence": "The left lens is round, but the right lens is rectangular with rounded corners rather than matching the left."
+  },
+  {
+   "category": "lighting",
+   "severity": "advisory",
+   "where": "Tabletop to the lower right of the goggles",
+   "evidence": "The frames cast dark, sharply edged shadows rather than the diffuse shadows expected from soft window light."
+  }
+ ],
+ "verdict": "fail",
+ "model": "openai/gpt-6.2-astra",
+ "image": "def_goggles_pair",
+ "run": 2
+}

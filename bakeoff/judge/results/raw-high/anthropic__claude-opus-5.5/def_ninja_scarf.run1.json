@@ -1,0 +1,30 @@
+{
+ "seconds": 10.2,
+ "cost": 0.026116,
+ "raw": "{\"findings\": [{\"category\": \"spec-mismatch\", \"severity\": \"blocking\", \"where\": \"bottom edge of the frame\", \"evidence\": \"The figure is cut off at the waist sash, so there are no legs or feet, but the spec asks for full body.\"}, {\"category\": \"merged-objects\", \"severity\": \"blocking\", \"where\": \"upper end of the staff at right, where the red scarf tail meets it\", \"evidence\": \"The staff's upper end fades from wood into the trailing red scarf with no boundary, so the two read as one object.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"raised hand at image left and staff hand at image right\", \"evidence\": \"The thumb points toward the body's center with the palm facing out, so the raised hand is the character's right hand and the staff is in the left, the reverse of the spec.\"}], \"verdict\": \"fail\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "spec-mismatch",
+   "severity": "blocking",
+   "where": "bottom edge of the frame",
+   "evidence": "The figure is cut off at the waist sash, so there are no legs or feet, but the spec asks for full body."
+  },
+  {
+   "category": "merged-objects",
+   "severity": "blocking",
+   "where": "upper end of the staff at right, where the red scarf tail meets it",
+   "evidence": "The staff's upper end fades from wood into the trailing red scarf with no boundary, so the two read as one object."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "raised hand at image left and staff hand at image right",
+   "evidence": "The thumb points toward the body's center with the palm facing out, so the raised hand is the character's right hand and the staff is in the left, the reverse of the spec."
+  }
+ ],
+ "verdict": "fail",
+ "model": "anthropic/claude-opus-5.5",
+ "image": "def_ninja_scarf",
+ "run": 1
+}

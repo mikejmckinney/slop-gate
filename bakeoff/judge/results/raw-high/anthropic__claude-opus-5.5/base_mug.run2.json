@@ -1,0 +1,18 @@
+{
+ "seconds": 24.3,
+ "cost": 0.04946,
+ "raw": "```json\n{\"findings\": [{\"category\": \"spec-mismatch\", \"severity\": \"blocking\", \"where\": \"the hand gripping the mug handle\", \"evidence\": \"The arm enters from the right with the back of the hand toward the camera and the thumb on top, which is a left hand's anatomy, not the right hand the spec asks for.\"}], \"verdict\": \"fail\"}\n```",
+ "error": null,
+ "findings": [
+  {
+   "category": "spec-mismatch",
+   "severity": "blocking",
+   "where": "the hand gripping the mug handle",
+   "evidence": "The arm enters from the right with the back of the hand toward the camera and the thumb on top, which is a left hand's anatomy, not the right hand the spec asks for."
+  }
+ ],
+ "verdict": "fail",
+ "model": "anthropic/claude-opus-5.5",
+ "image": "base_mug",
+ "run": 2
+}

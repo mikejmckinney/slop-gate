@@ -1,0 +1,18 @@
+{
+ "seconds": 10.5,
+ "cost": 0.0149088,
+ "raw": "{\n  \"findings\": [\n    {\n      \"category\": \"count-repetition\",\n      \"severity\": \"blocking\",\n      \"where\": \"Front lid seam, on either side of the center latch\",\n      \"evidence\": \"Two extra iron hinges bridge the front seam, bringing the total to four and preventing the lid from opening on its back hinges.\"\n    }\n  ],\n  \"verdict\": \"fail\"\n}",
+ "error": null,
+ "findings": [
+  {
+   "category": "count-repetition",
+   "severity": "blocking",
+   "where": "Front lid seam, on either side of the center latch",
+   "evidence": "Two extra iron hinges bridge the front seam, bringing the total to four and preventing the lid from opening on its back hinges."
+  }
+ ],
+ "verdict": "fail",
+ "model": "openai/gpt-6.2-astra",
+ "image": "def_chest_hinges",
+ "run": 2
+}

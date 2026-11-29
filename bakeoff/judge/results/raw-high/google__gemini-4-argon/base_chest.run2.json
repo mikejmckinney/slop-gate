@@ -1,0 +1,18 @@
+{
+ "seconds": 16.3,
+ "cost": 0.00981,
+ "raw": "{\"findings\": [{\"category\": \"construction\", \"severity\": \"blocking\", \"where\": \"top of the chest lid\", \"evidence\": \"The two iron hinges are mounted on the solid upper curve of the lid rather than along the back seam, making them non-functional.\"}], \"verdict\": \"fail\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "construction",
+   "severity": "blocking",
+   "where": "top of the chest lid",
+   "evidence": "The two iron hinges are mounted on the solid upper curve of the lid rather than along the back seam, making them non-functional."
+  }
+ ],
+ "verdict": "fail",
+ "model": "google/gemini-4-argon",
+ "image": "base_chest",
+ "run": 2
+}

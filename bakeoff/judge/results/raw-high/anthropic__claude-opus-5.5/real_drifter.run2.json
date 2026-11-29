@@ -1,0 +1,36 @@
+{
+ "seconds": 18.2,
+ "cost": 0.04628,
+ "raw": "{\"findings\": [{\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"overall camera angle\", \"evidence\": \"The creature is shown almost straight-on at eye level, with the face recess, eyes and feet frontal, rather than the front three-quarter view from slightly above that the spec asks for.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"two ear fins at upper left and upper right\", \"evidence\": \"The fins are pointed, segmented, upward-hooking horns that read as devil horns, not short backward-curving ear fins.\"}, {\"category\": \"mismatched-pair\", \"severity\": \"advisory\", \"where\": \"left vs right ear fin\", \"evidence\": \"The left fin rises from behind the shell high on the head, while the right fin grows out of the shell's side much lower and curves inward, so the pair is not symmetric on a frontal body and is ambiguous for 3D reconstruction.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"underside between shell and feet\", \"evidence\": \"No tiny charcoal lower body is visible; the dark feet emerge directly from under the shell.\"}], \"verdict\": \"pass\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "overall camera angle",
+   "evidence": "The creature is shown almost straight-on at eye level, with the face recess, eyes and feet frontal, rather than the front three-quarter view from slightly above that the spec asks for."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "two ear fins at upper left and upper right",
+   "evidence": "The fins are pointed, segmented, upward-hooking horns that read as devil horns, not short backward-curving ear fins."
+  },
+  {
+   "category": "mismatched-pair",
+   "severity": "advisory",
+   "where": "left vs right ear fin",
+   "evidence": "The left fin rises from behind the shell high on the head, while the right fin grows out of the shell's side much lower and curves inward, so the pair is not symmetric on a frontal body and is ambiguous for 3D reconstruction."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "underside between shell and feet",
+   "evidence": "No tiny charcoal lower body is visible; the dark feet emerge directly from under the shell."
+  }
+ ],
+ "verdict": "pass",
+ "model": "anthropic/claude-opus-5.5",
+ "image": "real_drifter",
+ "run": 2
+}

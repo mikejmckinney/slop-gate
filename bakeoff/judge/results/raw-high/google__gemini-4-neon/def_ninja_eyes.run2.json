@@ -1,0 +1,30 @@
+{
+ "seconds": 15.5,
+ "cost": 0.021864,
+ "raw": "{\"findings\": [{\"category\": \"spec-mismatch\", \"severity\": \"blocking\", \"where\": \"lower body\", \"evidence\": \"The character is cropped at the waist instead of showing a full body as requested.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"blocking\", \"where\": \"both hands\", \"evidence\": \"The character's right hand is raised and left hand holds the staff, reversing the specified hands.\"}, {\"category\": \"face\", \"severity\": \"blocking\", \"where\": \"eyes\", \"evidence\": \"The viewer's-left eye is drastically larger and wider than the narrow right eye, creating mismatched scale and gaze.\"}], \"verdict\": \"fail\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "spec-mismatch",
+   "severity": "blocking",
+   "where": "lower body",
+   "evidence": "The character is cropped at the waist instead of showing a full body as requested."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "blocking",
+   "where": "both hands",
+   "evidence": "The character's right hand is raised and left hand holds the staff, reversing the specified hands."
+  },
+  {
+   "category": "face",
+   "severity": "blocking",
+   "where": "eyes",
+   "evidence": "The viewer's-left eye is drastically larger and wider than the narrow right eye, creating mismatched scale and gaze."
+  }
+ ],
+ "verdict": "fail",
+ "model": "google/gemini-4-neon",
+ "image": "def_ninja_eyes",
+ "run": 2
+}

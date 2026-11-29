@@ -1,0 +1,24 @@
+{
+ "seconds": 14.5,
+ "cost": 0.022389,
+ "raw": "{\"findings\": [{\"category\": \"construction\", \"severity\": \"blocking\", \"where\": \"top of chest lid\", \"evidence\": \"The two iron hinges are mounted across the top planks of the curved lid rather than bridging the lid-to-base seam, so they cannot open the chest.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"blocking\", \"where\": \"top of chest lid\", \"evidence\": \"The two hinges are placed on the top crest of the lid instead of along the back edge as specified.\"}], \"verdict\": \"fail\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "construction",
+   "severity": "blocking",
+   "where": "top of chest lid",
+   "evidence": "The two iron hinges are mounted across the top planks of the curved lid rather than bridging the lid-to-base seam, so they cannot open the chest."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "blocking",
+   "where": "top of chest lid",
+   "evidence": "The two hinges are placed on the top crest of the lid instead of along the back edge as specified."
+  }
+ ],
+ "verdict": "fail",
+ "model": "google/gemini-4-neon",
+ "image": "base_chest",
+ "run": 2
+}

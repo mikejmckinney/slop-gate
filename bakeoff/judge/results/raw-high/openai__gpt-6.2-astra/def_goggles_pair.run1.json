@@ -1,0 +1,24 @@
+{
+ "seconds": 6.3,
+ "cost": 0.025074,
+ "raw": "{\n  \"findings\": [\n    {\n      \"category\": \"mismatched-pair\",\n      \"severity\": \"blocking\",\n      \"where\": \"Left and right eyepieces\",\n      \"evidence\": \"The left lens has a circular brass rim, while the right has a four-cornered rim and a rectangular glass opening instead of a matching round one.\"\n    },\n    {\n      \"category\": \"lighting\",\n      \"severity\": \"advisory\",\n      \"where\": \"Tabletop to the lower right of the goggles\",\n      \"evidence\": \"The goggles cast sharply defined dark shadows rather than the feathered shadows expected from soft window light.\"\n    }\n  ],\n  \"verdict\": \"fail\"\n}",
+ "error": null,
+ "findings": [
+  {
+   "category": "mismatched-pair",
+   "severity": "blocking",
+   "where": "Left and right eyepieces",
+   "evidence": "The left lens has a circular brass rim, while the right has a four-cornered rim and a rectangular glass opening instead of a matching round one."
+  },
+  {
+   "category": "lighting",
+   "severity": "advisory",
+   "where": "Tabletop to the lower right of the goggles",
+   "evidence": "The goggles cast sharply defined dark shadows rather than the feathered shadows expected from soft window light."
+  }
+ ],
+ "verdict": "fail",
+ "model": "openai/gpt-6.2-astra",
+ "image": "def_goggles_pair",
+ "run": 1
+}

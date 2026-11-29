@@ -1,0 +1,24 @@
+{
+ "seconds": 9.3,
+ "cost": 0.023912,
+ "raw": "{\"findings\": [{\"category\": \"lighting\", \"severity\": \"advisory\", \"where\": \"cobblestone path and gate posts, center to lower right\", \"evidence\": \"The lantern is the only light source, yet the sign post, short fence posts and gate posts cast no clear shadows away from it, and the cobblestones in the lower right are as bright as those near the lantern.\"}, {\"category\": \"cinematic-default\", \"severity\": \"advisory\", \"where\": \"sky behind the lantern, upper left\", \"evidence\": \"A bright bloom-like halo sits in the sky behind the lantern and reads as a second glow the spec did not ask for.\"}], \"verdict\": \"pass\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "lighting",
+   "severity": "advisory",
+   "where": "cobblestone path and gate posts, center to lower right",
+   "evidence": "The lantern is the only light source, yet the sign post, short fence posts and gate posts cast no clear shadows away from it, and the cobblestones in the lower right are as bright as those near the lantern."
+  },
+  {
+   "category": "cinematic-default",
+   "severity": "advisory",
+   "where": "sky behind the lantern, upper left",
+   "evidence": "A bright bloom-like halo sits in the sky behind the lantern and reads as a second glow the spec did not ask for."
+  }
+ ],
+ "verdict": "pass",
+ "model": "anthropic/claude-opus-5.5",
+ "image": "base_sign",
+ "run": 2
+}

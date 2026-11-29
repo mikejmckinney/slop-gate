@@ -1,0 +1,36 @@
+{
+ "seconds": 12.1,
+ "cost": 0.03618,
+ "raw": "{\"findings\": [{\"category\": \"lettering\", \"severity\": \"blocking\", \"where\": \"outer sides of both yellow sneakers\", \"evidence\": \"Each sneaker has an embossed swoosh-style brand mark on its side panel, and the spec forbids any logo.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"both arms\", \"evidence\": \"The arms hang nearly straight down with the mittens close to the shorts and satchel, well short of the requested 25-degree A pose, which weakens limb separation for 3D modeling.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"ears\", \"evidence\": \"The ears are tall, pointed fox ears rising well above the cap, not the requested short thick triangular ears.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"both cream hands\", \"evidence\": \"The hands show sculpted separate curled fingers like gloves rather than the requested mittens.\"}], \"verdict\": \"fail\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "lettering",
+   "severity": "blocking",
+   "where": "outer sides of both yellow sneakers",
+   "evidence": "Each sneaker has an embossed swoosh-style brand mark on its side panel, and the spec forbids any logo."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "both arms",
+   "evidence": "The arms hang nearly straight down with the mittens close to the shorts and satchel, well short of the requested 25-degree A pose, which weakens limb separation for 3D modeling."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "ears",
+   "evidence": "The ears are tall, pointed fox ears rising well above the cap, not the requested short thick triangular ears."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "both cream hands",
+   "evidence": "The hands show sculpted separate curled fingers like gloves rather than the requested mittens."
+  }
+ ],
+ "verdict": "fail",
+ "model": "anthropic/claude-opus-5.5",
+ "image": "real_pip",
+ "run": 1
+}
