@@ -64,7 +64,22 @@ AUDIO_KEYS = {
 }
 # `set`: a name shared by images meant to show the same thing; slop-judge compares
 # the changed ones with each other (judge.review_set).
-COMMON_KEYS = {"glob", "skip", "max_file_mb", "note", "spec", "set"}
+# `sheet`: {cols, rows} for one image that holds a grid of separate drawings (a stamp or
+# sprite sheet); slop-judge cuts it up and reviews each cell alone (judge.split_sheet).
+COMMON_KEYS = {"glob", "skip", "max_file_mb", "note", "spec", "set", "sheet"}
+
+
+def _validate_sheet(rule: dict) -> None:
+    if "sheet" not in rule:
+        return
+    grid = rule["sheet"]
+    ok = isinstance(grid, dict) and set(grid) == {"cols", "rows"}
+    ok = ok and all(isinstance(v, int) and not isinstance(v, bool) and 1 <= v <= 40 for v in grid.values())
+    if not ok or grid["cols"] * grid["rows"] < 2:
+        raise ValueError(
+            f"media rule {rule.get('glob')!r}: sheet must be {{cols: N, rows: N}}, whole numbers "
+            f"from 1 to 40 with two or more cells, got {grid!r}"
+        )
 
 
 def rules_for(path: str, media_cfg: dict) -> dict:
@@ -82,6 +97,7 @@ def rules_for(path: str, media_cfg: dict) -> dict:
         if rule.get("alpha", "any") not in ("required", "forbidden", "any"):
             raise ValueError(f"media rule {rule['glob']!r}: alpha must be required, forbidden, or any")
         validate_rule(rule)
+        _validate_sheet(rule)
         if p.full_match(rule["glob"]):
             merged.update({k: v for k, v in rule.items() if k != "glob"})
             merged["_declared"] |= set(rule) - {"glob"}

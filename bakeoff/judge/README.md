@@ -88,6 +88,11 @@ spots ([`results/analysis.json`](results/analysis.json)):
 
 ## Recommendation
 
+> Since 2026-11-28 the defaults are `google/gemini-4-neon` and
+> `openai/gpt-6.2-astra`, chosen from the [stamp-sheet tests](sheets/README.md).
+> This bakeoff has not been rerun with them; the recommendation below is what
+> its own data supports.
+
 Run **`anthropic/claude-opus-5.5` and `google/gemini-4-argon` together** and
 post the union of their findings, marking findings both models raised. Gemini
 covers anatomy, contact, and counting; Opus covers spec conformance. At about

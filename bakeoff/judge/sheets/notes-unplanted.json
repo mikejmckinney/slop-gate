@@ -1,0 +1,330 @@
+{
+ "5": [
+  [
+   "whole",
+   "opus-5.5",
+   "a",
+   "The cone cladding reads as a rectangular grid rather than diamond-shaped panels, and the form looks more like a tilted"
+  ],
+  [
+   "rows",
+   "opus-5.5",
+   "a",
+   "The cone is cropped by the right edge of the circular frame, so its lean, flat-cut top and diamond panelling are only "
+  ]
+ ],
+ "19": [
+  [
+   "whole",
+   "6.2-astra",
+   "a",
+   "A small framed plaque contains a character-like mark despite the no-signs requirement."
+  ],
+  [
+   "cells",
+   "opus-5.5",
+   "a",
+   "A plaque-like rectangle with interior marks sits where the real hall's name board hangs, which edges toward the sign t"
+  ],
+  [
+   "cells",
+   "opus-5.5",
+   "a",
+   "Only one balustraded terrace level is clearly drawn, while the actual Temple of Heaven stands on a three-tiered circul"
+  ],
+  [
+   "cells",
+   "argon",
+   "a",
+   "A rectangular plaque under the upper eave contains faint character-like squiggles despite the spec forbidding signs an"
+  ],
+  [
+   "cells",
+   "6.1-sol",
+   "B",
+   "A framed black sign contains white character-like markings, despite the spec forbidding text and signs."
+  ],
+  [
+   "cells",
+   "6.2-astra",
+   "B",
+   "A framed rectangular plaque bears a character-like mark despite the requirement for no text or signs."
+  ],
+  [
+   "cells",
+   "neon",
+   "a",
+   "A framed central plaque contains a small, garbled glyph-like mark despite the spec forbidding signs and text."
+  ]
+ ],
+ "8": [
+  [
+   "rows",
+   "6.1-sol",
+   "B",
+   "A small label contains white letter-like characters, despite the prohibition on lettering."
+  ],
+  [
+   "rows",
+   "6.1-sol",
+   "a",
+   "Small white marks resemble invented lettering inside the dark window, despite the no-lettering requirement."
+  ],
+  [
+   "cells",
+   "argon",
+   "a",
+   "Two parallel cables merge into one at the far cabin and connect to the left side of the pylon crossbar, while the cont"
+  ],
+  [
+   "cells",
+   "fable-5.2",
+   "a",
+   "Both cable lines appear to stop at the pylon crossarm and do not continue past it on the far side, so the line seems t"
+  ],
+  [
+   "cells",
+   "neon",
+   "a",
+   "The two cables converge closely into the left side of the crossarm, but on the right side the lower cable emerges dire"
+  ]
+ ],
+ "4": [
+  [
+   "cells",
+   "opus-5.5",
+   "a",
+   "The legs appear to run as a straight, steadily widening shaft down to the base, without the pinched hourglass waist of"
+  ]
+ ],
+ "2": [
+  [
+   "cells",
+   "opus-5.5",
+   "a",
+   "The tower ends in a thin spike or finial, but Giotto's real campanile has a flat terrace top with no spire, which conf"
+  ],
+  [
+   "cells",
+   "fable-5.2",
+   "a",
+   "The tower is capped with a small pointed finial above the cornice, whereas the real Giotto's campanile ends in a flat "
+  ],
+  [
+   "cells",
+   "6.1-sol",
+   "B",
+   "The tower\u2019s front face has a paired window opening instead of the distinctive three-light opening of Giotto\u2019s actual c"
+  ],
+  [
+   "cells",
+   "6.2-astra",
+   "B",
+   "A tapered central pinnacle breaks the skyline, whereas Giotto\u2019s bell tower ends in a flat roof terrace without a spire"
+  ],
+  [
+   "cells",
+   "6.2-astra",
+   "a",
+   "The dome has a near-semicircular profile rather than the cathedral dome\u2019s taller, more pointed curve."
+  ],
+  [
+   "cells",
+   "neon",
+   "a",
+   "The bell tower has a small pyramidal cap and spire, whereas the real Campanile has a flat terrace roof."
+  ]
+ ],
+ "0": [
+  [
+   "cells",
+   "opus-5.5",
+   "a",
+   "Both ends curl up symmetrically with no ferro (the comb-like metal prow ornament) at either end, which a gondola drawn"
+  ],
+  [
+   "cells",
+   "opus-5.5",
+   "a",
+   "The gondolier stands near the middle of the boat and pushes the oar diagonally down toward the forward right, with no "
+  ],
+  [
+   "cells",
+   "argon",
+   "a",
+   "The left ramp has four arches while the symmetrical right ramp has three wider arches."
+  ],
+  [
+   "cells",
+   "fable-5.2",
+   "a",
+   "Each ramp shows only about three arcade arches, whereas the real Rialto Bridge has six per side, so the bridge is simp"
+  ],
+  [
+   "cells",
+   "6.2-astra",
+   "a",
+   "Both ends taper to plain upturned tips; neither shows the distinctive comb-shaped iron fitting of a Venetian gondola\u2019s"
+  ],
+  [
+   "cells",
+   "neon",
+   "a",
+   "The bridge shows four arches on the left and three on the right with a slightly off-center portico rather than the rea"
+  ],
+  [
+   "cells",
+   "neon",
+   "a",
+   "The gondolier stands mid-boat rowing one-handed instead of at the stern, and the left prow has a drooping black shape "
+  ]
+ ],
+ "6": [
+  [
+   "cells",
+   "opus-5.5",
+   "a",
+   "The vignette is a tall vertical tower over a horizontal row of shrubs and a ground line, so it reads as a portrait rec"
+  ],
+  [
+   "cells",
+   "6.2-astra",
+   "B",
+   "Black tree silhouettes flank the base, adding scenery where the spec calls for the tower\u2019s shape only."
+  ],
+  [
+   "cells",
+   "neon",
+   "a",
+   "The perforation grid breaks alignment and becomes irregular with a few stray flecks on the upper-right face."
+  ]
+ ],
+ "7": [
+  [
+   "cells",
+   "opus-5.5",
+   "a",
+   "The right stack is noticeably shorter and stands on a raised base, while the real Old Mill District stacks are close t"
+  ],
+  [
+   "cells",
+   "opus-5.5",
+   "a",
+   "The water shows dark vertical strokes under the building and trees, but none of the three tall stacks appear in the re"
+  ],
+  [
+   "cells",
+   "6.2-astra",
+   "a",
+   "The three dark ripple columns are spaced more closely than the stacks, placing the apparent rightmost reflection notic"
+  ],
+  [
+   "cells",
+   "neon",
+   "a",
+   "The third vertical dark reflection column is shifted left of the rightmost smokestack, leaving mostly white water bene"
+  ]
+ ],
+ "16": [
+  [
+   "cells",
+   "opus-5.5",
+   "a",
+   "The facade has a stacked cascade of small rounded domes and repeated arched windows, which reads more like a generic O"
+  ],
+  [
+   "cells",
+   "opus-5.5",
+   "a",
+   "The minarets are drawn as near-identical slender pencil shapes, whereas Hagia Sophia's real minarets differ from one a"
+  ],
+  [
+   "cells",
+   "neon",
+   "a",
+   "A dark vertical shape merges into the right outline of the left foreground dome without a clear boundary."
+  ]
+ ],
+ "27": [
+  [
+   "cells",
+   "opus-5.5",
+   "a",
+   "The vignette is a wide, flat-bottomed horizontal block with a dome on top rather than the roughly circular composition"
+  ],
+  [
+   "cells",
+   "6.2-astra",
+   "B",
+   "The dome is drawn as a single shallow ribbed cap, omitting the stepped, overlapping curved sections that define the re"
+  ],
+  [
+   "cells",
+   "neon",
+   "a",
+   "The four ground-floor entrance bays vary in width and sit slightly off-center beneath the three upper windows."
+  ]
+ ],
+ "24": [
+  [
+   "cells",
+   "opus-5.5",
+   "a",
+   "The vignette is a wide horizontal skyline strip with a flat waterline base and the tower spiking upward, so its silhou"
+  ],
+  [
+   "cells",
+   "fable-5.2",
+   "a",
+   "The vignette reads as a wide skyline strip with a tall spire, closer to an inverted T or diamond than the roughly circ"
+  ]
+ ],
+ "29": [
+  [
+   "cells",
+   "opus-5.5",
+   "a",
+   "The skyline is a generic ch\u00e2teau-like cluster of tall gabled blocks with pointed turret roofs and no recognisable Half"
+  ],
+  [
+   "cells",
+   "opus-5.5",
+   "a",
+   "The composition is a wide horizontal ellipse, noticeably wider than tall, rather than the roughly circular shape the s"
+  ]
+ ],
+ "22": [
+  [
+   "cells",
+   "argon",
+   "a",
+   "The canal flows under the bridge directly into the footprint of the houses standing immediately behind the bridge deck"
+  ],
+  [
+   "cells",
+   "neon",
+   "a",
+   "The tree trunks merge directly into the bridge railing posts without clear visual separation."
+  ],
+  [
+   "cells",
+   "neon",
+   "a",
+   "The upper-story windows are crooked and misaligned relative to the facade and neighboring houses."
+  ]
+ ],
+ "14": [
+  [
+   "cells",
+   "6.2-astra",
+   "a",
+   "The fingertip-to-fingertip span is visibly greater than the figure\u2019s crown-to-sole height, whereas the actual statue\u2019s"
+  ],
+  [
+   "cells",
+   "6.2-astra",
+   "a",
+   "Both hands are drawn as upturned cups rather than with fingers extended outward as on the monument."
+  ]
+ ]
+}

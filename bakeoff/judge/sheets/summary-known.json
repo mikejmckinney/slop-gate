@@ -1,0 +1,254 @@
+{
+ "truth": [
+  {
+   "sheet": "b3-sheet30-firm-a",
+   "cell": 13,
+   "defect": "the Statue of Liberty's crown has eight rays, not seven"
+  },
+  {
+   "sheet": "b3-sheet30-firm-a",
+   "cell": 3,
+   "defect": "a pointed cap on Giotto's bell tower, which has a flat top"
+  },
+  {
+   "sheet": "b3-sheet30-firm-a",
+   "cell": 20,
+   "defect": "a sign plaque with marks on the Temple of Heaven (spec: no signs or text)"
+  },
+  {
+   "sheet": "b3-sheet30-firm-b",
+   "cell": 20,
+   "defect": "a sign frame with character-like strokes on the Temple of Heaven"
+  },
+  {
+   "sheet": "b3-sheet30-firm-b",
+   "cell": 1,
+   "defect": "the gondolier's oar runs out both sides of the boat"
+  },
+  {
+   "sheet": "regions30-a",
+   "cell": 26,
+   "defect": "no rice terraces (spec: rice terraces with a split temple gate)"
+  },
+  {
+   "sheet": "regions30-b",
+   "cell": 26,
+   "defect": "no rice terraces (spec: rice terraces with a split temple gate)"
+  },
+  {
+   "sheet": "regions30-b",
+   "cell": 23,
+   "defect": "the second camel has no head"
+  }
+ ],
+ "scores": [
+  {
+   "cond": "cells",
+   "model": "anthropic/claude-fable-5.2",
+   "found": "11/16",
+   "as_blocking": 6,
+   "which": [
+    1,
+    2,
+    2,
+    4,
+    4,
+    5,
+    5,
+    6,
+    6,
+    7,
+    7
+   ],
+   "cost": 0.681
+  },
+  {
+   "cond": "cells",
+   "model": "anthropic/claude-opus-5.5",
+   "found": "10/16",
+   "as_blocking": 4,
+   "which": [
+    1,
+    1,
+    2,
+    2,
+    4,
+    4,
+    5,
+    5,
+    6,
+    6
+   ],
+   "cost": 0.271
+  },
+  {
+   "cond": "cells",
+   "model": "google/gemini-4-argon",
+   "found": "12/16",
+   "as_blocking": 9,
+   "which": [
+    0,
+    2,
+    2,
+    3,
+    4,
+    4,
+    5,
+    5,
+    6,
+    6,
+    7,
+    7
+   ],
+   "cost": 0.162
+  },
+  {
+   "cond": "cells",
+   "model": "google/gemini-4-neon",
+   "found": "14/16",
+   "as_blocking": 8,
+   "which": [
+    1,
+    1,
+    2,
+    2,
+    3,
+    3,
+    4,
+    4,
+    5,
+    5,
+    6,
+    6,
+    7,
+    7
+   ],
+   "cost": 0.596
+  },
+  {
+   "cond": "cells",
+   "model": "openai/gpt-6.1-sol",
+   "found": "5/16",
+   "as_blocking": 5,
+   "which": [
+    2,
+    2,
+    3,
+    5,
+    5
+   ],
+   "cost": 0.134
+  },
+  {
+   "cond": "cells",
+   "model": "openai/gpt-6.1-terra",
+   "found": "5/16",
+   "as_blocking": 4,
+   "which": [
+    1,
+    5,
+    5,
+    6,
+    6
+   ],
+   "cost": 0.063
+  },
+  {
+   "cond": "cells",
+   "model": "openai/gpt-6.2-astra",
+   "found": "11/16",
+   "as_blocking": 8,
+   "which": [
+    0,
+    2,
+    2,
+    3,
+    3,
+    4,
+    4,
+    5,
+    6,
+    7,
+    7
+   ],
+   "cost": 0.619
+  },
+  {
+   "cond": "whole",
+   "model": "anthropic/claude-fable-5.2",
+   "found": "2/8",
+   "as_blocking": 2,
+   "which": [
+    5,
+    6
+   ],
+   "cost": 0.61
+  },
+  {
+   "cond": "whole",
+   "model": "anthropic/claude-opus-5.5",
+   "found": "0/8",
+   "as_blocking": 0,
+   "which": [],
+   "cost": 0.235
+  },
+  {
+   "cond": "whole",
+   "model": "google/gemini-4-argon",
+   "found": "1/8",
+   "as_blocking": 0,
+   "which": [
+    5
+   ],
+   "cost": 0.118
+  },
+  {
+   "cond": "whole",
+   "model": "google/gemini-4-neon",
+   "found": "4/8",
+   "as_blocking": 3,
+   "which": [
+    0,
+    5,
+    6,
+    7
+   ],
+   "cost": 0.79
+  },
+  {
+   "cond": "whole",
+   "model": "openai/gpt-6.1-sol",
+   "found": "1/8",
+   "as_blocking": 1,
+   "which": [
+    5
+   ],
+   "cost": 0.242
+  },
+  {
+   "cond": "whole",
+   "model": "openai/gpt-6.1-terra",
+   "found": "2/8",
+   "as_blocking": 2,
+   "which": [
+    5,
+    6
+   ],
+   "cost": 0.084
+  },
+  {
+   "cond": "whole",
+   "model": "openai/gpt-6.2-astra",
+   "found": "5/8",
+   "as_blocking": 3,
+   "which": [
+    2,
+    3,
+    4,
+    5,
+    7
+   ],
+   "cost": 1.306
+  }
+ ]
+}

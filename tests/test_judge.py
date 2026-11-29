@@ -106,7 +106,7 @@ class SetTests(unittest.TestCase):
 
         seen = []
 
-        def fake(model, items):
+        def fake(model, items, effort=None):
             seen.append(items)
             if model == "m/down":
                 raise RuntimeError("HTTP 503")
@@ -157,7 +157,7 @@ class PrJobTests(unittest.TestCase):
     def test_findings_merge_by_category_and_failures_are_reported(self):
         from slopgate.judge import report, run
 
-        def fake(model, path, spec):
+        def fake(model, path, spec, effort=None):
             if model == "c":
                 raise RuntimeError("HTTP 503")
             findings = [
@@ -190,6 +190,15 @@ class PrJobTests(unittest.TestCase):
         (self.repo / ".slop-gate.yml").write_text("judge:\n  max_sets: 0\n  max_images: 3\n")
         self.assertEqual(load(self.repo).judge, {"max_sets": 0, "max_images": 3})
 
+    def test_reasoning_effort_must_be_a_known_level(self):
+        from slopgate.config import load
+
+        (self.repo / ".slop-gate.yml").write_text("judge:\n  reasoning_effort: extreme\n")
+        with self.assertRaises(ValueError):
+            load(self.repo)
+        (self.repo / ".slop-gate.yml").write_text("judge:\n  reasoning_effort: medium\n")
+        self.assertEqual(load(self.repo).judge, {"reasoning_effort": "medium"})
+
     def test_unknown_judge_key_fails_loudly(self):
         from slopgate.config import load
 
@@ -198,8 +207,8 @@ class PrJobTests(unittest.TestCase):
             load(self.repo)
 
 
-class BudgetTests(unittest.TestCase):
-    """The set comparison sends only images inside the `max_images` budget (the CLI, on a real diff)."""
+class _RepoCase(unittest.TestCase):
+    """A repo whose last commit adds three images to one set, and the CLI run on that diff."""
 
     def setUp(self):
         import shutil
@@ -237,13 +246,15 @@ class BudgetTests(unittest.TestCase):
 
         from slopgate.cli import main
 
-        singles, sets = [], []
+        singles, sets, efforts = [], [], []
+        self.efforts = efforts
 
-        def one(model, path, spec):
+        def one(model, path, spec, effort=None):
             singles.append(path)
+            efforts.append(effort)
             return {"findings": [], "verdict": "pass", "cost": 0, "error": None}
 
-        def many(model, items):
+        def many(model, items, effort=None):
             sets.append([p for p, _ in items])
             return {"findings": [], "verdict": "pass", "cost": 0, "error": None}
 
@@ -268,6 +279,10 @@ class BudgetTests(unittest.TestCase):
             self.assertEqual(main(argv), 0)
         return singles, sets
 
+
+class BudgetTests(_RepoCase):
+    """The set comparison sends only images inside the `max_images` budget."""
+
     def test_zero_images_sends_nothing_at_all(self):
         self.assertEqual(self.judge("--max-images", "0"), ([], []))
 
@@ -279,6 +294,156 @@ class BudgetTests(unittest.TestCase):
     def test_one_image_inside_the_budget_is_not_a_set(self):
         singles, sets = self.judge("--max-images", "1")
         self.assertEqual((len(singles), sets), (1, []))
+
+    def test_reasoning_effort_is_high_unless_the_config_says_otherwise(self):
+        self.judge("--max-images", "1")
+        self.assertEqual(self.efforts, ["high"])
+        with (self.repo / ".slop-gate.yml").open("a") as f:
+            f.write("judge:\n  reasoning_effort: low\n")
+        self.judge("--max-images", "1")
+        self.assertEqual(self.efforts, ["low"])
+
+
+def _sheet(path, cols, rows, gutter=12, cell=40):
+    """A white sheet with one coloured block per cell, `gutter` px apart."""
+    from PIL import Image, ImageDraw
+
+    im = Image.new("RGB", (cols * (cell + gutter) + gutter, rows * (cell + gutter) + gutter), "white")
+    draw = ImageDraw.Draw(im)
+    for r in range(rows):
+        for c in range(cols):
+            x, y = gutter + c * (cell + gutter), gutter + r * (cell + gutter)
+            draw.rectangle([x, y, x + cell - 1, y + cell - 1], fill=(20 + 60 * c, 20 + 90 * r, 120))
+    im.save(path)
+
+
+class SheetTests(_RepoCase):
+    """A sheet is cut into its cells and each cell is reviewed alone (the CLI, on a real diff)."""
+
+    def setUp(self):
+        import subprocess
+
+        super().setUp()
+        (self.repo / ".slop-gate.yml").write_text(
+            "media:\n  rules:\n"
+            '    - glob: "art/*.png"\n      spec: "the same robot"\n'
+            '    - glob: "art/sheet.png"\n      sheet: {cols: 3, rows: 2}\n      spec: "six stamps"\n'
+        )
+        _sheet(self.repo / "art" / "sheet.png", 3, 2)
+        for args in (["add", "-A"], ["commit", "-q", "--amend", "-m", "art"]):
+            subprocess.run(["git", *args], cwd=self.repo, check=True, capture_output=True)
+
+    def test_each_cell_is_cut_at_the_gutters_in_reading_order(self):
+        import tempfile
+
+        from PIL import Image
+
+        from slopgate.judge import split_sheet
+
+        with tempfile.TemporaryDirectory() as tmp:
+            files = split_sheet(str(self.repo / "art" / "sheet.png"), 3, 2, tmp)
+            self.assertEqual(
+                [f.rsplit("-", 1)[-1] for f in files],
+                ["r1c1.png", "r1c2.png", "r1c3.png", "r2c1.png", "r2c2.png", "r2c3.png"],
+            )
+            for n, f in enumerate(files):
+                with Image.open(f) as im:
+                    # The 40px block with its 8px margin, cut where the gutter allows.
+                    self.assertTrue(40 <= im.width <= 56 and 40 <= im.height <= 56, im.size)
+                    self.assertEqual(
+                        im.getpixel((im.width // 2, im.height // 2)),
+                        (20 + 60 * (n % 3), 20 + 90 * (n // 3), 120),
+                    )
+
+    def test_a_sheet_with_no_gutters_is_cut_into_equal_parts(self):
+        import tempfile
+
+        from PIL import Image
+
+        from slopgate.judge import split_sheet
+
+        with tempfile.TemporaryDirectory() as tmp:
+            Image.effect_noise((90, 60), 80).convert("RGB").save(f"{tmp}/noise.png")
+            sizes = []
+            for f in split_sheet(f"{tmp}/noise.png", 3, 2, tmp):
+                with Image.open(f) as im:
+                    sizes.append(im.size)
+            self.assertEqual(len(sizes), 6)
+            self.assertTrue(all(w <= 30 and h <= 30 for w, h in sizes), sizes)
+
+    def test_the_cells_are_sent_and_the_whole_sheet_is_not(self):
+        singles, sets = self.judge()
+        names = [p.rsplit("/", 1)[-1] for p in singles]
+        self.assertEqual(
+            sorted(names),
+            sorted(["1.png", "2.png", "3.png"] + [f"sheet-r{r}c{c}.png" for r in (1, 2) for c in (1, 2, 3)]),
+        )
+        self.assertEqual(sets, [])
+
+    def test_a_cell_is_told_which_cell_it_is(self):
+        import tempfile
+
+        from slopgate.judge import sheet_cells
+
+        with tempfile.TemporaryDirectory() as tmp:
+            items, files = sheet_cells(
+                self.repo, "art/sheet.png", "six stamps", "manifest", {"cols": 3, "rows": 2}, tmp
+            )
+        self.assertEqual(items[4][0], "art/sheet.png#r2c2")
+        self.assertIn("six stamps", items[4][1])
+        self.assertIn("cell 5 of 6 (row 2, column 2)", items[4][1])
+        self.assertEqual(set(files), {i[0] for i in items})
+
+    def test_cells_past_max_cells_are_skipped_and_a_sheet_counts_as_one_image(self):
+        with (self.repo / ".slop-gate.yml").open("a") as f:
+            f.write("judge:\n  max_cells: 4\n")
+        singles, _ = self.judge()
+        self.assertEqual(len([p for p in singles if "sheet-" in p]), 4)
+        # Files in path order are 1, 2, 3, sheet: a budget of 3 files leaves the sheet out.
+        singles, _ = self.judge("--max-images", "3")
+        self.assertEqual(len([p for p in singles if "sheet-" in p]), 0)
+
+    def test_a_malformed_sheet_rule_fails_loudly(self):
+        from slopgate.media import rules_for
+
+        for bad in (
+            {"cols": 3},
+            {"cols": 1, "rows": 1},
+            {"cols": "3", "rows": 2},
+            "3x2",
+            {"cols": 3, "rows": 2, "gap": 1},
+        ):
+            with self.assertRaises(ValueError, msg=str(bad)):
+                rules_for("a.png", {"rules": [{"glob": "*.png", "sheet": bad}]})
+
+
+class CallTests(unittest.TestCase):
+    def test_the_request_asks_for_high_reasoning_and_leaves_room_for_it(self):
+        import io
+        import os
+        import unittest.mock
+
+        from slopgate import judge
+
+        sent = []
+
+        def urlopen(req, timeout):
+            sent.append(json.loads(req.data))
+            reply = {
+                "choices": [{"message": {"content": '{"findings": [], "verdict": "pass"}'}}],
+                "usage": {},
+            }
+            return io.BytesIO(json.dumps(reply).encode())
+
+        with (
+            unittest.mock.patch.dict(os.environ, {"OPENROUTER_API_KEY": "x"}),
+            unittest.mock.patch("urllib.request.urlopen", urlopen),
+        ):
+            judge._call("m/a", "sys", [], judge.parse, 5)
+            judge._call("m/a", "sys", [], judge.parse, 5, effort="low")
+        self.assertEqual([b["reasoning"] for b in sent], [{"effort": "high"}, {"effort": "low"}])
+        self.assertEqual(sent[0]["max_tokens"], 16000)
+        self.assertEqual(judge.DEFAULT_MODELS, ["google/gemini-4-neon", "openai/gpt-6.2-astra"])
 
 
 if __name__ == "__main__":
