@@ -1,0 +1,24 @@
+{
+ "seconds": 39.7,
+ "cost": 0.059508,
+ "raw": "{\"findings\": [{\"category\": \"lighting\", \"severity\": \"blocking\", \"where\": \"arena interior through the archway\", \"evidence\": \"Additional warm light sources glow near the inner arena pillars and walls, contradicting the spec's single lantern as the only light source.\"}, {\"category\": \"lighting\", \"severity\": \"advisory\", \"where\": \"right end of the lantern post's horizontal beam\", \"evidence\": \"The end face of the beam is brightly lit in warm orange despite facing away from the lantern hanging below it.\"}], \"verdict\": \"fail\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "lighting",
+   "severity": "blocking",
+   "where": "arena interior through the archway",
+   "evidence": "Additional warm light sources glow near the inner arena pillars and walls, contradicting the spec's single lantern as the only light source."
+  },
+  {
+   "category": "lighting",
+   "severity": "advisory",
+   "where": "right end of the lantern post's horizontal beam",
+   "evidence": "The end face of the beam is brightly lit in warm orange despite facing away from the lantern hanging below it."
+  }
+ ],
+ "verdict": "fail",
+ "model": "google/gemini-4-neon",
+ "image": "base_sign",
+ "run": 1
+}

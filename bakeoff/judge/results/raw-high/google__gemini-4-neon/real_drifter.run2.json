@@ -1,0 +1,24 @@
+{
+ "seconds": 50.2,
+ "cost": 0.05469,
+ "raw": "{\"findings\": [{\"category\": \"mismatched-pair\", \"severity\": \"advisory\", \"where\": \"left and right horns\", \"evidence\": \"The left horn is noticeably thicker and blunter than the narrower, more pointed right horn, which also has a deeper recessed base seam.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"top sides of the shell\", \"evidence\": \"The appendages are conical upward-curving horns rather than the backward-curving ear fins requested by the spec.\"}], \"verdict\": \"pass\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "mismatched-pair",
+   "severity": "advisory",
+   "where": "left and right horns",
+   "evidence": "The left horn is noticeably thicker and blunter than the narrower, more pointed right horn, which also has a deeper recessed base seam."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "top sides of the shell",
+   "evidence": "The appendages are conical upward-curving horns rather than the backward-curving ear fins requested by the spec."
+  }
+ ],
+ "verdict": "pass",
+ "model": "google/gemini-4-neon",
+ "image": "real_drifter",
+ "run": 2
+}

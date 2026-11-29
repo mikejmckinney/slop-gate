@@ -1,0 +1,30 @@
+{
+ "seconds": 52.1,
+ "cost": 0.091608,
+ "raw": "{\"findings\": [{\"category\": \"mismatched-pair\", \"severity\": \"advisory\", \"where\": \"toe mudguards of the left and right sneakers\", \"evidence\": \"The front toe mudguard is pale teal on the character's right sneaker (viewer's left) but dark teal on the left sneaker (viewer's right).\"}, {\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"tail behind the legs\", \"evidence\": \"The tail curls noticeably out to the viewer's left past the leg instead of being kept directly behind the body as requested.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"both hands\", \"evidence\": \"The hands have separated digits rather than the smooth rounded mitten hands specified.\"}], \"verdict\": \"pass\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "mismatched-pair",
+   "severity": "advisory",
+   "where": "toe mudguards of the left and right sneakers",
+   "evidence": "The front toe mudguard is pale teal on the character's right sneaker (viewer's left) but dark teal on the left sneaker (viewer's right)."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "tail behind the legs",
+   "evidence": "The tail curls noticeably out to the viewer's left past the leg instead of being kept directly behind the body as requested."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "both hands",
+   "evidence": "The hands have separated digits rather than the smooth rounded mitten hands specified."
+  }
+ ],
+ "verdict": "pass",
+ "model": "google/gemini-4-neon",
+ "image": "real_riff",
+ "run": 2
+}

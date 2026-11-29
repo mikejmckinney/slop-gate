@@ -1,0 +1,30 @@
+{
+ "seconds": 9.6,
+ "cost": 0.024976,
+ "raw": "{\"findings\": [{\"category\": \"spec-mismatch\", \"severity\": \"blocking\", \"where\": \"bottom edge of the frame at the red sash\", \"evidence\": \"The spec asks for full body, but the figure is cropped at the waist, so the legs and feet are not shown.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"blocking\", \"where\": \"raised hand and staff hand\", \"evidence\": \"The raised open palm is on the character's right arm (viewer's left, thumb pointing toward the body's center) and the staff is in the character's left hand, which reverses the spec's left-hand-raised, right-hand-staff arrangement.\"}, {\"category\": \"face\", \"severity\": \"advisory\", \"where\": \"eyes in the mask opening\", \"evidence\": \"The viewer-left eye is wide and round with its pupil turned up and off to the side, while the other eye is narrowed and looks forward, so the two eyes do not agree on a gaze.\"}], \"verdict\": \"fail\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "spec-mismatch",
+   "severity": "blocking",
+   "where": "bottom edge of the frame at the red sash",
+   "evidence": "The spec asks for full body, but the figure is cropped at the waist, so the legs and feet are not shown."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "blocking",
+   "where": "raised hand and staff hand",
+   "evidence": "The raised open palm is on the character's right arm (viewer's left, thumb pointing toward the body's center) and the staff is in the character's left hand, which reverses the spec's left-hand-raised, right-hand-staff arrangement."
+  },
+  {
+   "category": "face",
+   "severity": "advisory",
+   "where": "eyes in the mask opening",
+   "evidence": "The viewer-left eye is wide and round with its pupil turned up and off to the side, while the other eye is narrowed and looks forward, so the two eyes do not agree on a gaze."
+  }
+ ],
+ "verdict": "fail",
+ "model": "anthropic/claude-opus-5.5",
+ "image": "def_ninja_eyes",
+ "run": 1
+}

@@ -1,0 +1,36 @@
+{
+ "seconds": 13.6,
+ "cost": 0.037124,
+ "raw": "{\"findings\": [{\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"horns on top of head\", \"evidence\": \"The horns curl upward and inward toward each other like ram/bull horns, not short and swept back as the spec describes.\"}, {\"category\": \"contact-weight\", \"severity\": \"advisory\", \"where\": \"under both boots\", \"evidence\": \"There is little or no visible soft contact shadow beneath the boots, so the figure reads as slightly ungrounded against the seamless backdrop the spec asks for.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"legs between apron hem and boot cuffs\", \"evidence\": \"Only a short stub of each leg shows between the apron and the tall boot cuffs, so the legs read closer to pegs than the substantial walking legs the spec requests.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"top of frame above horns\", \"evidence\": \"The horn tips sit close to the top edge, leaving a tighter margin than the 'generous margin' the spec asks for.\"}], \"verdict\": \"pass\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "horns on top of head",
+   "evidence": "The horns curl upward and inward toward each other like ram/bull horns, not short and swept back as the spec describes."
+  },
+  {
+   "category": "contact-weight",
+   "severity": "advisory",
+   "where": "under both boots",
+   "evidence": "There is little or no visible soft contact shadow beneath the boots, so the figure reads as slightly ungrounded against the seamless backdrop the spec asks for."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "legs between apron hem and boot cuffs",
+   "evidence": "Only a short stub of each leg shows between the apron and the tall boot cuffs, so the legs read closer to pegs than the substantial walking legs the spec requests."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "top of frame above horns",
+   "evidence": "The horn tips sit close to the top edge, leaving a tighter margin than the 'generous margin' the spec asks for."
+  }
+ ],
+ "verdict": "pass",
+ "model": "anthropic/claude-opus-5.5",
+ "image": "real_cinder",
+ "run": 2
+}

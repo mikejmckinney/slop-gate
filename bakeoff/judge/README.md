@@ -86,6 +86,57 @@ spots ([`results/analysis.json`](results/analysis.json)):
 | Opus 5.5 + GPT-6.1 Sol | 0.83 | 0 | $0.025 |
 | Gemini 4 Argon + GPT-6.1 Terra | 0.78 | 0 | $0.008 |
 
+## Rerun at high effort (2026-11-28)
+
+The defaults changed to Neon and Astra on the strength of the
+[stamp-sheet tests](sheets/README.md), so the same 26 images were run again,
+twice each, through four models at reasoning effort high with the current
+rubric. The replies are in [`results/raw-high`](results/raw-high); the first
+run's stay in `results/raw`.
+
+| Model | Planted recall (20) | Unplanted recall (16) | Precision | False alarms on clean images | Cost / image | Median seconds |
+|---|---|---|---|---|---|---|
+| `openai/gpt-6.2-astra` | **1.00** | 0.38 | 1.00 | 0% | $0.030 | 13 |
+| `google/gemini-4-argon` | **1.00** | 0.19 | 0.94 | 0% | $0.012 | 17 |
+| `google/gemini-4-neon` | 0.90 | 0.19 | 1.00 | 0% | $0.050 | 34 |
+| `anthropic/claude-opus-5.5` | 0.65 | **0.69** | 1.00 | 0% | $0.029 | 10 |
+
+| Pair | Recall (36 defect-runs) | False claims | Cost / image |
+|---|---|---|---|
+| Opus 5.5 + Gemini 4 Argon | **0.89** (32) | 2 | $0.040 |
+| Opus 5.5 + GPT-6.2 Astra | 0.86 (31) | 0 | $0.059 |
+| Opus 5.5 + Gemini 4 Neon | 0.81 (29) | 0 | $0.079 |
+| Gemini 4 Argon + GPT-6.2 Astra | 0.75 (27) | 2 | $0.042 |
+| Gemini 4 Neon + GPT-6.2 Astra | 0.75 (27) | 0 | $0.080 |
+| Gemini 4 Argon + Gemini 4 Neon | 0.67 (24) | 2 | $0.062 |
+
+What it says:
+
+- **The current defaults are not the best pair here.** Neon with Astra found
+  27 of 36 at $0.080 an image; Opus with Argon found 32 at half the cost.
+- **The two Gemini models miss the same things.** Neither found the long
+  ears, the tail, the cast shadow or the frontal view on the real assets, so
+  together they are the weakest pair.
+- **Every pair without Opus is weak on the unplanted defects**, which are
+  mostly an image not matching its spec. Astra found two of them (the tail
+  and the shadow) in both runs.
+- **High effort did not help the old pair.** Opus with Argon scored 0.92 in
+  October with no reasoning field and 0.89 here, at $0.040 against $0.027.
+  One defect-run is 0.03, so that difference is noise.
+- **Argon's two false claims** are both runs calling the ninja's five-digit
+  hands six-digit on `def_ninja_eyes`.
+
+Cautions. The unplanted defects were found by the October models, Opus among
+them, so that column leans toward Opus; the planted column does not. Three
+blocking pairs were new in this run and were checked the same way
+([`adjudication.json`](adjudication.json)). 36 defect-runs is a small set.
+
+```sh
+BAKEOFF_RAW=raw-high BAKEOFF_WORKERS=3 python bakeoff/judge/run.py google/gemini-4-neon openai/gpt-6.2-astra anthropic/claude-opus-5.5 google/gemini-4-argon
+BAKEOFF_RAW=raw-high python bakeoff/judge/score.py
+cd bakeoff/judge && BAKEOFF_RAW=raw-high python analyze.py
+```
+
 ## Recommendation
 
 > Since 2026-11-28 the defaults are `google/gemini-4-neon` and

@@ -1,0 +1,30 @@
+{
+ "seconds": 8.5,
+ "cost": 0.0217,
+ "raw": "{\"findings\": [{\"category\": \"lighting\", \"severity\": \"blocking\", \"where\": \"sky, upper center-left\", \"evidence\": \"The sun sits visibly in the frame ahead of the viewer, low over the rooftops, when the spec places it high behind the viewer's left shoulder.\"}, {\"category\": \"lighting\", \"severity\": \"blocking\", \"where\": \"cobblestone street and figures' shadows\", \"evidence\": \"Shadows of the stall posts and the central villager fall back toward the viewer and to the left, the reverse of the short forward-and-right shadows the spec asks for.\"}, {\"category\": \"cinematic-default\", \"severity\": \"advisory\", \"where\": \"upper left awning and sky around the sun\", \"evidence\": \"Heavy sun bloom and golden haze wash over the left awning and sky, which the spec does not ask for.\"}], \"verdict\": \"fail\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "lighting",
+   "severity": "blocking",
+   "where": "sky, upper center-left",
+   "evidence": "The sun sits visibly in the frame ahead of the viewer, low over the rooftops, when the spec places it high behind the viewer's left shoulder."
+  },
+  {
+   "category": "lighting",
+   "severity": "blocking",
+   "where": "cobblestone street and figures' shadows",
+   "evidence": "Shadows of the stall posts and the central villager fall back toward the viewer and to the left, the reverse of the short forward-and-right shadows the spec asks for."
+  },
+  {
+   "category": "cinematic-default",
+   "severity": "advisory",
+   "where": "upper left awning and sky around the sun",
+   "evidence": "Heavy sun bloom and golden haze wash over the left awning and sky, which the spec does not ask for."
+  }
+ ],
+ "verdict": "fail",
+ "model": "anthropic/claude-opus-5.5",
+ "image": "def_street_light",
+ "run": 2
+}

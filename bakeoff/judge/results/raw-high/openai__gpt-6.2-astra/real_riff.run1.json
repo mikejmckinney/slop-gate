@@ -1,0 +1,18 @@
+{
+ "seconds": 10.3,
+ "cost": 0.040204,
+ "raw": "{\n  \"findings\": [\n    {\n      \"category\": \"spec-mismatch\",\n      \"severity\": \"blocking\",\n      \"where\": \"Tail behind the viewer-left leg\",\n      \"evidence\": \"The tail curves sideways past the outer edge of the viewer-left sneaker instead of staying directly behind the body.\"\n    }\n  ],\n  \"verdict\": \"fail\"\n}",
+ "error": null,
+ "findings": [
+  {
+   "category": "spec-mismatch",
+   "severity": "blocking",
+   "where": "Tail behind the viewer-left leg",
+   "evidence": "The tail curves sideways past the outer edge of the viewer-left sneaker instead of staying directly behind the body."
+  }
+ ],
+ "verdict": "fail",
+ "model": "openai/gpt-6.2-astra",
+ "image": "real_riff",
+ "run": 1
+}

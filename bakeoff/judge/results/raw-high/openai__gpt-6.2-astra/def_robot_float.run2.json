@@ -1,0 +1,18 @@
+{
+ "seconds": 7.5,
+ "cost": 0.009512,
+ "raw": "{\n  \"findings\": [\n    {\n      \"category\": \"contact-weight\",\n      \"severity\": \"blocking\",\n      \"where\": \"Beneath the robot\u2019s tread feet, especially the image-left tread\",\n      \"evidence\": \"A visible gap separates the image-left tread from its floor shadow, making the robot appear to hover rather than stand.\"\n    }\n  ],\n  \"verdict\": \"fail\"\n}",
+ "error": null,
+ "findings": [
+  {
+   "category": "contact-weight",
+   "severity": "blocking",
+   "where": "Beneath the robot\u2019s tread feet, especially the image-left tread",
+   "evidence": "A visible gap separates the image-left tread from its floor shadow, making the robot appear to hover rather than stand."
+  }
+ ],
+ "verdict": "fail",
+ "model": "openai/gpt-6.2-astra",
+ "image": "def_robot_float",
+ "run": 2
+}

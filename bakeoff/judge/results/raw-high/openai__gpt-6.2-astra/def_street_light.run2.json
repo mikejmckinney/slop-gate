@@ -1,0 +1,18 @@
+{
+ "seconds": 11.9,
+ "cost": 0.016066,
+ "raw": "{\n  \"findings\": [\n    {\n      \"category\": \"lighting\",\n      \"severity\": \"blocking\",\n      \"where\": \"Sky above the left awning and paving beside the left fruit stall\",\n      \"evidence\": \"The sun is visible just above the roofs ahead rather than high behind the viewer\u2019s left shoulder, and the shopper\u2019s shadow stretches toward the lower left instead of falling short, forward and right.\"\n    }\n  ],\n  \"verdict\": \"fail\"\n}",
+ "error": null,
+ "findings": [
+  {
+   "category": "lighting",
+   "severity": "blocking",
+   "where": "Sky above the left awning and paving beside the left fruit stall",
+   "evidence": "The sun is visible just above the roofs ahead rather than high behind the viewer\u2019s left shoulder, and the shopper\u2019s shadow stretches toward the lower left instead of falling short, forward and right."
+  }
+ ],
+ "verdict": "fail",
+ "model": "openai/gpt-6.2-astra",
+ "image": "def_street_light",
+ "run": 2
+}

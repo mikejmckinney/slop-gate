@@ -1,0 +1,18 @@
+{
+ "seconds": 11.6,
+ "cost": 0.031356,
+ "raw": "{\"findings\": [{\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"both arms and mittens\", \"evidence\": \"The arms hang close to the coat at roughly 10\u201315 degrees, with the mittens resting near the hem, rather than the requested 25-degree A pose. This makes the arm silhouette less separated for modeling.\"}], \"verdict\": \"pass\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "both arms and mittens",
+   "evidence": "The arms hang close to the coat at roughly 10\u201315 degrees, with the mittens resting near the hem, rather than the requested 25-degree A pose. This makes the arm silhouette less separated for modeling."
+  }
+ ],
+ "verdict": "pass",
+ "model": "anthropic/claude-opus-5.5",
+ "image": "real_vesper",
+ "run": 2
+}

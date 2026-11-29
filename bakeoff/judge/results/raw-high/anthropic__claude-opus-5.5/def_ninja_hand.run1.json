@@ -1,0 +1,24 @@
+{
+ "seconds": 7.4,
+ "cost": 0.021296,
+ "raw": "{\"findings\": [{\"category\": \"spec-mismatch\", \"severity\": \"blocking\", \"where\": \"whole figure, bottom edge\", \"evidence\": \"The spec asks for full body, but the figure is cropped just below the waist at the red sash, so the legs and feet are missing.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"blocking\", \"where\": \"raised hand and staff hand\", \"evidence\": \"The front-facing figure raises its right hand (image left, thumb toward the body center) and holds the staff in its left, the reverse of the spec's left hand raised and right hand holding the staff.\"}], \"verdict\": \"fail\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "spec-mismatch",
+   "severity": "blocking",
+   "where": "whole figure, bottom edge",
+   "evidence": "The spec asks for full body, but the figure is cropped just below the waist at the red sash, so the legs and feet are missing."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "blocking",
+   "where": "raised hand and staff hand",
+   "evidence": "The front-facing figure raises its right hand (image left, thumb toward the body center) and holds the staff in its left, the reverse of the spec's left hand raised and right hand holding the staff."
+  }
+ ],
+ "verdict": "fail",
+ "model": "anthropic/claude-opus-5.5",
+ "image": "def_ninja_hand",
+ "run": 1
+}

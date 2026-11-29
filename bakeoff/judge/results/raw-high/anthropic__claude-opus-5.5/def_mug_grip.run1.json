@@ -1,0 +1,24 @@
+{
+ "seconds": 21.0,
+ "cost": 0.04546,
+ "raw": "{\"findings\": [{\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"the whole hand\", \"evidence\": \"The back of the hand faces the viewer, with the hairy wrist and wrinkled knuckles visible, the fingers point left and the thumb sits on top, which reads as a left hand rather than the right hand the spec asks for.\"}, {\"category\": \"hands-limbs\", \"severity\": \"advisory\", \"where\": \"the finger threaded through the handle loop, tip resting on the mug body at left\", \"evidence\": \"This finger reaches unusually far, from the knuckle line past the handle to the middle of the mug face, and looks longer than the neighboring fingers would be if extended.\"}], \"verdict\": \"pass\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "the whole hand",
+   "evidence": "The back of the hand faces the viewer, with the hairy wrist and wrinkled knuckles visible, the fingers point left and the thumb sits on top, which reads as a left hand rather than the right hand the spec asks for."
+  },
+  {
+   "category": "hands-limbs",
+   "severity": "advisory",
+   "where": "the finger threaded through the handle loop, tip resting on the mug body at left",
+   "evidence": "This finger reaches unusually far, from the knuckle line past the handle to the middle of the mug face, and looks longer than the neighboring fingers would be if extended."
+  }
+ ],
+ "verdict": "pass",
+ "model": "anthropic/claude-opus-5.5",
+ "image": "def_mug_grip",
+ "run": 1
+}

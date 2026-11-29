@@ -1,0 +1,18 @@
+{
+ "seconds": 46.3,
+ "cost": 0.078063,
+ "raw": "{\"findings\": [{\"category\": \"contact-weight\", \"severity\": \"advisory\", \"where\": \"viewer's left tank tread and floor shadow\", \"evidence\": \"The viewer's left tread has no contact shadow directly beneath its bottom edge, leaving a bright gap above the offset shadow below it so the tread looks slightly lifted off the ground.\"}], \"verdict\": \"pass\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "contact-weight",
+   "severity": "advisory",
+   "where": "viewer's left tank tread and floor shadow",
+   "evidence": "The viewer's left tread has no contact shadow directly beneath its bottom edge, leaving a bright gap above the offset shadow below it so the tread looks slightly lifted off the ground."
+  }
+ ],
+ "verdict": "pass",
+ "model": "google/gemini-4-neon",
+ "image": "def_robot_float",
+ "run": 1
+}

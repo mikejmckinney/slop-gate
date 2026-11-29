@@ -1,0 +1,30 @@
+{
+ "seconds": 45.5,
+ "cost": 0.047994,
+ "raw": "{\"findings\": [{\"category\": \"spec-mismatch\", \"severity\": \"blocking\", \"where\": \"lower edge of frame\", \"evidence\": \"The character is cropped at the waist instead of showing a full body as requested by the spec.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"blocking\", \"where\": \"character's arms and hands\", \"evidence\": \"The pose is reversed from the spec: the character's right hand is raised with an open palm while the left hand holds the wooden staff.\"}, {\"category\": \"contact-weight\", \"severity\": \"advisory\", \"where\": \"hand holding the wooden staff (lower right)\", \"evidence\": \"The staff runs unbroken in front of the hand with neither fingers nor thumb wrapping over it to secure the grip.\"}], \"verdict\": \"fail\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "spec-mismatch",
+   "severity": "blocking",
+   "where": "lower edge of frame",
+   "evidence": "The character is cropped at the waist instead of showing a full body as requested by the spec."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "blocking",
+   "where": "character's arms and hands",
+   "evidence": "The pose is reversed from the spec: the character's right hand is raised with an open palm while the left hand holds the wooden staff."
+  },
+  {
+   "category": "contact-weight",
+   "severity": "advisory",
+   "where": "hand holding the wooden staff (lower right)",
+   "evidence": "The staff runs unbroken in front of the hand with neither fingers nor thumb wrapping over it to secure the grip."
+  }
+ ],
+ "verdict": "fail",
+ "model": "google/gemini-4-neon",
+ "image": "base_ninja",
+ "run": 2
+}

@@ -1,0 +1,36 @@
+{
+ "seconds": 15.9,
+ "cost": 0.043192,
+ "raw": "```json\n{\"findings\": [{\"category\": \"spec-mismatch\", \"severity\": \"blocking\", \"where\": \"tail, lower left behind the viewer's-left leg\", \"evidence\": \"The tail curls out sideways well past the leg and shoe silhouette instead of staying directly behind the body as the spec requires.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"both hands\", \"evidence\": \"The hands are sculpted with separated, curled fingers and a distinct thumb rather than the rounded mitten hands the spec asks for.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"arms\", \"evidence\": \"The arms hang close to the torso, roughly 10\u201315 degrees out rather than the requested 25-degree A pose, so the hands nearly touch the shorts.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"overall proportions\", \"evidence\": \"The head including gills spans about a third of the figure's height, short of the approximately 40 percent the spec requests.\"}], \"verdict\": \"fail\"}\n```",
+ "error": null,
+ "findings": [
+  {
+   "category": "spec-mismatch",
+   "severity": "blocking",
+   "where": "tail, lower left behind the viewer's-left leg",
+   "evidence": "The tail curls out sideways well past the leg and shoe silhouette instead of staying directly behind the body as the spec requires."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "both hands",
+   "evidence": "The hands are sculpted with separated, curled fingers and a distinct thumb rather than the rounded mitten hands the spec asks for."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "arms",
+   "evidence": "The arms hang close to the torso, roughly 10\u201315 degrees out rather than the requested 25-degree A pose, so the hands nearly touch the shorts."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "overall proportions",
+   "evidence": "The head including gills spans about a third of the figure's height, short of the approximately 40 percent the spec requests."
+  }
+ ],
+ "verdict": "fail",
+ "model": "anthropic/claude-opus-5.5",
+ "image": "real_riff",
+ "run": 2
+}

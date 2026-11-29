@@ -1,0 +1,18 @@
+{
+ "seconds": 27.4,
+ "cost": 0.012054,
+ "raw": "{\"findings\": [{\"category\": \"construction\", \"severity\": \"advisory\", \"where\": \"copper belt buckle on the apron\", \"evidence\": \"The buckle has two opposing prongs on both vertical bars and a continuous strap with holes on either side rather than a functional overlapping belt end.\"}], \"verdict\": \"pass\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "construction",
+   "severity": "advisory",
+   "where": "copper belt buckle on the apron",
+   "evidence": "The buckle has two opposing prongs on both vertical bars and a continuous strap with holes on either side rather than a functional overlapping belt end."
+  }
+ ],
+ "verdict": "pass",
+ "model": "google/gemini-4-argon",
+ "image": "real_cinder",
+ "run": 1
+}

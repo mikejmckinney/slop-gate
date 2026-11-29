@@ -1,0 +1,24 @@
+{
+ "seconds": 46.1,
+ "cost": 0.086204,
+ "raw": "{\n  \"findings\": [\n    {\n      \"category\": \"spec-mismatch\",\n      \"severity\": \"advisory\",\n      \"where\": \"Cream hand beside the satchel\",\n      \"evidence\": \"Separate curled fingertips are visible below the thumb instead of the single rounded finger pouch of a mitten.\"\n    },\n    {\n      \"category\": \"spec-mismatch\",\n      \"severity\": \"advisory\",\n      \"where\": \"Both legs between the shorts cuffs and socks\",\n      \"evidence\": \"The exposed orange sections have straight sides with no contour change to indicate the requested knees.\"\n    }\n  ],\n  \"verdict\": \"pass\"\n}",
+ "error": null,
+ "findings": [
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "Cream hand beside the satchel",
+   "evidence": "Separate curled fingertips are visible below the thumb instead of the single rounded finger pouch of a mitten."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "Both legs between the shorts cuffs and socks",
+   "evidence": "The exposed orange sections have straight sides with no contour change to indicate the requested knees."
+  }
+ ],
+ "verdict": "pass",
+ "model": "openai/gpt-6.2-astra",
+ "image": "real_pip",
+ "run": 1
+}

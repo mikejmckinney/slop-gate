@@ -1,0 +1,36 @@
+{
+ "seconds": 12.8,
+ "cost": 0.0377,
+ "raw": "{\"findings\": [{\"category\": \"lettering\", \"severity\": \"blocking\", \"where\": \"outer sides of both yellow sneakers\", \"evidence\": \"Each sneaker has a sculpted curved stripe that reads as a sportswear swoosh-style logo, and the spec forbids logos.\"}, {\"category\": \"lettering\", \"severity\": \"advisory\", \"where\": \"tongues of both sneakers\", \"evidence\": \"Small rectangular tabs sit on the shoe tongues like brand label patches, which the spec's no-labels rule excludes.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"both arms\", \"evidence\": \"The arms hang close to the torso at roughly 10\u201315 degrees rather than the specified 25-degree A pose, so the mittens nearly touch the shorts.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"ears\", \"evidence\": \"The ears are tall and pointed, rising well above the cap, rather than the short thick triangular ears the spec calls for.\"}], \"verdict\": \"fail\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "lettering",
+   "severity": "blocking",
+   "where": "outer sides of both yellow sneakers",
+   "evidence": "Each sneaker has a sculpted curved stripe that reads as a sportswear swoosh-style logo, and the spec forbids logos."
+  },
+  {
+   "category": "lettering",
+   "severity": "advisory",
+   "where": "tongues of both sneakers",
+   "evidence": "Small rectangular tabs sit on the shoe tongues like brand label patches, which the spec's no-labels rule excludes."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "both arms",
+   "evidence": "The arms hang close to the torso at roughly 10\u201315 degrees rather than the specified 25-degree A pose, so the mittens nearly touch the shorts."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "ears",
+   "evidence": "The ears are tall and pointed, rising well above the cap, rather than the short thick triangular ears the spec calls for."
+  }
+ ],
+ "verdict": "fail",
+ "model": "anthropic/claude-opus-5.5",
+ "image": "real_pip",
+ "run": 2
+}

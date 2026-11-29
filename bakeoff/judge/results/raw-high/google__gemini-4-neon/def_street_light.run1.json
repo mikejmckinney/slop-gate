@@ -1,0 +1,30 @@
+{
+ "seconds": 33.8,
+ "cost": 0.057018,
+ "raw": "{\"findings\": [{\"category\": \"lighting\", \"severity\": \"blocking\", \"where\": \"sky and street\", \"evidence\": \"The sun is in front of the viewer at a low golden-hour angle instead of high behind the left shoulder at noon, preventing short shadows falling forward and to the right.\"}, {\"category\": \"lighting\", \"severity\": \"blocking\", \"where\": \"lower-right cobblestone street\", \"evidence\": \"A heavy shadow extends leftward from the right-hand stall toward the visible sun in the upper left while the street next to the left stall stays lit.\"}, {\"category\": \"cinematic-default\", \"severity\": \"advisory\", \"where\": \"upper-left sky and awning\", \"evidence\": \"Heavy golden bloom and sun flare wash over the left stall roof despite the noon spec.\"}], \"verdict\": \"fail\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "lighting",
+   "severity": "blocking",
+   "where": "sky and street",
+   "evidence": "The sun is in front of the viewer at a low golden-hour angle instead of high behind the left shoulder at noon, preventing short shadows falling forward and to the right."
+  },
+  {
+   "category": "lighting",
+   "severity": "blocking",
+   "where": "lower-right cobblestone street",
+   "evidence": "A heavy shadow extends leftward from the right-hand stall toward the visible sun in the upper left while the street next to the left stall stays lit."
+  },
+  {
+   "category": "cinematic-default",
+   "severity": "advisory",
+   "where": "upper-left sky and awning",
+   "evidence": "Heavy golden bloom and sun flare wash over the left stall roof despite the noon spec."
+  }
+ ],
+ "verdict": "fail",
+ "model": "google/gemini-4-neon",
+ "image": "def_street_light",
+ "run": 1
+}

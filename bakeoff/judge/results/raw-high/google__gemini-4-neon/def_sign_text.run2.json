@@ -1,0 +1,24 @@
+{
+ "seconds": 16.5,
+ "cost": 0.026373,
+ "raw": "```json\n{\n  \"findings\": [\n    {\n      \"category\": \"lettering\",\n      \"severity\": \"blocking\",\n      \"where\": \"wooden sign on the foreground left\",\n      \"evidence\": \"Garbled text resembling 'NoR\u00ebdsnd' is written across the sign despite the spec requiring a blank sign and no text.\"\n    },\n    {\n      \"category\": \"lighting\",\n      \"severity\": \"advisory\",\n      \"where\": \"arena interior visible through the archway\",\n      \"evidence\": \"Warm orange light glows on the distant interior walls and pillars, contradicting the spec for a single lantern as the only light source.\"\n    }\n  ],\n  \"verdict\": \"fail\"\n}\n```",
+ "error": null,
+ "findings": [
+  {
+   "category": "lettering",
+   "severity": "blocking",
+   "where": "wooden sign on the foreground left",
+   "evidence": "Garbled text resembling 'NoR\u00ebdsnd' is written across the sign despite the spec requiring a blank sign and no text."
+  },
+  {
+   "category": "lighting",
+   "severity": "advisory",
+   "where": "arena interior visible through the archway",
+   "evidence": "Warm orange light glows on the distant interior walls and pillars, contradicting the spec for a single lantern as the only light source."
+  }
+ ],
+ "verdict": "fail",
+ "model": "google/gemini-4-neon",
+ "image": "def_sign_text",
+ "run": 2
+}

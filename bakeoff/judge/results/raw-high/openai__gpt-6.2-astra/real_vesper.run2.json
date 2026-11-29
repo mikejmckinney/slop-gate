@@ -1,0 +1,18 @@
+{
+ "seconds": 34.2,
+ "cost": 0.043466,
+ "raw": "{\n  \"findings\": [\n    {\n      \"category\": \"mismatched-pair\",\n      \"severity\": \"advisory\",\n      \"where\": \"Viewer-left mitten, just below the thumb\",\n      \"evidence\": \"A small extra lilac lobe peeks out beneath the thumb, unlike the clean two-lobed silhouette of the opposite mitten.\"\n    }\n  ],\n  \"verdict\": \"pass\"\n}",
+ "error": null,
+ "findings": [
+  {
+   "category": "mismatched-pair",
+   "severity": "advisory",
+   "where": "Viewer-left mitten, just below the thumb",
+   "evidence": "A small extra lilac lobe peeks out beneath the thumb, unlike the clean two-lobed silhouette of the opposite mitten."
+  }
+ ],
+ "verdict": "pass",
+ "model": "openai/gpt-6.2-astra",
+ "image": "real_vesper",
+ "run": 2
+}

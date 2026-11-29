@@ -1,0 +1,36 @@
+{
+ "seconds": 11.5,
+ "cost": 0.03468,
+ "raw": "```json\n{\"findings\": [{\"category\": \"spec-mismatch\", \"severity\": \"blocking\", \"where\": \"whole creature / camera angle\", \"evidence\": \"The spec asks for a front three-quarter view from slightly above, but the creature is shown straight-on from the front, with the face recess, dorsal ridge and eyes all centred and mirrored.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"ear fins at upper left and upper right\", \"evidence\": \"The appendages are pointed, segmented cones that read as upright devil horns rather than short backward-curving ear fins.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"between shell bottom and feet\", \"evidence\": \"No tiny charcoal lower body is visible; the stubby feet attach directly under the red shell plates.\"}, {\"category\": \"mismatched-pair\", \"severity\": \"advisory\", \"where\": \"left vs right ear fin\", \"evidence\": \"The left horn sits lower and leans out further from behind the shell, while the right horn rises higher and more upright from the shell edge, which breaks the requested bilateral symmetry.\"}], \"verdict\": \"fail\"}\n```",
+ "error": null,
+ "findings": [
+  {
+   "category": "spec-mismatch",
+   "severity": "blocking",
+   "where": "whole creature / camera angle",
+   "evidence": "The spec asks for a front three-quarter view from slightly above, but the creature is shown straight-on from the front, with the face recess, dorsal ridge and eyes all centred and mirrored."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "ear fins at upper left and upper right",
+   "evidence": "The appendages are pointed, segmented cones that read as upright devil horns rather than short backward-curving ear fins."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "between shell bottom and feet",
+   "evidence": "No tiny charcoal lower body is visible; the stubby feet attach directly under the red shell plates."
+  },
+  {
+   "category": "mismatched-pair",
+   "severity": "advisory",
+   "where": "left vs right ear fin",
+   "evidence": "The left horn sits lower and leans out further from behind the shell, while the right horn rises higher and more upright from the shell edge, which breaks the requested bilateral symmetry."
+  }
+ ],
+ "verdict": "fail",
+ "model": "anthropic/claude-opus-5.5",
+ "image": "real_drifter",
+ "run": 1
+}

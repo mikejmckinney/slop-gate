@@ -1,0 +1,18 @@
+{
+ "seconds": 5.6,
+ "cost": 0.0067884,
+ "raw": "{\n  \"findings\": [\n    {\n      \"category\": \"lettering\",\n      \"severity\": \"blocking\",\n      \"where\": \"Foreground wooden sign beneath the lantern on the left\",\n      \"evidence\": \"Dark, word-like lettering spans the sign face, which must be blank.\"\n    }\n  ],\n  \"verdict\": \"fail\"\n}",
+ "error": null,
+ "findings": [
+  {
+   "category": "lettering",
+   "severity": "blocking",
+   "where": "Foreground wooden sign beneath the lantern on the left",
+   "evidence": "Dark, word-like lettering spans the sign face, which must be blank."
+  }
+ ],
+ "verdict": "fail",
+ "model": "openai/gpt-6.2-astra",
+ "image": "def_sign_text",
+ "run": 2
+}

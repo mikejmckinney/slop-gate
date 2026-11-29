@@ -1,0 +1,18 @@
+{
+ "seconds": 15.1,
+ "cost": 0.009586,
+ "raw": "{\"findings\": [{\"category\": \"contact-weight\", \"severity\": \"blocking\", \"where\": \"lower body, viewer's left tread\", \"evidence\": \"The left tank tread hovers visibly above the ground plane and its cast shadow.\"}], \"verdict\": \"fail\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "contact-weight",
+   "severity": "blocking",
+   "where": "lower body, viewer's left tread",
+   "evidence": "The left tank tread hovers visibly above the ground plane and its cast shadow."
+  }
+ ],
+ "verdict": "fail",
+ "model": "google/gemini-4-argon",
+ "image": "def_robot_float",
+ "run": 1
+}

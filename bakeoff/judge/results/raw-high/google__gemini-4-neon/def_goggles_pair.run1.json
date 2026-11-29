@@ -1,0 +1,18 @@
+{
+ "seconds": 11.1,
+ "cost": 0.015192,
+ "raw": "{\"findings\": [{\"category\": \"mismatched-pair\", \"severity\": \"blocking\", \"where\": \"goggle lenses\", \"evidence\": \"The left lens is round while the right lens is square with corner screws, contradicting the spec for two matching round lenses.\"}], \"verdict\": \"fail\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "mismatched-pair",
+   "severity": "blocking",
+   "where": "goggle lenses",
+   "evidence": "The left lens is round while the right lens is square with corner screws, contradicting the spec for two matching round lenses."
+  }
+ ],
+ "verdict": "fail",
+ "model": "google/gemini-4-neon",
+ "image": "def_goggles_pair",
+ "run": 1
+}

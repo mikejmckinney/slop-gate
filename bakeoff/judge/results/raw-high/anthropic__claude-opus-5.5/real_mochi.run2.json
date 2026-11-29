@@ -1,0 +1,30 @@
+{
+ "seconds": 10.9,
+ "cost": 0.032344,
+ "raw": "{\"findings\": [{\"category\": \"spec-mismatch\", \"severity\": \"blocking\", \"where\": \"rabbit ears\", \"evidence\": \"The ears are long, tall, tapered rabbit ears, nearly as tall as the head itself, not the specified two short thick upright ears that define the silhouette.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"both hands\", \"evidence\": \"The hands are sculpted as gloves with a separate thumb and curled finger divisions rather than rounded white mittens.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"arms\", \"evidence\": \"The arms hang close to the body with the hands near the hips, closer to about 15 degrees from the torso than the requested 25-degree A pose.\"}], \"verdict\": \"fail\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "spec-mismatch",
+   "severity": "blocking",
+   "where": "rabbit ears",
+   "evidence": "The ears are long, tall, tapered rabbit ears, nearly as tall as the head itself, not the specified two short thick upright ears that define the silhouette."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "both hands",
+   "evidence": "The hands are sculpted as gloves with a separate thumb and curled finger divisions rather than rounded white mittens."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "arms",
+   "evidence": "The arms hang close to the body with the hands near the hips, closer to about 15 degrees from the torso than the requested 25-degree A pose."
+  }
+ ],
+ "verdict": "fail",
+ "model": "anthropic/claude-opus-5.5",
+ "image": "real_mochi",
+ "run": 2
+}

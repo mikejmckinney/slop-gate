@@ -1,0 +1,18 @@
+{
+ "seconds": 25.9,
+ "cost": 0.043803,
+ "raw": "```json\n{\n  \"findings\": [\n    {\n      \"category\": \"mismatched-pair\",\n      \"severity\": \"advisory\",\n      \"where\": \"shoulder straps\",\n      \"evidence\": \"The brown harness strap on the viewer's left has a rectangular brass buckle on the front, while the matching strap on the viewer's right has no buckle.\"\n    }\n  ],\n  \"verdict\": \"pass\"\n}\n```",
+ "error": null,
+ "findings": [
+  {
+   "category": "mismatched-pair",
+   "severity": "advisory",
+   "where": "shoulder straps",
+   "evidence": "The brown harness strap on the viewer's left has a rectangular brass buckle on the front, while the matching strap on the viewer's right has no buckle."
+  }
+ ],
+ "verdict": "pass",
+ "model": "google/gemini-4-neon",
+ "image": "real_brine",
+ "run": 2
+}

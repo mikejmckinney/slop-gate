@@ -1,0 +1,24 @@
+{
+ "seconds": 14.0,
+ "cost": 0.01,
+ "raw": "{\"findings\": [{\"category\": \"merged-objects\", \"severity\": \"blocking\", \"where\": \"right side, wooden staff and red scarf\", \"evidence\": \"The upper end of the wooden staff melts directly into the flowing red scarf with no boundary between wood and fabric.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"blocking\", \"where\": \"overall framing and character arms\", \"evidence\": \"The character is cropped at the waist instead of full body, and the raised open hand and staff-holding hand are swapped between left and right.\"}], \"verdict\": \"fail\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "merged-objects",
+   "severity": "blocking",
+   "where": "right side, wooden staff and red scarf",
+   "evidence": "The upper end of the wooden staff melts directly into the flowing red scarf with no boundary between wood and fabric."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "blocking",
+   "where": "overall framing and character arms",
+   "evidence": "The character is cropped at the waist instead of full body, and the raised open hand and staff-holding hand are swapped between left and right."
+  }
+ ],
+ "verdict": "fail",
+ "model": "google/gemini-4-argon",
+ "image": "def_ninja_scarf",
+ "run": 1
+}

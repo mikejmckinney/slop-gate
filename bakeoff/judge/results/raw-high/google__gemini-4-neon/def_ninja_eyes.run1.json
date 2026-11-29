@@ -1,0 +1,30 @@
+{
+ "seconds": 29.9,
+ "cost": 0.027849,
+ "raw": "{\"findings\": [{\"category\": \"face\", \"severity\": \"blocking\", \"where\": \"eyes\", \"evidence\": \"The right eye is oversized and bulging while the left eye is small and squinting, with mismatched scale and gaze.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"blocking\", \"where\": \"lower body\", \"evidence\": \"The character is cropped at the waist instead of full body as specified.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"blocking\", \"where\": \"arms and hands\", \"evidence\": \"The pose swaps the specified hands, raising the right hand and holding the staff in the left.\"}], \"verdict\": \"fail\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "face",
+   "severity": "blocking",
+   "where": "eyes",
+   "evidence": "The right eye is oversized and bulging while the left eye is small and squinting, with mismatched scale and gaze."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "blocking",
+   "where": "lower body",
+   "evidence": "The character is cropped at the waist instead of full body as specified."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "blocking",
+   "where": "arms and hands",
+   "evidence": "The pose swaps the specified hands, raising the right hand and holding the staff in the left."
+  }
+ ],
+ "verdict": "fail",
+ "model": "google/gemini-4-neon",
+ "image": "def_ninja_eyes",
+ "run": 1
+}

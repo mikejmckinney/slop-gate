@@ -1,0 +1,24 @@
+{
+ "seconds": 15.1,
+ "cost": 0.01021,
+ "raw": "{\"findings\": [{\"category\": \"construction\", \"severity\": \"blocking\", \"where\": \"front seam and top of the chest lid\", \"evidence\": \"Hinges are mounted across the front opening seam on either side of the latch and across the solid top of the lid, making the lid impossible to open.\"}, {\"category\": \"count-repetition\", \"severity\": \"blocking\", \"where\": \"iron hardware on the chest\", \"evidence\": \"Four hinges are rendered on the top and front instead of the specified two hinges along the back edge.\"}], \"verdict\": \"fail\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "construction",
+   "severity": "blocking",
+   "where": "front seam and top of the chest lid",
+   "evidence": "Hinges are mounted across the front opening seam on either side of the latch and across the solid top of the lid, making the lid impossible to open."
+  },
+  {
+   "category": "count-repetition",
+   "severity": "blocking",
+   "where": "iron hardware on the chest",
+   "evidence": "Four hinges are rendered on the top and front instead of the specified two hinges along the back edge."
+  }
+ ],
+ "verdict": "fail",
+ "model": "google/gemini-4-argon",
+ "image": "def_chest_hinges",
+ "run": 2
+}

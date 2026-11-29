@@ -1,0 +1,36 @@
+{
+ "seconds": 11.1,
+ "cost": 0.027152,
+ "raw": "{\"findings\": [{\"category\": \"mismatched-pair\", \"severity\": \"advisory\", \"where\": \"right lens and eyecup\", \"evidence\": \"The right eyecup reads as a tall narrow oval with a thinner rim, while the left is a full round cup with a thick brass bezel; this is more difference than the turn of the goggles would explain.\"}, {\"category\": \"construction\", \"severity\": \"advisory\", \"where\": \"right side of the goggles\", \"evidence\": \"The leather strap attaches at the left eyecup, but nothing continues from the small knob on the right eyecup, so the strap does not visibly form a band around to the other side.\"}, {\"category\": \"lighting\", \"severity\": \"advisory\", \"where\": \"table surface and cast shadows\", \"evidence\": \"The spec asks for soft window light, but the scene shows hard direct sunlight with crisp, high-contrast shadows and blown highlights on the wood.\"}, {\"category\": \"cinematic-default\", \"severity\": \"advisory\", \"where\": \"background window and upper left\", \"evidence\": \"The overexposed window glow and shallow-focus haze give a moody cinematic look the product-photo spec did not ask for.\"}], \"verdict\": \"pass\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "mismatched-pair",
+   "severity": "advisory",
+   "where": "right lens and eyecup",
+   "evidence": "The right eyecup reads as a tall narrow oval with a thinner rim, while the left is a full round cup with a thick brass bezel; this is more difference than the turn of the goggles would explain."
+  },
+  {
+   "category": "construction",
+   "severity": "advisory",
+   "where": "right side of the goggles",
+   "evidence": "The leather strap attaches at the left eyecup, but nothing continues from the small knob on the right eyecup, so the strap does not visibly form a band around to the other side."
+  },
+  {
+   "category": "lighting",
+   "severity": "advisory",
+   "where": "table surface and cast shadows",
+   "evidence": "The spec asks for soft window light, but the scene shows hard direct sunlight with crisp, high-contrast shadows and blown highlights on the wood."
+  },
+  {
+   "category": "cinematic-default",
+   "severity": "advisory",
+   "where": "background window and upper left",
+   "evidence": "The overexposed window glow and shallow-focus haze give a moody cinematic look the product-photo spec did not ask for."
+  }
+ ],
+ "verdict": "pass",
+ "model": "anthropic/claude-opus-5.5",
+ "image": "base_goggles",
+ "run": 2
+}

@@ -1,0 +1,18 @@
+{
+ "seconds": 34.7,
+ "cost": 0.053658,
+ "raw": "{\"findings\": [{\"category\": \"mismatched-pair\", \"severity\": \"advisory\", \"where\": \"backpack shoulder straps\", \"evidence\": \"The character's right shoulder strap has a brass buckle at chest height, while the visible front of the left shoulder strap lacks a matching buckle.\"}], \"verdict\": \"pass\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "mismatched-pair",
+   "severity": "advisory",
+   "where": "backpack shoulder straps",
+   "evidence": "The character's right shoulder strap has a brass buckle at chest height, while the visible front of the left shoulder strap lacks a matching buckle."
+  }
+ ],
+ "verdict": "pass",
+ "model": "google/gemini-4-neon",
+ "image": "real_brine",
+ "run": 1
+}

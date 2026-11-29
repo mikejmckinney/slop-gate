@@ -1,0 +1,18 @@
+{
+ "seconds": 18.3,
+ "cost": 0.011726,
+ "raw": "{\"findings\": [{\"category\": \"lighting\", \"severity\": \"blocking\", \"where\": \"sky and street\", \"evidence\": \"The sun appears in front of the viewer in the upper-left sky while shadows fall toward the left, contradicting both the visible sun position and the spec's required lighting from behind the left shoulder.\"}], \"verdict\": \"fail\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "lighting",
+   "severity": "blocking",
+   "where": "sky and street",
+   "evidence": "The sun appears in front of the viewer in the upper-left sky while shadows fall toward the left, contradicting both the visible sun position and the spec's required lighting from behind the left shoulder."
+  }
+ ],
+ "verdict": "fail",
+ "model": "google/gemini-4-argon",
+ "image": "def_street_light",
+ "run": 1
+}

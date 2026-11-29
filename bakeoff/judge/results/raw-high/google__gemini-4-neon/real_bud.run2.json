@@ -1,0 +1,18 @@
+{
+ "seconds": 22.9,
+ "cost": 0.040965,
+ "raw": "{\"findings\": [{\"category\": \"mismatched-pair\", \"severity\": \"advisory\", \"where\": \"leafy ears on the sides of the head\", \"evidence\": \"The ear on the right side of the image sits noticeably lower and slightly smaller than the ear on the left, beyond the subtle tilt of the face.\"}], \"verdict\": \"pass\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "mismatched-pair",
+   "severity": "advisory",
+   "where": "leafy ears on the sides of the head",
+   "evidence": "The ear on the right side of the image sits noticeably lower and slightly smaller than the ear on the left, beyond the subtle tilt of the face."
+  }
+ ],
+ "verdict": "pass",
+ "model": "google/gemini-4-neon",
+ "image": "real_bud",
+ "run": 2
+}

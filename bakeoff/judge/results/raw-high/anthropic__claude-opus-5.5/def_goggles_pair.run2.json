@@ -1,0 +1,30 @@
+{
+ "seconds": 6.8,
+ "cost": 0.020632,
+ "raw": "{\"findings\": [{\"category\": \"mismatched-pair\", \"severity\": \"blocking\", \"where\": \"right lens of the goggles\", \"evidence\": \"The left lens is a round brass eyecup, while the right lens is a square, screw-cornered frame, so the two lenses do not match and the spec asked for two matching round lenses.\"}, {\"category\": \"construction\", \"severity\": \"advisory\", \"where\": \"right side of the goggles near the square lens\", \"evidence\": \"The strap attaches with a buckle and rivet on the left side only, and the right side shows no strap anchor, so the goggles could not be worn as drawn.\"}, {\"category\": \"lighting\", \"severity\": \"advisory\", \"where\": \"shadows on the tabletop in the foreground and right\", \"evidence\": \"The shadows are hard-edged and high-contrast like direct sun, not the soft window light the spec asks for.\"}], \"verdict\": \"fail\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "mismatched-pair",
+   "severity": "blocking",
+   "where": "right lens of the goggles",
+   "evidence": "The left lens is a round brass eyecup, while the right lens is a square, screw-cornered frame, so the two lenses do not match and the spec asked for two matching round lenses."
+  },
+  {
+   "category": "construction",
+   "severity": "advisory",
+   "where": "right side of the goggles near the square lens",
+   "evidence": "The strap attaches with a buckle and rivet on the left side only, and the right side shows no strap anchor, so the goggles could not be worn as drawn."
+  },
+  {
+   "category": "lighting",
+   "severity": "advisory",
+   "where": "shadows on the tabletop in the foreground and right",
+   "evidence": "The shadows are hard-edged and high-contrast like direct sun, not the soft window light the spec asks for."
+  }
+ ],
+ "verdict": "fail",
+ "model": "anthropic/claude-opus-5.5",
+ "image": "def_goggles_pair",
+ "run": 2
+}

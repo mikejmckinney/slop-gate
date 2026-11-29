@@ -1,0 +1,30 @@
+{
+ "seconds": 12.9,
+ "cost": 0.035076,
+ "raw": "{\"findings\": [{\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"arms and mittens\", \"evidence\": \"The arms hang close to the coat with slightly bent elbows, and the mittens sit near the coat hem, so the arms are closer to the torso than the requested 25-degree symmetric A pose.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"coat silhouette\", \"evidence\": \"The plum coat is short and boxy with a straight hem rather than the bell-shaped coat the spec calls for as part of the distinct silhouette.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"head and hat proportion\", \"evidence\": \"The hat and head together run from the hat tip to the chin and take up close to half of the total figure height, which exceeds the roughly 40 percent the spec asks for.\"}], \"verdict\": \"pass\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "arms and mittens",
+   "evidence": "The arms hang close to the coat with slightly bent elbows, and the mittens sit near the coat hem, so the arms are closer to the torso than the requested 25-degree symmetric A pose."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "coat silhouette",
+   "evidence": "The plum coat is short and boxy with a straight hem rather than the bell-shaped coat the spec calls for as part of the distinct silhouette."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "head and hat proportion",
+   "evidence": "The hat and head together run from the hat tip to the chin and take up close to half of the total figure height, which exceeds the roughly 40 percent the spec asks for."
+  }
+ ],
+ "verdict": "pass",
+ "model": "anthropic/claude-opus-5.5",
+ "image": "real_vesper",
+ "run": 1
+}

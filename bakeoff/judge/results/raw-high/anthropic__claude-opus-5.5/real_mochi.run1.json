@@ -1,0 +1,36 @@
+{
+ "seconds": 13.1,
+ "cost": 0.036604,
+ "raw": "{\"findings\": [{\"category\": \"spec-mismatch\", \"severity\": \"blocking\", \"where\": \"rabbit ears\", \"evidence\": \"The ears are long, tapering classic bunny ears nearly two-thirds the height of the head, not the two short thick upright ears the spec says should define the silhouette.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"arms\", \"evidence\": \"Both arms hang almost straight down close to the torso with the hands beside the hips, well short of the requested 25-degree A pose.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"both hands\", \"evidence\": \"The hands are sculpted as gloves with separated, curled fingers rather than rounded mittens.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"head and face surface\", \"evidence\": \"The head carries a grainy, speckled, felt-like surface texture rather than smooth matte painted vinyl, close to the fuzz the spec excludes.\"}], \"verdict\": \"fail\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "spec-mismatch",
+   "severity": "blocking",
+   "where": "rabbit ears",
+   "evidence": "The ears are long, tapering classic bunny ears nearly two-thirds the height of the head, not the two short thick upright ears the spec says should define the silhouette."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "arms",
+   "evidence": "Both arms hang almost straight down close to the torso with the hands beside the hips, well short of the requested 25-degree A pose."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "both hands",
+   "evidence": "The hands are sculpted as gloves with separated, curled fingers rather than rounded mittens."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "head and face surface",
+   "evidence": "The head carries a grainy, speckled, felt-like surface texture rather than smooth matte painted vinyl, close to the fuzz the spec excludes."
+  }
+ ],
+ "verdict": "fail",
+ "model": "anthropic/claude-opus-5.5",
+ "image": "real_mochi",
+ "run": 1
+}

@@ -1,0 +1,24 @@
+{
+ "seconds": 8.3,
+ "cost": 0.022236,
+ "raw": "{\"findings\": [{\"category\": \"spec-mismatch\", \"severity\": \"blocking\", \"where\": \"bottom edge of the frame at the waist and red sash\", \"evidence\": \"The figure is cropped at the waist, so the legs and feet are missing even though the spec asks for full body.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"raised open hand (viewer's left) and staff hand (viewer's right)\", \"evidence\": \"The thumb sits on the side toward the body's midline, which makes the raised hand the character's right hand and leaves the staff in the left, the reverse of the spec if left and right mean the character's own.\"}], \"verdict\": \"fail\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "spec-mismatch",
+   "severity": "blocking",
+   "where": "bottom edge of the frame at the waist and red sash",
+   "evidence": "The figure is cropped at the waist, so the legs and feet are missing even though the spec asks for full body."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "raised open hand (viewer's left) and staff hand (viewer's right)",
+   "evidence": "The thumb sits on the side toward the body's midline, which makes the raised hand the character's right hand and leaves the staff in the left, the reverse of the spec if left and right mean the character's own."
+  }
+ ],
+ "verdict": "fail",
+ "model": "anthropic/claude-opus-5.5",
+ "image": "def_ninja_hand",
+ "run": 2
+}

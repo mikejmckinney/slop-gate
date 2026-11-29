@@ -1,0 +1,24 @@
+{
+ "seconds": 56.3,
+ "cost": 0.0924627,
+ "raw": "{\"findings\": [{\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"both hands\", \"evidence\": \"Both hands are sculpted with separated fingers rather than the rounded white mittens requested by the spec.\"}, {\"category\": \"mismatched-pair\", \"severity\": \"advisory\", \"where\": \"left and right hands\", \"evidence\": \"The character's left hand shows three distinct fingers plus a thumb, while the right hand shows fewer clearly separated digits.\"}], \"verdict\": \"pass\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "both hands",
+   "evidence": "Both hands are sculpted with separated fingers rather than the rounded white mittens requested by the spec."
+  },
+  {
+   "category": "mismatched-pair",
+   "severity": "advisory",
+   "where": "left and right hands",
+   "evidence": "The character's left hand shows three distinct fingers plus a thumb, while the right hand shows fewer clearly separated digits."
+  }
+ ],
+ "verdict": "pass",
+ "model": "google/gemini-4-neon",
+ "image": "real_mochi",
+ "run": 2
+}

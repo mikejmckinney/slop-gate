@@ -17,11 +17,14 @@ Metrics per model, both runs pooled:
 """
 
 import json
+import os
 from collections import defaultdict
 from pathlib import Path
 from statistics import mean, median
 
 HERE = Path(__file__).resolve().parent
+# BAKEOFF_RAW names the folder under results/ to score (see run.py).
+RAW = os.environ.get("BAKEOFF_RAW", "raw")
 
 
 def load():
@@ -29,7 +32,7 @@ def load():
     pairs = adj["pairs"]
     defects = {k: v for k, v in adj["defects"].items() if not k.startswith("_")}
     raw = defaultdict(lambda: defaultdict(dict))
-    for f in (HERE / "results" / "raw").glob("*/*.json"):
+    for f in (HERE / "results" / RAW).glob("*/*.json"):
         r = json.loads(f.read_text())
         raw[r["model"]][r["image"]][r["run"]] = r
     items = [i["id"] for i in json.loads((HERE / "labels.json").read_text())]
@@ -105,7 +108,9 @@ def score():
 
 def main() -> None:
     summary, unadjudicated = score()
-    (HERE / "results" / "summary.json").write_text(json.dumps(summary, indent=1))
+    (HERE / "results" / ("summary.json" if RAW == "raw" else f"summary-{RAW}.json")).write_text(
+        json.dumps(summary, indent=1)
+    )
     cols = [
         "planted_recall",
         "natural_recall",

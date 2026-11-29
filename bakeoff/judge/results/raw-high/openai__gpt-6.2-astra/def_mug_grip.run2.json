@@ -1,0 +1,18 @@
+{
+ "seconds": 31.2,
+ "cost": 0.0409832,
+ "raw": "{\n  \"findings\": [\n    {\n      \"category\": \"hands-limbs\",\n      \"severity\": \"blocking\",\n      \"where\": \"Middle finger extending left across the mug\",\n      \"evidence\": \"Instead of curling around the handle, the middle finger projects straight across the mug with its nail facing the viewer even though the palm also faces the viewer, making the finger appear twisted backward.\"\n    }\n  ],\n  \"verdict\": \"fail\"\n}",
+ "error": null,
+ "findings": [
+  {
+   "category": "hands-limbs",
+   "severity": "blocking",
+   "where": "Middle finger extending left across the mug",
+   "evidence": "Instead of curling around the handle, the middle finger projects straight across the mug with its nail facing the viewer even though the palm also faces the viewer, making the finger appear twisted backward."
+  }
+ ],
+ "verdict": "fail",
+ "model": "openai/gpt-6.2-astra",
+ "image": "def_mug_grip",
+ "run": 2
+}

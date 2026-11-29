@@ -1,0 +1,30 @@
+{
+ "seconds": 13.3,
+ "cost": 0.037164,
+ "raw": "{\n  \"findings\": [\n    {\n      \"category\": \"hands-limbs\",\n      \"severity\": \"blocking\",\n      \"where\": \"Raised palm at upper left\",\n      \"evidence\": \"Five spread fingers and a separate thumb make six digits instead of the required five.\"\n    },\n    {\n      \"category\": \"spec-mismatch\",\n      \"severity\": \"blocking\",\n      \"where\": \"Arm poses\",\n      \"evidence\": \"The ninja raises the arm from the right shoulder and holds the staff with the arm from the left shoulder, opposite the requested pose.\"\n    },\n    {\n      \"category\": \"spec-mismatch\",\n      \"severity\": \"blocking\",\n      \"where\": \"Bottom edge at the red belt\",\n      \"evidence\": \"The frame cuts off the ninja at the waist, omitting the legs and feet required for a full-body view.\"\n    }\n  ],\n  \"verdict\": \"fail\"\n}",
+ "error": null,
+ "findings": [
+  {
+   "category": "hands-limbs",
+   "severity": "blocking",
+   "where": "Raised palm at upper left",
+   "evidence": "Five spread fingers and a separate thumb make six digits instead of the required five."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "blocking",
+   "where": "Arm poses",
+   "evidence": "The ninja raises the arm from the right shoulder and holds the staff with the arm from the left shoulder, opposite the requested pose."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "blocking",
+   "where": "Bottom edge at the red belt",
+   "evidence": "The frame cuts off the ninja at the waist, omitting the legs and feet required for a full-body view."
+  }
+ ],
+ "verdict": "fail",
+ "model": "openai/gpt-6.2-astra",
+ "image": "def_ninja_hand",
+ "run": 1
+}

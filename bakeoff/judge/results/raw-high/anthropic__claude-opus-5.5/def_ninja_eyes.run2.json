@@ -1,0 +1,30 @@
+{
+ "seconds": 9.7,
+ "cost": 0.026916,
+ "raw": "{\"findings\": [{\"category\": \"spec-mismatch\", \"severity\": \"blocking\", \"where\": \"lower edge of the image at the waist sash\", \"evidence\": \"The spec asks for full body, but the figure is cropped at the waist and the legs and feet are not shown.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"blocking\", \"where\": \"raised hand and staff hand\", \"evidence\": \"The ninja faces the viewer with the thumb of the raised palm on the image-right side, so the raised hand is the character's right hand and the staff is in the left hand, the reverse of the spec.\"}, {\"category\": \"face\", \"severity\": \"advisory\", \"where\": \"eyes in the hood opening\", \"evidence\": \"The image-left eye is wide open with its pupil turned up and to the side, while the image-right eye is narrowed and looks toward the viewer, so the gaze does not agree.\"}], \"verdict\": \"fail\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "spec-mismatch",
+   "severity": "blocking",
+   "where": "lower edge of the image at the waist sash",
+   "evidence": "The spec asks for full body, but the figure is cropped at the waist and the legs and feet are not shown."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "blocking",
+   "where": "raised hand and staff hand",
+   "evidence": "The ninja faces the viewer with the thumb of the raised palm on the image-right side, so the raised hand is the character's right hand and the staff is in the left hand, the reverse of the spec."
+  },
+  {
+   "category": "face",
+   "severity": "advisory",
+   "where": "eyes in the hood opening",
+   "evidence": "The image-left eye is wide open with its pupil turned up and to the side, while the image-right eye is narrowed and looks toward the viewer, so the gaze does not agree."
+  }
+ ],
+ "verdict": "fail",
+ "model": "anthropic/claude-opus-5.5",
+ "image": "def_ninja_eyes",
+ "run": 2
+}

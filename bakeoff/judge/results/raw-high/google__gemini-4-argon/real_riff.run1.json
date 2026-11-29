@@ -1,0 +1,24 @@
+{
+ "seconds": 23.8,
+ "cost": 0.013916,
+ "raw": "{\"findings\": [{\"category\": \"hands-limbs\", \"severity\": \"advisory\", \"where\": \"both hands\", \"evidence\": \"The character's right hand shows a thumb and three fingers while the left hand shows only a thumb and two fingers, and both have separate digits instead of the requested mitten hands.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"lower left behind right leg\", \"evidence\": \"The tail curves out to the character's right side rather than being kept directly behind the body.\"}], \"verdict\": \"pass\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "hands-limbs",
+   "severity": "advisory",
+   "where": "both hands",
+   "evidence": "The character's right hand shows a thumb and three fingers while the left hand shows only a thumb and two fingers, and both have separate digits instead of the requested mitten hands."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "lower left behind right leg",
+   "evidence": "The tail curves out to the character's right side rather than being kept directly behind the body."
+  }
+ ],
+ "verdict": "pass",
+ "model": "google/gemini-4-argon",
+ "image": "real_riff",
+ "run": 1
+}

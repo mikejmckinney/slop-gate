@@ -1,0 +1,18 @@
+{
+ "seconds": 31.8,
+ "cost": 0.052064,
+ "raw": "{\n  \"findings\": [\n    {\n      \"category\": \"construction\",\n      \"severity\": \"blocking\",\n      \"where\": \"Both iron hinges on the crown of the lid\",\n      \"evidence\": \"The hinge barrels sit on the curved lid rather than at the rear lid-to-box seam, so they do not provide a pivot between the lid and the box.\"\n    }\n  ],\n  \"verdict\": \"fail\"\n}",
+ "error": null,
+ "findings": [
+  {
+   "category": "construction",
+   "severity": "blocking",
+   "where": "Both iron hinges on the crown of the lid",
+   "evidence": "The hinge barrels sit on the curved lid rather than at the rear lid-to-box seam, so they do not provide a pivot between the lid and the box."
+  }
+ ],
+ "verdict": "fail",
+ "model": "openai/gpt-6.2-astra",
+ "image": "base_chest",
+ "run": 1
+}

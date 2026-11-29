@@ -1,0 +1,24 @@
+{
+ "seconds": 13.6,
+ "cost": 0.020163,
+ "raw": "{\"findings\": [{\"category\": \"lettering\", \"severity\": \"blocking\", \"where\": \"wooden sign on the left\", \"evidence\": \"Garbled text ('NoR\u00ebdsnd') is painted on the sign even though the spec requires a blank sign with no text.\"}, {\"category\": \"lighting\", \"severity\": \"advisory\", \"where\": \"background inside the arena archway\", \"evidence\": \"Warm orange glows illuminate the distant inner walls, contradicting the single lantern light source.\"}], \"verdict\": \"fail\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "lettering",
+   "severity": "blocking",
+   "where": "wooden sign on the left",
+   "evidence": "Garbled text ('NoR\u00ebdsnd') is painted on the sign even though the spec requires a blank sign with no text."
+  },
+  {
+   "category": "lighting",
+   "severity": "advisory",
+   "where": "background inside the arena archway",
+   "evidence": "Warm orange glows illuminate the distant inner walls, contradicting the single lantern light source."
+  }
+ ],
+ "verdict": "fail",
+ "model": "google/gemini-4-neon",
+ "image": "def_sign_text",
+ "run": 1
+}
