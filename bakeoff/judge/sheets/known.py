@@ -132,7 +132,7 @@ def run(cond, models):
                 s, i = unit.split("#")
                 f, meta = cell(m, s, int(i))
             save({"cond": cond, "model": m, "unit": unit, "run": r, "findings": f, **meta})
-        except Exception as e:
+        except (RuntimeError, ValueError, KeyError, OSError) as e:
             save(
                 {
                     "cond": cond,

@@ -287,7 +287,7 @@ def run(cond, models):
                     **meta,
                 }
             )
-        except Exception as e:
+        except (RuntimeError, ValueError, KeyError, OSError) as e:
             save(
                 {
                     "cond": cond,
