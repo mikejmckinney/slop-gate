@@ -108,7 +108,9 @@ def score():
 
 def main() -> None:
     summary, unadjudicated = score()
-    (HERE / "results" / ("summary.json" if RAW == "raw" else f"summary-{RAW}.json")).write_text(json.dumps(summary, indent=1))
+    (HERE / "results" / ("summary.json" if RAW == "raw" else f"summary-{RAW}.json")).write_text(
+        json.dumps(summary, indent=1)
+    )
     cols = [
         "planted_recall",
         "natural_recall",
