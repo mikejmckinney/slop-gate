@@ -14,6 +14,8 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent.parent))
 
+from score import RAW  # noqa: E402
+
 from slopgate.judge import review  # noqa: E402
 
 MODELS = [
@@ -29,8 +31,6 @@ MODELS = [
     "nvidia/nemotron-3.5-super-vl",
 ]
 RUNS = 2
-# BAKEOFF_RAW names the folder under results/ for a rerun, so an earlier run stays as it was.
-RAW = os.environ.get("BAKEOFF_RAW", "raw")
 
 
 def job(model: str, item: dict, run: int) -> str:

@@ -1,0 +1,36 @@
+{
+ "seconds": 13.9,
+ "cost": 0.06016,
+ "raw": "{\"findings\": [{\"category\": \"lighting\", \"severity\": \"blocking\", \"where\": \"sky, upper left above the striped awning\", \"evidence\": \"The sun disc is visible in the sky ahead of the camera, whereas the spec places it high behind the viewer's left shoulder, so the whole scene is backlit instead of front-lit.\"}, {\"category\": \"lighting\", \"severity\": \"blocking\", \"where\": \"cobblestone street and figures' cast shadows\", \"evidence\": \"Shadows are long, warm and golden-hour in character and run across the street toward the camera, not the short noon shadows falling forward and to the right that the spec asks for.\"}, {\"category\": \"lighting\", \"severity\": \"advisory\", \"where\": \"shadow at the feet of the man standing at the left stall counter\", \"evidence\": \"His shadow appears to extend to the left along the stall base even though the visible sun is on the upper left, which would throw it to the right.\"}, {\"category\": \"cinematic-default\", \"severity\": \"advisory\", \"where\": \"sun glare and haze over the left rooftops and awning\", \"evidence\": \"Heavy bloom and a golden haze wash the upper left of the frame, an effect the plain noon-lighting spec did not ask for.\"}], \"verdict\": \"fail\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "lighting",
+   "severity": "blocking",
+   "where": "sky, upper left above the striped awning",
+   "evidence": "The sun disc is visible in the sky ahead of the camera, whereas the spec places it high behind the viewer's left shoulder, so the whole scene is backlit instead of front-lit."
+  },
+  {
+   "category": "lighting",
+   "severity": "blocking",
+   "where": "cobblestone street and figures' cast shadows",
+   "evidence": "Shadows are long, warm and golden-hour in character and run across the street toward the camera, not the short noon shadows falling forward and to the right that the spec asks for."
+  },
+  {
+   "category": "lighting",
+   "severity": "advisory",
+   "where": "shadow at the feet of the man standing at the left stall counter",
+   "evidence": "His shadow appears to extend to the left along the stall base even though the visible sun is on the upper left, which would throw it to the right."
+  },
+  {
+   "category": "cinematic-default",
+   "severity": "advisory",
+   "where": "sun glare and haze over the left rooftops and awning",
+   "evidence": "Heavy bloom and a golden haze wash the upper left of the frame, an effect the plain noon-lighting spec did not ask for."
+  }
+ ],
+ "verdict": "fail",
+ "model": "anthropic/claude-fable-5.2",
+ "image": "def_street_light",
+ "run": 2
+}

@@ -100,6 +100,7 @@ run's stay in `results/raw`.
 | `google/gemini-4-argon` | **1.00** | 0.19 | 0.94 | 0% | $0.012 | 17 |
 | `google/gemini-4-neon` | 0.90 | 0.19 | 1.00 | 0% | $0.050 | 34 |
 | `anthropic/claude-opus-5.5` | 0.65 | **0.69** | 1.00 | 0% | $0.029 | 10 |
+| `anthropic/claude-fable-5.2` | 0.95 | 0.31 | 1.00 | 0% | $0.072 | 16 |
 
 | Pair | Recall (36 defect-runs) | False claims | Cost / image |
 |---|---|---|---|
@@ -109,11 +110,17 @@ run's stay in `results/raw`.
 | Gemini 4 Argon + GPT-6.2 Astra | 0.75 (27) | 2 | $0.042 |
 | Gemini 4 Neon + GPT-6.2 Astra | 0.75 (27) | 0 | $0.080 |
 | Gemini 4 Argon + Gemini 4 Neon | 0.67 (24) | 2 | $0.062 |
+| Fable 5.2 + Gemini 4 Neon | 0.72 (26) | 0 | $0.122 |
+| Fable 5.2 + Opus 5.5 | 0.83 (30) | 0 | $0.101 |
 
 What it says:
 
-- **The current defaults are not the best pair here.** Neon with Astra found
-  27 of 36 at $0.080 an image; Opus with Argon found 32 at half the cost.
+- **Opus with Argon stays the best pair.** Neon with Astra found 27 of 36 at
+  $0.080 an image, Opus with Neon 29, Fable with Neon 26 at $0.122; Opus with
+  Argon found 32 at $0.040. So it is the default again (2026-11-28).
+- **Fable is a strong single model on planted defects** (19 of 20) but adds
+  little next to Opus: the pair found 30, two fewer than Opus with Argon, at
+  two and a half times the cost.
 - **The two Gemini models miss the same things.** Neither found the long
   ears, the tail, the cast shadow or the frontal view on the real assets, so
   together they are the weakest pair.
@@ -132,17 +139,16 @@ blocking pairs were new in this run and were checked the same way
 ([`adjudication.json`](adjudication.json)). 36 defect-runs is a small set.
 
 ```sh
-BAKEOFF_RAW=raw-high BAKEOFF_WORKERS=3 python bakeoff/judge/run.py google/gemini-4-neon openai/gpt-6.2-astra anthropic/claude-opus-5.5 google/gemini-4-argon
+BAKEOFF_RAW=raw-high BAKEOFF_WORKERS=3 python bakeoff/judge/run.py google/gemini-4-neon openai/gpt-6.2-astra anthropic/claude-opus-5.5 google/gemini-4-argon anthropic/claude-fable-5.2
 BAKEOFF_RAW=raw-high python bakeoff/judge/score.py
 cd bakeoff/judge && BAKEOFF_RAW=raw-high python analyze.py
 ```
 
 ## Recommendation
 
-> Since 2026-11-28 the defaults are `google/gemini-4-neon` and
-> `openai/gpt-6.2-astra`, chosen from the [stamp-sheet tests](sheets/README.md).
-> This bakeoff has not been rerun with them; the recommendation below is what
-> its own data supports.
+> This is the October recommendation, and the default today: the
+> [high-effort rerun](#rerun-at-high-effort-2026-11-28) kept Opus with Argon
+> ahead of every other pair it tried.
 
 Run **`anthropic/claude-opus-5.5` and `google/gemini-4-argon` together** and
 post the union of their findings, marking findings both models raised. Gemini

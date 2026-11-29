@@ -23,8 +23,14 @@ from pathlib import Path
 from statistics import mean, median
 
 HERE = Path(__file__).resolve().parent
-# BAKEOFF_RAW names the folder under results/ to score (see run.py).
+# BAKEOFF_RAW names the folder under results/ for a rerun, so an earlier run stays as it
+# was. run.py and analyze.py take it, and the output names, from here.
 RAW = os.environ.get("BAKEOFF_RAW", "raw")
+
+
+def out_name(stem: str) -> str:
+    """results/<stem>.json for the first run, results/<stem>-<folder>.json for a rerun."""
+    return f"{stem}.json" if RAW == "raw" else f"{stem}-{RAW}.json"
 
 
 def load():
@@ -108,9 +114,7 @@ def score():
 
 def main() -> None:
     summary, unadjudicated = score()
-    (HERE / "results" / ("summary.json" if RAW == "raw" else f"summary-{RAW}.json")).write_text(
-        json.dumps(summary, indent=1)
-    )
+    (HERE / "results" / out_name("summary")).write_text(json.dumps(summary, indent=1))
     cols = [
         "planted_recall",
         "natural_recall",

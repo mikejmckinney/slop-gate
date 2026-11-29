@@ -1,0 +1,30 @@
+{
+ "seconds": 10.7,
+ "cost": 0.05328,
+ "raw": "{\"findings\": [{\"category\": \"count-repetition\", \"severity\": \"blocking\", \"where\": \"iron hinges on the lid top and front face\", \"evidence\": \"The chest has four hinge-style fittings, two on the lid top near the back edge and two more on the front face either side of the latch, where the spec asks for two hinges only.\"}, {\"category\": \"construction\", \"severity\": \"blocking\", \"where\": \"front face, hinges flanking the central latch\", \"evidence\": \"Two barrel hinges straddle the same front lid seam that the latch closes, so the lid is pinned at the front as well as the back and could not swing open.\"}, {\"category\": \"construction\", \"severity\": \"advisory\", \"where\": \"two hinges on top of the lid\", \"evidence\": \"The rear hinges sit wholly on the lid's top planks with their barrels at the upper ridge instead of bridging the lid-to-body seam, so they do not join the lid to the box.\"}], \"verdict\": \"fail\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "count-repetition",
+   "severity": "blocking",
+   "where": "iron hinges on the lid top and front face",
+   "evidence": "The chest has four hinge-style fittings, two on the lid top near the back edge and two more on the front face either side of the latch, where the spec asks for two hinges only."
+  },
+  {
+   "category": "construction",
+   "severity": "blocking",
+   "where": "front face, hinges flanking the central latch",
+   "evidence": "Two barrel hinges straddle the same front lid seam that the latch closes, so the lid is pinned at the front as well as the back and could not swing open."
+  },
+  {
+   "category": "construction",
+   "severity": "advisory",
+   "where": "two hinges on top of the lid",
+   "evidence": "The rear hinges sit wholly on the lid's top planks with their barrels at the upper ridge instead of bridging the lid-to-body seam, so they do not join the lid to the box."
+  }
+ ],
+ "verdict": "fail",
+ "model": "anthropic/claude-fable-5.2",
+ "image": "def_chest_hinges",
+ "run": 2
+}

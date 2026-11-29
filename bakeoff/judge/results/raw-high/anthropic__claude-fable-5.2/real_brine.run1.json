@@ -1,0 +1,24 @@
+{
+ "seconds": 27.0,
+ "cost": 0.118104,
+ "raw": "{\"findings\": [{\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"both cream mittens and their cuffs\", \"evidence\": \"The mittens have a fuzzy felt-like surface and ribbed knit cuffs, which reads as real fabric rather than the matte painted vinyl with no fabric fuzz that the spec asks for.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"air cylinder behind the shoulder at image left\", \"evidence\": \"The cylinder sticks out well to one side of the torso, more than a 10-degree turn would explain, so it reads as slung off one shoulder rather than centered on the back.\"}], \"verdict\": \"pass\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "both cream mittens and their cuffs",
+   "evidence": "The mittens have a fuzzy felt-like surface and ribbed knit cuffs, which reads as real fabric rather than the matte painted vinyl with no fabric fuzz that the spec asks for."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "air cylinder behind the shoulder at image left",
+   "evidence": "The cylinder sticks out well to one side of the torso, more than a 10-degree turn would explain, so it reads as slung off one shoulder rather than centered on the back."
+  }
+ ],
+ "verdict": "pass",
+ "model": "anthropic/claude-fable-5.2",
+ "image": "real_brine",
+ "run": 1
+}

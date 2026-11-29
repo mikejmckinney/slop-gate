@@ -1,0 +1,18 @@
+{
+ "seconds": 16.5,
+ "cost": 0.077592,
+ "raw": "{\"findings\": [{\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"whole figure, most visible at the boots and head\", \"evidence\": \"The character looks turned roughly 20-30 degrees, with both boots angled clearly to the viewer's left and the far ear mostly hidden, where the spec asks for only a 10 degree turn.\"}], \"verdict\": \"pass\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "whole figure, most visible at the boots and head",
+   "evidence": "The character looks turned roughly 20-30 degrees, with both boots angled clearly to the viewer's left and the far ear mostly hidden, where the spec asks for only a 10 degree turn."
+  }
+ ],
+ "verdict": "pass",
+ "model": "anthropic/claude-fable-5.2",
+ "image": "real_vesper",
+ "run": 1
+}

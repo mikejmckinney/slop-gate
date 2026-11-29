@@ -1,0 +1,30 @@
+{
+ "seconds": 23.4,
+ "cost": 0.11188,
+ "raw": "{\"findings\": [{\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"outer side panel of the sneaker on the viewer's left\", \"evidence\": \"A curved, swoosh-like embossed mark on the side of the shoe reads as a brand-style logo, which the spec forbids.\"}, {\"category\": \"mismatched-pair\", \"severity\": \"advisory\", \"where\": \"sneaker tongue tags\", \"evidence\": \"The tongue tag on the viewer's left shoe is yellow while the tag on the right shoe is a grey rectangle, so the pair does not match.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"legs between shorts hem and socks\", \"evidence\": \"Only a short orange stub of each leg shows between the shorts and the socks, so the recognizable knees the spec asks for are not readable.\"}], \"verdict\": \"pass\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "outer side panel of the sneaker on the viewer's left",
+   "evidence": "A curved, swoosh-like embossed mark on the side of the shoe reads as a brand-style logo, which the spec forbids."
+  },
+  {
+   "category": "mismatched-pair",
+   "severity": "advisory",
+   "where": "sneaker tongue tags",
+   "evidence": "The tongue tag on the viewer's left shoe is yellow while the tag on the right shoe is a grey rectangle, so the pair does not match."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "legs between shorts hem and socks",
+   "evidence": "Only a short orange stub of each leg shows between the shorts and the socks, so the recognizable knees the spec asks for are not readable."
+  }
+ ],
+ "verdict": "pass",
+ "model": "anthropic/claude-fable-5.2",
+ "image": "real_pip",
+ "run": 2
+}

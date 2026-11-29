@@ -1,0 +1,30 @@
+{
+ "seconds": 24.2,
+ "cost": 0.1084,
+ "raw": "{\"findings\": [{\"category\": \"spec-mismatch\", \"severity\": \"blocking\", \"where\": \"ground beneath the body and around all four feet\", \"evidence\": \"A soft grey cast shadow pools under the creature and implies a ground plane, though the spec demands no ground plane and no cast shadow.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"carapace and hindquarters behind the head\", \"evidence\": \"The segmented back arches higher than the head and looks about as wide, instead of the head being the broadest part with the body sloping down behind it in a low wedge.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"mandibles below the dark face\", \"evidence\": \"The ivory mandibles are long, curved, tusk-like fangs rather than the short split insect mandibles the spec describes.\"}], \"verdict\": \"fail\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "spec-mismatch",
+   "severity": "blocking",
+   "where": "ground beneath the body and around all four feet",
+   "evidence": "A soft grey cast shadow pools under the creature and implies a ground plane, though the spec demands no ground plane and no cast shadow."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "carapace and hindquarters behind the head",
+   "evidence": "The segmented back arches higher than the head and looks about as wide, instead of the head being the broadest part with the body sloping down behind it in a low wedge."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "mandibles below the dark face",
+   "evidence": "The ivory mandibles are long, curved, tusk-like fangs rather than the short split insect mandibles the spec describes."
+  }
+ ],
+ "verdict": "fail",
+ "model": "anthropic/claude-fable-5.2",
+ "image": "real_stalker",
+ "run": 1
+}

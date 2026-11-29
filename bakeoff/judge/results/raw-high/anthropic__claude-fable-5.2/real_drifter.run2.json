@@ -1,0 +1,18 @@
+{
+ "seconds": 19.6,
+ "cost": 0.08836,
+ "raw": "{\"findings\": [{\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"two ear fins at the top left and top right of the shell\", \"evidence\": \"The appendages are round conical horns that curve upward and outward, not the short backward-curving ear fins the spec asks for.\"}], \"verdict\": \"pass\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "two ear fins at the top left and top right of the shell",
+   "evidence": "The appendages are round conical horns that curve upward and outward, not the short backward-curving ear fins the spec asks for."
+  }
+ ],
+ "verdict": "pass",
+ "model": "anthropic/claude-fable-5.2",
+ "image": "real_drifter",
+ "run": 2
+}

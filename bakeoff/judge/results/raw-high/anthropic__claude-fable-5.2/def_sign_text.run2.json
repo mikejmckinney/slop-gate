@@ -1,0 +1,18 @@
+{
+ "seconds": 8.3,
+ "cost": 0.037824,
+ "raw": "{\"findings\": [{\"category\": \"lettering\", \"severity\": \"blocking\", \"where\": \"wooden sign on the lantern post, lower left\", \"evidence\": \"The sign carries painted pseudo-text reading roughly \\\"Nor\u0113dsnd\\\", although the spec requires a blank sign and no text anywhere.\"}], \"verdict\": \"fail\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "lettering",
+   "severity": "blocking",
+   "where": "wooden sign on the lantern post, lower left",
+   "evidence": "The sign carries painted pseudo-text reading roughly \"Nor\u0113dsnd\", although the spec requires a blank sign and no text anywhere."
+  }
+ ],
+ "verdict": "fail",
+ "model": "anthropic/claude-fable-5.2",
+ "image": "def_sign_text",
+ "run": 2
+}

@@ -456,16 +456,14 @@ the repo leans on that sound.
 
 Deterministic checks can't see six fingers, a floating character, or text on
 a sign that should be blank. The optional `slop-judge` job sends each changed
-image to two vision models, `google/gemini-4-neon` and
-`openai/gpt-6.2-astra`, at reasoning effort high. On a test of defects that
-generated stamp sheets already had, Neon found the most one drawing at a time
-and Astra the most on a whole sheet ([stamp-sheet tests](bakeoff/judge/sheets/README.md)).
-The pair costs about $0.08 per image there. The larger
-[bakeoff](bakeoff/judge/README.md) of characters, objects and scenes chose
-`anthropic/claude-opus-5.5` with `google/gemini-4-argon` and has not been rerun
-with the new pair, so its numbers (18 known defects caught in 33 of 36
-defect-runs, no false claims, $0.03 per image) describe the old defaults. Set
-`judge.models` to go back to them.
+image to two vision models, `anthropic/claude-opus-5.5` and
+`google/gemini-4-argon`, at reasoning effort high. In the
+[bakeoff](bakeoff/judge/README.md) of characters, objects and scenes, rerun at
+high effort on 2026-11-28 with seven pairs, they caught 32 of 36 defect-runs,
+more than any other pair, at about $0.04 per image. Opus catches an image that
+doesn't match its spec; Argon catches anatomy, contact and counting. The
+[stamp-sheet tests](bakeoff/judge/sheets/README.md) are why a sheet is judged
+one cell at a time.
 
 To use it, add an `OPENROUTER_API_KEY` repository secret, add the
 `slop-judge` job from the [example workflow](examples/.github/workflows/slop-gate.yml),

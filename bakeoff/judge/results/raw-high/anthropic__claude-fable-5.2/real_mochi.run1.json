@@ -1,0 +1,24 @@
+{
+ "seconds": 17.0,
+ "cost": 0.079288,
+ "raw": "{\"findings\": [{\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"both ears\", \"evidence\": \"The ears are nearly as tall as the face itself, which reads as medium-long rather than the short thick ears the spec asks for.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"hand on the viewer's right\", \"evidence\": \"The hand is sculpted with separate finger segments like a glove, not the smooth rounded mitten the spec describes.\"}], \"verdict\": \"pass\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "both ears",
+   "evidence": "The ears are nearly as tall as the face itself, which reads as medium-long rather than the short thick ears the spec asks for."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "hand on the viewer's right",
+   "evidence": "The hand is sculpted with separate finger segments like a glove, not the smooth rounded mitten the spec describes."
+  }
+ ],
+ "verdict": "pass",
+ "model": "anthropic/claude-fable-5.2",
+ "image": "real_mochi",
+ "run": 1
+}

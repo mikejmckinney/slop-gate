@@ -1,0 +1,24 @@
+{
+ "seconds": 24.2,
+ "cost": 0.10968,
+ "raw": "{\"findings\": [{\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"two ear fins at the upper left and upper right of the shell\", \"evidence\": \"The appendages are thick, segmented, upright conical horns curving inward and upward, not short backward-curving ear fins, so the silhouette reads as devil horns.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"underside between the shell and the feet\", \"evidence\": \"No tiny charcoal lower body is visible; the red chin plates extend to the bottom and the dark feet attach directly beneath the shell.\"}], \"verdict\": \"pass\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "two ear fins at the upper left and upper right of the shell",
+   "evidence": "The appendages are thick, segmented, upright conical horns curving inward and upward, not short backward-curving ear fins, so the silhouette reads as devil horns."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "underside between the shell and the feet",
+   "evidence": "No tiny charcoal lower body is visible; the red chin plates extend to the bottom and the dark feet attach directly beneath the shell."
+  }
+ ],
+ "verdict": "pass",
+ "model": "anthropic/claude-fable-5.2",
+ "image": "real_drifter",
+ "run": 1
+}

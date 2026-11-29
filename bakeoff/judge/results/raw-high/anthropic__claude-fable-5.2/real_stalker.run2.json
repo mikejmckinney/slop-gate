@@ -1,0 +1,30 @@
+{
+ "seconds": 17.5,
+ "cost": 0.08496,
+ "raw": "{\"findings\": [{\"category\": \"spec-mismatch\", \"severity\": \"blocking\", \"where\": \"ground beneath the body and around all four feet\", \"evidence\": \"A soft grey cast shadow pools under the creature and implies a ground plane, though the spec demands no ground plane and no cast shadow for image-to-3D input.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"ear fins on top of the head\", \"evidence\": \"The two ear fins stand upright and splay outward like horns instead of being swept back as the spec describes.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"mouth, below the dark face\", \"evidence\": \"The ivory parts are two long curved downward fangs or tusks, not the short split insect-like mandibles the spec asks for.\"}], \"verdict\": \"fail\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "spec-mismatch",
+   "severity": "blocking",
+   "where": "ground beneath the body and around all four feet",
+   "evidence": "A soft grey cast shadow pools under the creature and implies a ground plane, though the spec demands no ground plane and no cast shadow for image-to-3D input."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "ear fins on top of the head",
+   "evidence": "The two ear fins stand upright and splay outward like horns instead of being swept back as the spec describes."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "mouth, below the dark face",
+   "evidence": "The ivory parts are two long curved downward fangs or tusks, not the short split insect-like mandibles the spec asks for."
+  }
+ ],
+ "verdict": "fail",
+ "model": "anthropic/claude-fable-5.2",
+ "image": "real_stalker",
+ "run": 2
+}

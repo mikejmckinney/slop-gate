@@ -75,7 +75,8 @@ Cost $5.91.
 - A keyword match can credit a finding that names the right part for the wrong
   reason.
 - Line-art stamps only. The [main bakeoff](../README.md) covers characters,
-  objects and scenes, and has not been rerun with Neon or Astra.
+  objects and scenes; its high-effort rerun with Neon, Astra and Fable is
+  what set the defaults back to Opus with Argon.
 
 ## Reproduce
 
