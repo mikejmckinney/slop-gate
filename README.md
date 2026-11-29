@@ -459,8 +459,10 @@ a sign that should be blank. The optional `slop-judge` job sends each changed
 image to two vision models, `anthropic/claude-opus-5.5` and
 `google/gemini-4-argon`, at reasoning effort high. In the
 [bakeoff](bakeoff/judge/README.md) of characters, objects and scenes, rerun at
-high effort on 2026-11-28 with seven pairs, they caught 32 of 36 defect-runs,
-more than any other pair, at about $0.04 per image. Opus catches an image that
+high effort on 2026-11-28 with five models (ten pairs), they caught 32 of 36
+defect-runs, more than any other pair, at about $0.04 per image, with two false
+claims. Opus with `openai/gpt-6.2-astra` caught 31 with none, at about $0.06: set
+`judge.models` to that pair if a false claim costs you more than a miss. Opus catches an image that
 doesn't match its spec; Argon catches anatomy, contact and counting. The
 [stamp-sheet tests](bakeoff/judge/sheets/README.md) are why a sheet is judged
 one cell at a time.
