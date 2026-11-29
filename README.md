@@ -456,10 +456,16 @@ the repo leans on that sound.
 
 Deterministic checks can't see six fingers, a floating character, or text on
 a sign that should be blank. The optional `slop-judge` job sends each changed
-image to two vision models, `anthropic/claude-opus-5.5` and
-`google/gemini-4-argon`, chosen by the [bakeoff](bakeoff/judge/README.md):
-together they caught 18 known defects in 33 of 36 defect-runs (two runs each)
-with no false claims, at about $0.03 per image.
+image to two vision models, `google/gemini-4-neon` and
+`openai/gpt-6.2-astra`, at reasoning effort high. On a test of defects that
+generated stamp sheets already had, Neon found the most one drawing at a time
+and Astra the most on a whole sheet ([stamp-sheet tests](bakeoff/judge/sheets/README.md)).
+The pair costs about $0.08 per image there. The larger
+[bakeoff](bakeoff/judge/README.md) of characters, objects and scenes chose
+`anthropic/claude-opus-5.5` with `google/gemini-4-argon` and has not been rerun
+with the new pair, so its numbers (18 known defects caught in 33 of 36
+defect-runs, no false claims, $0.03 per image) describe the old defaults. Set
+`judge.models` to go back to them.
 
 To use it, add an `OPENROUTER_API_KEY` repository secret, add the
 `slop-judge` job from the [example workflow](examples/.github/workflows/slop-gate.yml),
@@ -482,8 +488,20 @@ re-runs the review on the images the PR changed and updates one comment.
   none), at most 8 to a set and 5 sets a run (`judge.max_sets`). An image in a
   set is sent twice: once alone and once with its set. This part has not been
   through a bakeoff yet.
-- **It caps cost.** At most 20 images per run by default; set `judge.max_images`
-  or `judge.models` in `.slop-gate.yml` to change that.
+- **A sheet is reviewed one cell at a time.** Give a media manifest rule
+  `sheet: {cols: 6, rows: 5}` and an image it matches is cut at its gutters
+  into that many cells, each sent as its own image with the sheet's spec and
+  its cell number. The whole sheet is not sent: models reviewing 30 stamps in
+  one image missed most of the defects they found one stamp at a time. A sheet
+  counts as one image toward `max_images`, and at most 60 cells are sent per
+  run (`judge.max_cells`). Without clear gutters the sheet is cut into equal
+  parts.
+- **It caps cost.** At most 20 images per run by default; set `judge.max_images`,
+  `judge.models` or `judge.reasoning_effort` (`none` to `xhigh`, default
+  `high`) in `.slop-gate.yml` to change that. With the defaults a run sends at
+  most 20 images and 60 sheet cells to two models: about $6 and about 8
+  minutes at the call times and costs of the stamp-sheet tests, which is why
+  the example job's timeout is 30 minutes.
 - **Fork PRs are skipped**, because GitHub doesn't give them repository secrets.
 
 ## Listening review (advisory)

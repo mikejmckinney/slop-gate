@@ -16,9 +16,10 @@ import time
 import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
+from itertools import pairwise
 from pathlib import Path, PurePosixPath
 
-from PIL import Image
+from PIL import Image, ImageChops
 
 from .paths import repo_file
 
@@ -174,12 +175,22 @@ def parse(text: str) -> dict:
     return _verdict(data)
 
 
-def _call(model: str, system: str, content: list, parser, timeout: int) -> dict:
+# How hard the judge models think. "high" is the default: both stamp-sheet tests
+# (bakeoff/judge/sheets) ran at high, and the defaults were chosen from them.
+EFFORTS = ("none", "minimal", "low", "medium", "high", "xhigh")
+DEFAULT_EFFORT = "high"
+# Reasoning counts against max_tokens. One stamp at high effort took up to 6,201
+# output tokens (Neon, bakeoff/judge/sheets), so 4,000 would cut answers short.
+MAX_TOKENS = 16000
+
+
+def _call(model: str, system: str, content: list, parser, timeout: int, effort: str = DEFAULT_EFFORT) -> dict:
     """One chat call. Returns the parsed findings plus cost, latency, and raw text."""
     body = {
         "model": model,
         "temperature": 0,
-        "max_tokens": 4000,
+        "max_tokens": MAX_TOKENS,
+        "reasoning": {"effort": effort},
         "messages": [{"role": "system", "content": system}, {"role": "user", "content": content}],
     }
     req = urllib.request.Request(
@@ -207,13 +218,13 @@ def _call(model: str, system: str, content: list, parser, timeout: int) -> dict:
     return result
 
 
-def review(model: str, image_path: str, spec: str, timeout: int = 180) -> dict:
+def review(model: str, image_path: str, spec: str, timeout: int = 300, effort: str = DEFAULT_EFFORT) -> dict:
     """One review call. Returns parsed findings plus cost, latency, and raw text."""
     content = [
         {"type": "text", "text": f"Spec the image was generated from:\n{spec}"},
         {"type": "image_url", "image_url": {"url": encode_image(image_path)}},
     ]
-    return _call(model, rubric(), content, parse, timeout)
+    return _call(model, rubric(), content, parse, timeout, effort)
 
 
 # ------------------------------------------------------------------ sets
@@ -266,7 +277,9 @@ def parse_set(text: str, count: int) -> dict:
     return _verdict(data)
 
 
-def review_set(model: str, items: list[tuple[str, str]], timeout: int = 240) -> dict:
+def review_set(
+    model: str, items: list[tuple[str, str]], timeout: int = 400, effort: str = DEFAULT_EFFORT
+) -> dict:
     """One call with every image of a set, each beside its own spec. `items` is (path, spec).
 
     A sidecar prompt can ask one image for a pose or expression the others don't
@@ -276,7 +289,7 @@ def review_set(model: str, items: list[tuple[str, str]], timeout: int = 240) -> 
     for n, (path, spec) in enumerate(items, 1):
         content.append({"type": "text", "text": f"Image {n}. Spec it was generated from:\n{spec}"})
         content.append({"type": "image_url", "image_url": {"url": encode_image(path)}})
-    return _call(model, set_rubric(), content, lambda text: parse_set(text, len(items)), timeout)
+    return _call(model, set_rubric(), content, lambda text: parse_set(text, len(items)), timeout, effort)
 
 
 def group_sets(
@@ -292,7 +305,11 @@ def group_sets(
 
 
 def run_sets(
-    repo, groups: dict[str, list[tuple[str, str, str]]], models: list[str], review_fn=None
+    repo,
+    groups: dict[str, list[tuple[str, str, str]]],
+    models: list[str],
+    review_fn=None,
+    effort: str = DEFAULT_EFFORT,
 ) -> list[dict]:
     """Review each set with every model. The first MAX_SET_IMAGES images of a set are sent."""
     review_fn = review_fn or review_set
@@ -303,7 +320,7 @@ def run_sets(
             sent = items[:MAX_SET_IMAGES]
             for m in models:
                 paired = [(str(Path(repo) / rel), spec) for rel, spec, _ in sent]
-                jobs[(name, m)] = pool.submit(review_fn, m, paired)
+                jobs[(name, m)] = pool.submit(review_fn, m, paired, effort=effort)
         for name, items in groups.items():
             sent = [rel for rel, _, _ in items[:MAX_SET_IMAGES]]
             rows, errors, cost = [], [], 0.0
@@ -368,11 +385,110 @@ def report_sets(results: list[dict], models: list[str], skipped: int) -> str:
     return "\n".join(lines) + "\n"
 
 
+# ------------------------------------------------------------------ sheets
+
+DEFAULT_MAX_CELLS = 60
+CELL_NOTE = (
+    "This image is cell {n} of {total} (row {row}, column {col}) cut from a sheet of {cols} columns "
+    "and {rows} rows, read left to right, top row first. If the spec lists the cells by number or "
+    "position, judge this image against its own entry only. The crop edge is not a defect."
+)
+
+
+def _gutters(profile: list[float], parts: int) -> list[int]:
+    """Where to cut a row or column profile (share of non-background pixels) into `parts`.
+
+    The widest empty runs that don't touch an edge are the gutters. A sheet
+    without that many clear gutters, or whose widest gaps don't make a grid, is
+    cut into equal parts.
+    """
+    limit = max(0.004, max(profile) * 0.01) if profile else 0
+    runs, start = [], None
+    for i, v in enumerate(profile):
+        if v <= limit and start is None:
+            start = i
+        if v > limit and start is not None:
+            if start > 0:
+                runs.append((i - start, (start + i) // 2))
+            start = None
+    equal = [round(len(profile) * k / parts) for k in range(1, parts)]
+    widest = sorted(runs, reverse=True)[: parts - 1]
+    if len(widest) != parts - 1:
+        return equal
+    cuts = sorted(c for _, c in widest)
+    # A blank band inside a drawing (above a caption, say) can be wider than a real
+    # gutter. Cuts that leave a part far from its even share are not a grid.
+    share = len(profile) / parts
+    edges = [0, *cuts, len(profile)]
+    if any(not 0.5 * share <= b - a <= 1.5 * share for a, b in pairwise(edges)):
+        return equal
+    return cuts
+
+
+def split_sheet(path: str, cols: int, rows: int, out_dir: str) -> list[str]:
+    """Cut a grid sheet into one PNG per cell, row by row, and return the files.
+
+    Models judging a whole sheet missed most known defects that the same models
+    found one cell at a time (bakeoff/judge/sheets), so a sheet is never sent whole.
+    The background is taken from the top-left pixel; each cell is trimmed to its
+    drawing with a small margin.
+    """
+    with Image.open(path) as im:
+        im = im.convert("RGB")
+    w, h = im.size
+    ink = ImageChops.difference(im, Image.new("RGB", im.size, im.getpixel((0, 0)))).convert("L")
+    ink = ink.point(lambda v: 255 if v > 40 else 0)
+
+    def profile(box: tuple[int, int, int, int], across: bool) -> list[float]:
+        part = ink.crop(box)
+        size = (1, part.height) if across else (part.width, 1)
+        return [v / 255 for v in part.resize(size, Image.BOX).tobytes()]
+
+    ys = [0, *_gutters(profile((0, 0, w, h), across=True), rows), h]
+    out, stem = [], Path(path).stem
+    for r in range(rows):
+        xs = [0, *_gutters(profile((0, ys[r], w, ys[r + 1]), across=False), cols), w]
+        for c in range(cols):
+            box = (xs[c], ys[r], xs[c + 1], ys[r + 1])
+            drawn = ink.crop(box).getbbox()
+            if drawn:
+                pad = 8
+                box = (
+                    max(box[0], box[0] + drawn[0] - pad),
+                    max(box[1], box[1] + drawn[1] - pad),
+                    min(box[2], box[0] + drawn[2] + pad),
+                    min(box[3], box[1] + drawn[3] + pad),
+                )
+            cell = str(Path(out_dir) / f"{stem}-r{r + 1}c{c + 1}.png")
+            im.crop(box).save(cell)
+            out.append(cell)
+    return out
+
+
+def sheet_cells(
+    repo, rel: str, spec: str, source: str, grid: dict, out_dir: str
+) -> tuple[list[tuple[str, str, str]], dict[str, str]]:
+    """The cells of one sheet as images to review: (label, spec, source) and label -> file."""
+    cols, rows = int(grid["cols"]), int(grid["rows"])
+    files = split_sheet(str(Path(repo) / rel), cols, rows, out_dir)
+    items, paths = [], {}
+    for n, file in enumerate(files, 1):
+        row, col = (n - 1) // cols + 1, (n - 1) % cols + 1
+        label = f"{rel}#r{row}c{col}"
+        note = CELL_NOTE.format(n=n, total=len(files), row=row, col=col, cols=cols, rows=rows)
+        items.append((label, f"{spec}\n\n{note}", source))
+        paths[label] = file
+    return items, paths
+
+
 # ------------------------------------------------------------------ PR job
 
-# Chosen by the 2026-10-27 bakeoff (bakeoff/judge/README.md): Gemini covers
-# anatomy, contact, and counting; Opus covers conformance to the spec.
-DEFAULT_MODELS = ["anthropic/claude-opus-5.5", "google/gemini-4-argon"]
+# Chosen by the owner on 2026-11-28 from the stamp-sheet tests (bakeoff/judge/sheets):
+# on known defects Neon found the most one stamp at a time (14 of 16) and Astra
+# the most on a whole sheet (5 of 8). They replace Opus and Argon, the pair the
+# 2026-10-27 bakeoff chose (bakeoff/judge/README.md). That bakeoff has not been
+# rerun with the new pair, and the README says what that leaves unknown.
+DEFAULT_MODELS = ["google/gemini-4-neon", "openai/gpt-6.2-astra"]
 DEFAULT_MAX_IMAGES = 20
 NO_SPEC = (
     "No spec was provided. Judge only defects that are wrong in any style: contradictions "
@@ -417,14 +533,26 @@ def merge(results: dict[str, dict]) -> list[dict]:
     return sorted(rows.values(), key=lambda r: (order[r["severity"]], -len(r["models"]), r["category"]))
 
 
-def run(repo, images: list[tuple[str, str, str]], models: list[str], review_fn=None) -> list[dict]:
-    """Review each (path, spec, spec_source) with every model in parallel."""
+def run(
+    repo,
+    images: list[tuple[str, str, str]],
+    models: list[str],
+    review_fn=None,
+    files: dict[str, str] | None = None,
+    effort: str = DEFAULT_EFFORT,
+) -> list[dict]:
+    """Review each (path, spec, spec_source) with every model in parallel.
+
+    `files` maps a path that is a label (a sheet cell, `sheet.png#r1c2`) to the file to send.
+    """
     review_fn = review_fn or review
+    files = files or {}
     jobs = {}
     with ThreadPoolExecutor(max_workers=8) as pool:
         for rel, spec, _ in images:
             for m in models:
-                jobs[(rel, m)] = pool.submit(review_fn, m, str(Path(repo) / rel), spec)
+                file = files.get(rel) or str(Path(repo) / rel)
+                jobs[(rel, m)] = pool.submit(review_fn, m, file, spec, effort=effort)
     out = []
     for rel, _, source in images:
         per_model, errors, cost = {}, [], 0.0
@@ -459,7 +587,14 @@ def _short(model: str) -> str:
 MARKER = "<!-- slop-judge-report -->"
 
 
-def report(results: list[dict], models: list[str], skipped: int) -> str:
+def report(
+    results: list[dict],
+    models: list[str],
+    skipped: int,
+    sheets: int = 0,
+    cells: int = 0,
+    skipped_cells: int = 0,
+) -> str:
     marker = MARKER
     flagged = [r for r in results if any(row["severity"] == "blocking" for row in r["rows"])]
     cost = sum(r["cost"] for r in results)
@@ -470,6 +605,17 @@ def report(results: list[dict], models: list[str], skipped: int) -> str:
         f"Reviewed {len(results)} changed image(s) with {', '.join(f'`{_short(m)}`' for m in models)}; "
         f"{len(flagged)} have likely defects. Cost ${cost:.3f}."
         + (f" {skipped} more image(s) were skipped by the `max_images` limit." if skipped else ""),
+    ]
+    if sheets:
+        lines[-1] += (
+            f" {cells} of them are cells cut from {sheets} sheet(s); a sheet is reviewed one cell at a time."
+            + (
+                f" {skipped_cells} more cell(s) were skipped by the `max_cells` limit."
+                if skipped_cells
+                else ""
+            )
+        )
+    lines += [
         "",
         "This review never blocks the merge. Models disagree with each other and with themselves "
         "between runs, so treat a finding from one model as a pointer to look, and one both models "

@@ -7,6 +7,8 @@ from pathlib import Path, PurePosixPath
 
 import yaml
 
+from .judge import EFFORTS as JUDGE_EFFORTS
+
 CONFIG_NAME = ".slop-gate.yml"
 PACKAGE_ROOT = Path(__file__).resolve().parent.parent
 
@@ -78,14 +80,30 @@ def load(repo: Path) -> Config:
         cfg.biome_config = repo / code["biome_config"]
     cfg.media = data.get("media") or {}
     cfg.judge = data.get("judge") or {}
-    judge_keys = {"models", "max_images", "max_sets", "audio_models", "transcribe_model", "max_audio"}
+    judge_keys = {
+        "models",
+        "reasoning_effort",
+        "max_images",
+        "max_sets",
+        "max_cells",
+        "audio_models",
+        "transcribe_model",
+        "max_audio",
+    }
     unknown_judge = set(cfg.judge) - judge_keys
     if unknown_judge:
         raise ValueError(f"{CONFIG_NAME}: unknown judge keys {sorted(unknown_judge)}")
-    for key in ("max_images", "max_sets"):
-        value = cfg.judge.get(key)
-        if value is not None and (isinstance(value, bool) or not isinstance(value, int) or value < 0):
-            raise ValueError(f"{CONFIG_NAME}: judge.{key} must be a whole number, 0 or more")
+    # A budget left empty in YAML is None, which would slice as "no limit" and then
+    # fail in the report after the calls were paid for. A key that is there needs a number.
+    for key in ("max_images", "max_sets", "max_cells", "max_audio"):
+        if key not in cfg.judge:
+            continue
+        value = cfg.judge[key]
+        if isinstance(value, bool) or not isinstance(value, int) or value < 0:
+            raise ValueError(f"{CONFIG_NAME}: judge.{key} must be a whole number, 0 or more (got {value!r})")
+    effort = cfg.judge.get("reasoning_effort", "high")
+    if effort not in JUDGE_EFFORTS:
+        raise ValueError(f"{CONFIG_NAME}: judge.reasoning_effort must be one of {list(JUDGE_EFFORTS)}")
     for name, level in [("commit_trailers", cfg.commit_trailers), ("code.ruff_format", cfg.ruff_format)]:
         if level not in ("error", "warning", "off"):
             raise ValueError(f"{CONFIG_NAME}: {name} must be error, warning, or off (got {level!r})")

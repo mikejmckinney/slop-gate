@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 import os
 import sys
+import tempfile
 from pathlib import Path, PurePosixPath
 
 from . import code, config, gitdiff, judge, listen, media, media_init, prose, prtext
@@ -87,6 +88,8 @@ def run_judge(args: argparse.Namespace) -> int:
         if args.max_images is not None
         else cfg.judge.get("max_images", judge.DEFAULT_MAX_IMAGES)
     )
+    effort = cfg.judge.get("reasoning_effort", judge.DEFAULT_EFFORT)
+    # Every changed image in path order; `grid` is set when its manifest rule calls it a sheet.
     images, audio = [], []
     set_of: dict[str, str] = {}
     for rel in sorted(changed):
@@ -98,8 +101,8 @@ def run_judge(args: argparse.Namespace) -> int:
             continue
         if ext in media.IMAGE_EXTS:
             spec, source = judge.find_spec(repo, rel, rule)
-            images.append((rel, spec, source))
-            if rule.get("set"):
+            images.append((rel, spec, source, rule.get("sheet")))
+            if rule.get("set") and not rule.get("sheet"):
                 set_of[rel] = str(rule["set"])
         else:
             audio.append((rel, listen.find_brief(repo, rel, rule)))
@@ -107,13 +110,30 @@ def run_judge(args: argparse.Namespace) -> int:
     parts = []
     if images or not audio:
         skipped = max(0, len(images) - limit)
-        parts.append(judge.report(judge.run(repo, images[:limit], models), models, skipped))
+        kept = images[:limit]
+        plain = [(rel, spec, source) for rel, spec, source, grid in kept if not grid]
+        sheets = [item for item in kept if item[3]]
+        max_cells = cfg.judge.get("max_cells", judge.DEFAULT_MAX_CELLS)
+        with tempfile.TemporaryDirectory() as tmp:
+            # A sheet is cut into its cells and each cell is reviewed as its own image.
+            cells, files = [], {}
+            for n, (rel, spec, source, grid) in enumerate(sheets):
+                out_dir = Path(tmp) / str(n)
+                out_dir.mkdir()
+                items, paths = judge.sheet_cells(repo, rel, spec, source, grid, str(out_dir))
+                cells += items
+                files.update(paths)
+            sent = cells[:max_cells]
+            results = judge.run(repo, plain + sent, models, files=files, effort=effort)
+        parts.append(judge.report(results, models, skipped, len(sheets), len(sent), len(cells) - len(sent)))
         # Images whose manifest rule names a `set` are also compared with each other.
         # Only images inside the `max_images` budget are sent, so a limit of 0 sends nothing.
-        groups = judge.group_sets(images[:limit], set_of)
+        groups = judge.group_sets(plain, set_of)
         max_sets = cfg.judge.get("max_sets", judge.DEFAULT_MAX_SETS)
-        kept = dict(list(groups.items())[:max_sets])
-        sets_text = judge.report_sets(judge.run_sets(repo, kept, models), models, len(groups) - len(kept))
+        kept_sets = dict(list(groups.items())[:max_sets])
+        sets_text = judge.report_sets(
+            judge.run_sets(repo, kept_sets, models, effort=effort), models, len(groups) - len(kept_sets)
+        )
         if sets_text:
             parts.append(sets_text)
     if audio:
