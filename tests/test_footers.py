@@ -84,6 +84,10 @@ class EventTests(unittest.TestCase):
             "pull_request_review_comment": ({"comment": {"id": 8}}, "pulls/comments/8"),
             "issues": ({"issue": {"number": 9}}, "issues/9"),
             "pull_request": ({"pull_request": {"number": 10}}, "pulls/10"),
+            "pull_request_review": (
+                {"pull_request": {"number": 10}, "review": {"id": 11}},
+                "pulls/10/reviews/11",
+            ),
         }
         for name, (payload, path) in cases.items():
             with self.subTest(event=name):
@@ -129,6 +133,35 @@ class EventTests(unittest.TestCase):
                 footers.main(["strip", "--repo", "o/r", "--api-path", "pulls/3", "--body-out", str(out_file)])
             self.assertEqual(out_file.read_text(), "Looks good.\n")
 
+    def test_cli_event_mode_for_a_review(self):
+        client = FakeClient({"pulls/4/reviews/40": item(WITH_FOOTER)})
+        with tempfile.TemporaryDirectory() as tmp:
+            event = Path(tmp, "event.json")
+            event.write_text(json.dumps({"pull_request": {"number": 4}, "review": {"id": 40}}))
+            env = {"GITHUB_EVENT_PATH": str(event), "GITHUB_EVENT_NAME": "pull_request_review"}
+            with (
+                mock.patch.dict(os.environ, env),
+                mock.patch.object(footers, "GhClient", lambda repo: client),
+                redirect_stdout(io.StringIO()),
+            ):
+                footers.main(["strip", "--repo", "o/r", "--event"])
+        self.assertEqual(client.edits, [("pulls/4/reviews/40", "Looks good.\n")])
+
+    def test_reviews_are_updated_with_put_and_the_rest_with_patch(self):
+        cases = {
+            "pulls/4/reviews/40": "PUT",
+            "pulls/4": "PATCH",
+            "issues/comments/7": "PATCH",
+            "pulls/comments/8": "PATCH",
+        }
+        for path, method in cases.items():
+            with self.subTest(path=path), mock.patch("subprocess.run") as run:
+                run.return_value = mock.Mock(returncode=0, stdout="{}", stderr="")
+                footers.GhClient("o/r").set_body(path, "x")
+                args = run.call_args.args[0]
+                self.assertEqual(args[args.index("--method") + 1], method)
+                self.assertIn(f"repos/o/r/{path}", args)
+
     def test_strip_without_a_target_fails(self):
         fake = mock.patch.object(footers, "GhClient", lambda repo: FakeClient({}))
         with fake, redirect_stdout(io.StringIO()), mock.patch("sys.stderr", io.StringIO()):
@@ -147,6 +180,9 @@ class BackfillTests(unittest.TestCase):
             "issues/comments/11": item(WITH_FOOTER, "NONE", id=11),
             "issues/comments/12": item("<!-- slop-gate-report -->\n## ok\n" + FOOTER, id=12),
             "pulls/comments/20": item(WITH_FOOTER, id=20),
+            "pulls/1/reviews/30": item(WITH_FOOTER, id=30, state="COMMENTED"),
+            "pulls/1/reviews/31": item(WITH_FOOTER, id=31, state="PENDING"),
+            "pulls/2/reviews/32": item("Approved.\n", id=32, state="APPROVED"),
         }
         listings = {
             "pulls?state=all&per_page=100": ["pulls/1", "pulls/2"],
@@ -157,6 +193,8 @@ class BackfillTests(unittest.TestCase):
                 "issues/comments/12",
             ],
             "pulls/comments?per_page=100": ["pulls/comments/20"],
+            "pulls/1/reviews?per_page=100": ["pulls/1/reviews/30", "pulls/1/reviews/31"],
+            "pulls/2/reviews?per_page=100": ["pulls/2/reviews/32"],
         }
         self.client = FakeClient(items, listings)
 
@@ -169,15 +207,19 @@ class BackfillTests(unittest.TestCase):
         self.assertEqual(counts["issue or PR comment"]["with footer"], 1)
         self.assertEqual(counts["issue or PR comment"]["skipped (author without write access)"], 1)
         self.assertEqual(counts["review comment"]["with footer"], 1)
+        # Reviews are listed per PR; the pending draft is left out.
+        self.assertEqual(counts["PR review"]["scanned"], 2)
+        self.assertEqual(counts["PR review"]["with footer"], 1)
         summary = result.summary(applied=False)
-        self.assertIn("Would edit 4 item(s) in total.", summary)
+        self.assertIn("| PR review | 2 | 1 | 0 |", summary)
+        self.assertIn("Would edit 5 item(s) in total.", summary)
         self.assertIn("Run again with `apply`", summary)
 
     def test_apply_edits_exactly_the_items_with_footers(self):
         footers.backfill(self.client, apply=True)
         self.assertEqual(
             sorted(path for path, _ in self.client.edits),
-            ["issues/5", "issues/comments/10", "pulls/1", "pulls/comments/20"],
+            ["issues/5", "issues/comments/10", "pulls/1", "pulls/1/reviews/30", "pulls/comments/20"],
         )
         again = footers.backfill(self.client, apply=False)
         self.assertIn("Would edit 0 item(s) in total.", again.summary(applied=False))

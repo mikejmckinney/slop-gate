@@ -1,5 +1,5 @@
 # slop-gate's own use of the footer action, at the commit being run, so changes
-# here are exercised on this repo's own comments and issues.
+# here are exercised on this repo's own comments, reviews and issues.
 name: footer
 
 on:
@@ -7,12 +7,14 @@ on:
     types: [created, edited]
   pull_request_review_comment:
     types: [created, edited]
+  pull_request_review:
+    types: [submitted, edited]
   issues:
     types: [opened, edited]
   workflow_dispatch:
     inputs:
       apply:
-        description: "Edit every PR description, issue body and comment with a footer (off: count only)"
+        description: "Edit every PR description, issue body, comment and PR review with a footer (off: count only)"
         type: boolean
         default: false
 

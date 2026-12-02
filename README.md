@@ -553,22 +553,24 @@ and made no medium or high finding on the clean clips, at about $0.014 per
   have ignored the setting, so the PR check stays as the backstop.
 - **Footers you can't turn off.** Some agent tooling adds a footer to
   everything it writes through GitHub (PR descriptions, issue bodies,
-  comments) and puts it back on every edit. No repo setting stops it.
+  comments, reviews) and puts it back on every edit. No repo setting stops it.
   - *PR descriptions:* pass `strip-attribution-footer: true` to the gate
     action and it deletes footer lines (and the rule above them) before
     the check reads the description. Fork PRs are skipped, since their token
     can't edit the PR, and so are descriptions by authors without write
     access (earlier versions stripped those too).
-  - *Comments and issue bodies:* copy
+  - *Comments, reviews and issue bodies:* copy
     [`examples/.github/workflows/slop-footer.yml`](examples/.github/workflows/slop-footer.yml).
-    It strips the footer from issue and PR comments, review comments and
-    issue bodies within a few seconds of each post or edit. The job installs
+    It strips the footer from issue and PR comments, review comments, the
+    text of PR reviews and issue bodies within a few seconds of each post or
+    edit. The job installs
     nothing, so a run takes seconds.
   - *What's already there:* run the same workflow from the Actions tab. With
     `apply` off it counts, per kind, what it would change and lists every
     line it would remove, with a link to its item; with `apply` on it edits
-    every PR description (open or closed), issue body and comment that has
-    a footer. `python -m slopgate.footers backfill --repo owner/name`
+    every PR description (open or closed), issue body, comment and PR review
+    that has a footer. Reviews have no repo-wide listing, so the backfill
+    lists them PR by PR, one API call per PR. `python -m slopgate.footers backfill --repo owner/name`
     does the same locally through `gh`.
 
   In every case only a line that holds nothing but the footer is removed (a
