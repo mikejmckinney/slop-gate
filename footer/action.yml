@@ -1,5 +1,5 @@
-# Removes tool attribution footers from comments and issue bodies as they're
-# posted or edited, and from everything already in the repo on demand. PR
+# Removes tool attribution footers from comments, PR reviews and issue bodies as
+# they're posted or edited, and from everything already in the repo on demand. PR
 # descriptions on open PRs are handled by the gate's `strip-attribution-footer`
 # input.
 #
@@ -14,15 +14,15 @@
 #     with:
 #       apply: ${{ inputs.apply || false }}
 name: slop-footer
-description: Remove tool attribution footers from issue bodies, comments and PR descriptions.
+description: Remove tool attribution footers from issue bodies, comments, PR reviews and PR descriptions.
 author: mikejmckinney
 
 inputs:
   apply:
     description: >-
       Backfill only (workflow_dispatch). false counts what would change;
-      true edits every PR description, issue body and comment that has a
-      footer.
+      true edits every PR description, issue body, comment and PR review that
+      has a footer.
     required: false
     default: "false"
 
