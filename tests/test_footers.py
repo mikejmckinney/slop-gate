@@ -34,6 +34,10 @@ class FakeClient:
         self.items[path]["body"] = body
 
 
+def same_repo_pr(number):
+    return {"number": number, "head": {"repo": {"full_name": "o/r"}}, "base": {"repo": {"full_name": "o/r"}}}
+
+
 def item(body, association="OWNER", **extra):
     return {"body": body, "author_association": association, "html_url": "https://example/x", **extra}
 
@@ -109,7 +113,7 @@ class EventTests(unittest.TestCase):
         client = FakeClient({"pulls/comments/8": item(WITH_FOOTER)})
         with tempfile.TemporaryDirectory() as tmp:
             event = Path(tmp, "event.json")
-            event.write_text(json.dumps({"comment": {"id": 8}}))
+            event.write_text(json.dumps({"comment": {"id": 8}, "pull_request": same_repo_pr(3)}))
             env = {"GITHUB_EVENT_PATH": str(event), "GITHUB_EVENT_NAME": "pull_request_review_comment"}
             with (
                 mock.patch.dict(os.environ, env),
@@ -137,7 +141,7 @@ class EventTests(unittest.TestCase):
         client = FakeClient({"pulls/4/reviews/40": item(WITH_FOOTER)})
         with tempfile.TemporaryDirectory() as tmp:
             event = Path(tmp, "event.json")
-            event.write_text(json.dumps({"pull_request": {"number": 4}, "review": {"id": 40}}))
+            event.write_text(json.dumps({"pull_request": same_repo_pr(4), "review": {"id": 40}}))
             env = {"GITHUB_EVENT_PATH": str(event), "GITHUB_EVENT_NAME": "pull_request_review"}
             with (
                 mock.patch.dict(os.environ, env),
@@ -146,6 +150,46 @@ class EventTests(unittest.TestCase):
             ):
                 footers.main(["strip", "--repo", "o/r", "--event"])
         self.assertEqual(client.edits, [("pulls/4/reviews/40", "Looks good.\n")])
+
+    def test_fork_pr_review_events_are_skipped_without_any_call(self):
+        # On a fork PR the workflow token is read-only, so the job must not try to edit.
+        fork_pr = {
+            "number": 5,
+            "head": {"repo": {"full_name": "someone/r"}},
+            "base": {"repo": {"full_name": "o/r"}},
+        }
+        deleted_fork = {"number": 6, "head": {"repo": None}, "base": {"repo": {"full_name": "o/r"}}}
+        cases = [
+            ("pull_request_review", {"pull_request": fork_pr, "review": {"id": 50}}),
+            ("pull_request_review", {"pull_request": deleted_fork, "review": {"id": 60}}),
+            ("pull_request_review_comment", {"pull_request": fork_pr, "comment": {"id": 51}}),
+        ]
+        for name, payload in cases:
+            with self.subTest(event=name, pr=payload["pull_request"]["number"]):
+                client = mock.Mock()
+                with tempfile.TemporaryDirectory() as tmp:
+                    event = Path(tmp, "event.json")
+                    event.write_text(json.dumps(payload))
+                    env = {"GITHUB_EVENT_PATH": str(event), "GITHUB_EVENT_NAME": name}
+                    out = io.StringIO()
+                    with (
+                        mock.patch.dict(os.environ, env),
+                        mock.patch.object(footers, "GhClient", return_value=client),
+                        redirect_stdout(out),
+                    ):
+                        code = footers.main(["strip", "--repo", "o/r", "--event"])
+                self.assertEqual(code, 0)
+                self.assertEqual(client.mock_calls, [])
+                self.assertIn("fork PR", out.getvalue())
+
+    def test_from_fork(self):
+        self.assertFalse(footers.from_fork({"pull_request": same_repo_pr(1)}))
+        self.assertFalse(footers.from_fork({"issue": {"number": 1}}))
+        self.assertTrue(
+            footers.from_fork(
+                {"pull_request": {"head": {"repo": None}, "base": {"repo": {"full_name": "o/r"}}}}
+            )
+        )
 
     def test_reviews_are_updated_with_put_and_the_rest_with_patch(self):
         cases = {

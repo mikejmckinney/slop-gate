@@ -563,8 +563,9 @@ and made no medium or high finding on the clean clips, at about $0.014 per
     [`examples/.github/workflows/slop-footer.yml`](examples/.github/workflows/slop-footer.yml).
     It strips the footer from issue and PR comments, review comments, the
     text of PR reviews and issue bodies within a few seconds of each post or
-    edit. The job installs
-    nothing, so a run takes seconds.
+    edit. Reviews and review comments on a fork PR are skipped, because the
+    workflow token is read-only there; a backfill run picks them up. The job
+    installs nothing, so a run takes seconds.
   - *What's already there:* run the same workflow from the Actions tab. With
     `apply` off it counts, per kind, what it would change and lists every
     line it would remove, with a link to its item; with `apply` on it edits

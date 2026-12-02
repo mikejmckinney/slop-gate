@@ -204,6 +204,21 @@ def event_path(event_name: str, payload: dict) -> tuple[str, str] | None:
     return None
 
 
+# Review and review-comment events on a fork PR run with a read-only token,
+# so an edit there would fail; issue_comment events run with the base repo's.
+READ_ONLY_ON_FORKS = frozenset({"pull_request_review", "pull_request_review_comment"})
+
+
+def from_fork(payload: dict) -> bool:
+    """Whether the event's PR comes from another repository (or a deleted one)."""
+    pr = payload.get("pull_request")
+    if not pr:
+        return False
+    head_repo = (pr.get("head") or {}).get("repo")
+    base_repo = ((pr.get("base") or {}).get("repo") or {}).get("full_name")
+    return head_repo is None or head_repo.get("full_name") != base_repo
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="python -m slopgate.footers", description=__doc__)
     parser.add_argument("action", choices=["strip", "backfill"])
@@ -238,7 +253,14 @@ def _run(args: argparse.Namespace, client: GhClient) -> int:
     if args.event:
         with open(os.environ["GITHUB_EVENT_PATH"], encoding="utf-8") as fh:
             payload = json.load(fh)
-        target = event_path(os.environ["GITHUB_EVENT_NAME"], payload)
+        event_name = os.environ["GITHUB_EVENT_NAME"]
+        if event_name in READ_ONLY_ON_FORKS and from_fork(payload):
+            print(
+                f"::notice title=slop-gate::Skipped a {event_name} event on a fork PR: "
+                "the workflow token is read-only there, so nothing was edited."
+            )
+            return 0
+        target = event_path(event_name, payload)
         if target is None:
             print(f"Nothing to strip for a {os.environ['GITHUB_EVENT_NAME']} event.")
             return 0
