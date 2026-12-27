@@ -549,7 +549,8 @@ and made no medium or high finding on the clean clips, at about $0.014 per
   [reference](https://code.claude.com/docs/en/settings-reference#attribution-sessionurl)).
   A cloud session that clones several repositories reads only the plugin
   keys from each repo's settings file, so add a line to the repo's
-  `CLAUDE.md` as well ([this repo's](CLAUDE.md)). Some Claude Code versions
+  `CLAUDE.md` as well (this repo's imports [`AGENTS.md`](AGENTS.md), which
+  has it). Some Claude Code versions
   have ignored the setting, so the PR check stays as the backstop.
 - **Footers you can't turn off.** Some agent tooling adds a footer to
   everything it writes through GitHub (PR descriptions, issue bodies,
@@ -585,7 +586,7 @@ and made no medium or high finding on the clean clips, at about $0.014 per
   description triggers a gate run is untested, so such a footer may stay until
   the next backfill.
 - **Rules for agent sessions.** Copy the "Copying files between repositories"
-  section of [this repo's `CLAUDE.md`](CLAUDE.md) into yours.
+  section of [this repo's `AGENTS.md`](AGENTS.md) into yours.
 - **Review.** Require one approving review from an account other than the
   PR author, dismiss stale approvals on new pushes, and require the
   `slop-gate` check.
