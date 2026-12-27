@@ -17,7 +17,7 @@ owner says yes for that copy. The shared section of `AGENTS.md` is the
 exception: it is written as public text in a private repository, and the
 owner approved its copies here, updates included, on 2026-12-27.
 
-<!-- shared-instructions:start sha256=75446cb3f02eafcee6115623b1db0f967411c10ce95f45bd7e557c545e2e8b5e
+<!-- shared-instructions:start sha256=ec9af53a3b6ab326d9c4d769d53d445cd464c5a42341068ff5434038570ed23a
 Generated from agents/ in mikejmckinney/projects. Don't edit it here: change the source and sync. -->
 <!-- vale off -->
 
@@ -76,7 +76,7 @@ If you spot a significant out-of-scope improvement (correctness, security, relia
 - The main session keeps the PR subscriptions; its subagents can't receive PR events. When a PR event wakes it, act only on a blocking event: changes requested, a review comment that holds approval, a failed required check, or a merge conflict. Don't post a chat update for anything else; send one summary when the batch has merged or something needs me.
 - Subagents open the PR, wait for CI with a background command rather than polling, fix CI failures, report back, and stop. They don't wait for reviews, and none is started only to wait.
 - When a reviewer blocks a PR, resume the subagent that wrote it with SendMessage so it fixes the PR with its own context. If that subagent is gone, start a new one with the PR diff and the review.
-- Turn on auto-merge when the PR opens; the required approvals of the latest push hold the merge until both reviewers approve.
+- Turn on auto-merge when the PR opens, unless the repository's own rules say otherwise; the required approvals of the latest push hold the merge until both reviewers approve.
 - Agents working in parallel git worktrees of the same repo should commit work in progress instead of stashing (worktrees share one stash list).
 - A non-blocking PR event gets exactly: No response requested.
 - Never wait with foreground sleep or polling loops longer than a minute.
@@ -88,6 +88,7 @@ If you spot a significant out-of-scope improvement (correctness, security, relia
 ## Repo and task tooling
 
 - After committing completed work, push the commits to the current branch's remote and verify the remote contains them. This is the user's standing authorization; do not leave release commits only in the local workspace or request the same push approval again. You have approval to merge any PRs as needed.
+- When you create a repository, add it to [`agents/repos.toml`](https://github.com/mikejmckinney/projects/blob/main/agents/repos.toml) in `projects` by pull request, so it gets these instructions. [`agents/README.md`](https://github.com/mikejmckinney/projects/blob/main/agents/README.md#add-a-new-repository) has the steps.
 - You have permission to install, use, or create any tools, skills, MCPs services, and accounts as needed to complete tasks.
 - api keys and tokens are set as environment variables or in the artifact called secrets for you to use: GH_PAT, KIE_API_KEY, COMFY_API_KEY, MESHY_API_KEY, MUREKA_API_KEY, ELEVENLABS_API_KEY, OPENROUTER_API_KEY, CLOUDFLARE_API_TOKEN, ACEDATACLOUD_API_TOKEN.
 
