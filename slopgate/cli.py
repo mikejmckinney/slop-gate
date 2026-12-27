@@ -1,4 +1,4 @@
-"""Command line entry point: `python -m slopgate check|judge|media-init`.
+"""Command line entry point: `python -m slopgate check|judge|facts|media-init`.
 
 Footer stripping has its own entry point, `python -m slopgate.footers`, so it
 runs without the image and audio dependencies.
@@ -12,7 +12,7 @@ import sys
 import tempfile
 from pathlib import Path, PurePosixPath
 
-from . import code, config, gitdiff, judge, listen, media, media_init, prose, prtext
+from . import code, config, facts, gitdiff, judge, listen, media, media_init, prose, prtext
 from .findings import Finding, annotations, apply_overrides, exit_code, markdown_report, to_json
 from .paths import repo_file
 
@@ -75,7 +75,10 @@ def run_check(args: argparse.Namespace) -> int:
 
 
 def run_judge(args: argparse.Namespace) -> int:
-    """Advisory model review of changed images and audio. Exits 0 unless it cannot run."""
+    """Advisory model review of changed images and audio, and of the documents a change can make false.
+
+    Exits 0 unless it cannot run.
+    """
     repo = Path(args.repo).resolve()
     cfg = config.load(repo)
     if not os.environ.get("OPENROUTER_API_KEY"):
@@ -107,8 +110,9 @@ def run_judge(args: argparse.Namespace) -> int:
         else:
             audio.append((rel, listen.find_brief(repo, rel, rule)))
 
+    docs = facts.docs_in(repo, cfg.judge.get("docs") or [])
     parts = []
-    if images or not audio:
+    if images or not (audio or docs):
         skipped = max(0, len(images) - limit)
         kept = images[:limit]
         plain = [(rel, spec, source) for rel, spec, source, grid in kept if not grid]
@@ -144,10 +148,36 @@ def run_judge(args: argparse.Namespace) -> int:
         if not parts:
             parts.append(judge.MARKER + "\n")
         parts.append(listen.report(results, audio_models, max(0, len(audio) - max_audio)))
+    if docs:
+        doc_models = cfg.judge.get("docs_models", facts.DEFAULT_MODELS)
+        # Drawings, data and lock files are most of a diff's length and settle nothing a document says.
+        quiet = lambda p: cfg.excluded(p) or PurePosixPath(p).suffix in (".svg", ".json", ".csv", ".lock")  # noqa: E731
+        patch = gitdiff.numbered_patch(repo, args.base, args.head, quiet)
+        if not parts:
+            parts.append(judge.MARKER + "\n")
+        parts.append(
+            facts.report([facts.change_review(repo, d, patch, doc_models, effort) for d in docs], doc_models)
+        )
     text = "\n".join(parts)
     if args.report_md:
         Path(args.report_md).write_text(text, encoding="utf-8")
     print(text)
+    return 0
+
+
+def run_facts(args: argparse.Namespace) -> int:
+    """Check whole documents against the code. Exits 0 unless it cannot run."""
+    repo = Path(args.repo).resolve()
+    cfg = config.load(repo)
+    if not os.environ.get("OPENROUTER_API_KEY"):
+        raise RuntimeError("OPENROUTER_API_KEY is not set")
+    docs = facts.docs_in(repo, args.docs or cfg.judge.get("docs") or ["README.md", "readme.md"])
+    if not docs:
+        raise RuntimeError("no document matches; name one, or set judge.docs in .slop-gate.yml")
+    model = args.model or cfg.judge.get("docs_models", facts.DEFAULT_MODELS)[0]
+    effort = cfg.judge.get("reasoning_effort", judge.DEFAULT_EFFORT)
+    results = [facts.document_review(repo, d, model, args.max_claims, effort) for d in docs]
+    print(facts.report(results, [model], whole=True))
     return 0
 
 
@@ -168,7 +198,7 @@ def main(argv: list[str] | None = None) -> int:
     c.add_argument("--github", action="store_true", help="print GitHub annotations instead of Markdown")
     c.set_defaults(func=run_check)
 
-    j = sub.add_parser("judge", help="advisory model review of changed images and audio")
+    j = sub.add_parser("judge", help="advisory model review of changed images, audio and documents")
     j.add_argument("--repo", default=".")
     j.add_argument("--base", required=True)
     j.add_argument("--head", required=True)
@@ -176,6 +206,13 @@ def main(argv: list[str] | None = None) -> int:
     j.add_argument("--max-images", type=int)
     j.add_argument("--report-md")
     j.set_defaults(func=run_judge)
+
+    f = sub.add_parser("facts", help="advisory check of a whole readme against the code")
+    f.add_argument("docs", nargs="*", help="documents or globs (default: judge.docs, else the readme)")
+    f.add_argument("--repo", default=".")
+    f.add_argument("--model", help="OpenRouter model id")
+    f.add_argument("--max-claims", type=int, default=facts.MAX_CLAIMS)
+    f.set_defaults(func=run_facts)
 
     m = sub.add_parser("media-init", help="print a draft media manifest from existing assets")
     m.add_argument("--repo", default=".")

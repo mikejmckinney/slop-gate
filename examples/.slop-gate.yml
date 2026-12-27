@@ -57,7 +57,7 @@ media:
     - glob: "assets/concept/**"
       skip: true
 
-# Advisory model review of images and audio (the slop-judge job). Every key is optional.
+# Advisory model review of images, audio and documents (the slop-judge job). Every key is optional.
 judge:
   models: [anthropic/claude-opus-5.5, google/gemini-4-argon]
   reasoning_effort: high # none, minimal, low, medium, high, xhigh
@@ -67,3 +67,5 @@ judge:
   audio_models: [google/gemini-3.1-pro-preview, google/gemini-4-argon]
   transcribe_model: thinkingmachines/inkling
   max_audio: 10
+  docs: [README.md] # statements in these that the PR's code makes false; off when left out
+  docs_models: [anthropic/claude-opus-5.6]
