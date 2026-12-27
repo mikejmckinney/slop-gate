@@ -1,7 +1,7 @@
-# Advisory model review of the images and audio a PR changes, as a composite
-# action. It posts its own comment and never fails on findings; it fails only
-# when it cannot run. Call it from a pull_request job after checking out the PR
-# head with full history:
+# Advisory model review of the images and audio a PR changes, and of the
+# documents its code can make false, as a composite action. It posts its own
+# comment and never fails on findings; it fails only when it cannot run. Call it
+# from a pull_request job after checking out the PR head with full history:
 #
 #   - uses: actions/checkout@<sha>
 #     with:
@@ -12,7 +12,7 @@
 #     with:
 #       openrouter-api-key: ${{ secrets.OPENROUTER_API_KEY }}
 name: slop-judge
-description: Advisory vision and listening review of the images and audio a PR changes.
+description: Advisory model review of the images, audio and documents a PR changes.
 author: mikejmckinney
 
 inputs:
@@ -86,7 +86,7 @@ runs:
     # `-P`, here and wherever these actions start Python: the working directory
     # is the PR's checkout, and `python -m` would import a `slopgate` package a
     # PR put there in place of this one, with the key in its environment.
-    - name: Review changed images and audio
+    - name: Review changed images, audio and documents
       if: steps.pre.outputs.run == 'true'
       shell: bash
       env:
