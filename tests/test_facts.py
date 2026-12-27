@@ -62,7 +62,15 @@ class FindTests(RepoCase):
 
     def test_evidence_has_to_be_a_line_that_is_there(self):
         self.assertEqual(facts.find_evidence(self.repo, "`rules.ts:2`"), "rules.ts:2")
-        for cited in ("rules.ts:9", "gone.ts:1", "../rules.ts:1", "/etc/passwd:1", "rules.ts", None):
+        for cited in (
+            "readme.md:3",
+            "rules.ts:9",
+            "gone.ts:1",
+            "../rules.ts:1",
+            "/etc/passwd:1",
+            "rules.ts",
+            None,
+        ):
             self.assertIsNone(facts.find_evidence(self.repo, cited), cited)
 
 
@@ -104,6 +112,13 @@ class ChangeTests(RepoCase):
         self.assertAlmostEqual(r["cost"], 0.02)
         self.assertIn("3: A match is **three rounds**", self.sent[0]["text"])
         self.assertIn("the diff", self.sent[1]["text"])
+
+    def test_two_findings_of_one_model_on_neighbouring_lines_both_stay(self):
+        found = {"line": 3, "quote": "three rounds", "evidence": "rules.ts:1", "now": "Five."}
+        r = self.review({"a/one": reply(found, {**found, "line": 4, "quote": "first to two wins"})})
+        self.assertEqual(
+            [(row["line"], row["models"]) for row in r["rows"]], [(3, ["a/one"]), (4, ["a/one"])]
+        )
 
     def test_one_model_failing_does_not_hide_the_other(self):
         found = {"line": 3, "quote": "three rounds", "evidence": "rules.ts:1", "now": "Five | not three."}

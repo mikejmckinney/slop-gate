@@ -104,9 +104,9 @@ def find_quote(lines: list[str], line: object, quote: object) -> int | None:
 
 
 def find_evidence(repo: Path, cited: object) -> str | None:
-    """`cited` as path:line when that line exists in the repository, else None."""
+    """`cited` as path:line when that line exists in the repository, else None. A document is not evidence."""
     m = re.match(r"`?([^\s:`]+):(\d+)", cited) if isinstance(cited, str) else None
-    if not m or not repo_file(repo, m[1]):
+    if not m or PurePosixPath(m[1]).suffix.lower() in (".md", ".mdx", ".rst") or not repo_file(repo, m[1]):
         return None
     text = (repo / m[1]).read_text(encoding="utf-8", errors="replace")
     return f"{m[1]}:{m[2]}" if 1 <= int(m[2]) <= text.count("\n") + 1 else None
@@ -163,7 +163,12 @@ def change_review(
         rows, dropped = _checked(repo, text.split("\n"), reply["findings"])
         result["dropped"] += dropped
         for row in rows:
-            same = next((r for r in result["rows"] if abs(r["line"] - row["line"]) <= 1), None)
+            # Two models rarely quote the same words, so a line either way is the same finding.
+            # Two from one model on neighbouring lines are two findings.
+            same = next(
+                (r for r in result["rows"] if abs(r["line"] - row["line"]) <= 1 and m not in r["models"]),
+                None,
+            )
             if same:
                 same["models"].append(m)
             else:

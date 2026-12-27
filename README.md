@@ -582,7 +582,8 @@ It was also tried on five past changes to a private repository with a
 `google/gemini-4-argon` seven of the same 11. Each was looked up by hand, and
 all were false. `google/gemini-4-neon` returned nothing readable on two of
 three. That is one run, so expect misses. Cost follows the document's length:
-about 45 cents a push with that readme (235,000 characters).
+about 45 cents a push with that readme (235,000 characters), and every document
+that `judge.docs` matches is a call of its own.
 
 The whole-document run is slower, dearer and less sure. On the same readme with
 Argon it took about nine minutes and $5.35. Of 60 statements 45 matched the
