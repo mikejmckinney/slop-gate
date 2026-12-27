@@ -21,6 +21,7 @@ first to two wins.
 |---|---|
 | `Space` | drops a bomb |
 """
+NONE = lambda _path: False  # noqa: E731 - nothing excluded
 CODE = "export const ROUNDS = 5;\nexport const DROP = 'Space';\n"
 
 
@@ -120,6 +121,25 @@ class ChangeTests(RepoCase):
             [(row["line"], row["models"]) for row in r["rows"]], [(3, ["a/one"]), (4, ["a/one"])]
         )
 
+    def test_different_statements_on_neighbouring_lines_are_never_called_agreement(self):
+        rounds = {"line": 3, "quote": "three rounds", "evidence": "rules.ts:1", "now": "Five."}
+        wins = {"line": 4, "quote": "first to two wins", "evidence": "rules.ts:2", "now": "Three."}
+        for second in (reply(), reply(wins)):
+            r = self.review({"a/one": reply(rounds, wins), "a/two": second})
+            self.assertEqual([row["line"] for row in r["rows"]], [3, 4])
+            self.assertEqual(r["rows"][0]["models"], ["a/one"])
+        self.assertEqual(r["rows"][1]["models"], ["a/one", "a/two"])
+        r = self.review({"a/one": reply(rounds), "a/two": reply(wins)})
+        self.assertEqual([row["models"] for row in r["rows"]], [["a/one"], ["a/two"]])
+        self.assertNotIn("| all |", facts.report([r], ["a/one", "a/two"]))
+
+    def test_quotes_of_different_length_from_one_statement_are_agreement(self):
+        short = {"line": 4, "quote": "first to two wins", "evidence": "rules.ts:1", "now": "Three."}
+        r = self.review(
+            {"a/one": reply(short), "a/two": reply({**short, "line": 3, "quote": "and the first to two"})}
+        )
+        self.assertEqual([row["models"] for row in r["rows"]], [["a/one", "a/two"]])
+
     def test_one_model_failing_does_not_hide_the_other(self):
         found = {"line": 3, "quote": "three rounds", "evidence": "rules.ts:1", "now": "Five | not three."}
         r = self.review({"a/one": RuntimeError("HTTP 500"), "a/two": reply(found)})
@@ -155,7 +175,7 @@ class DocumentTests(RepoCase):
                 )
             return reply({"statement": 1, "ruling": "true"})
 
-        r = facts.document_review(self.repo, "readme.md", "a/one", call=call)
+        r = facts.document_review(self.repo, "readme.md", "a/one", NONE, call=call)
         self.assertEqual([row["line"] for row in r["rows"]], [3])
         self.assertEqual((r["true"], r["unclear"], r["dropped"]), (1, [], 1))
         self.assertIn("export const ROUNDS", asked[1])
@@ -164,12 +184,40 @@ class DocumentTests(RepoCase):
         self.assertIn("=== rules.ts", asked[2])
         self.assertNotIn("outside.ts", asked[2])
 
+    def test_only_tracked_code_that_is_not_excluded_is_ever_sent(self):
+        canary = "CANARY_VALUE"
+        (self.repo / "private").mkdir()
+        for name in ("old.env", "private/keys.ts", "notes.md", ".env.shared"):
+            (self.repo / name).write_text(f"ROUNDS = '{canary}'\n")
+        self.git("add", "private/keys.ts", "notes.md", ".env.shared")
+        self.git("commit", "-q", "-m", "x")
+        (self.repo / ".env").write_text(f"ROUNDS={canary}\n")
+        self.git("config", "remote.origin.url", canary)
+        wanted = [".env", ".git/config", "old.env", "private/keys.ts", "notes.md", ".env.shared"]
+        sent = []
+
+        def call(_model, _system, content, _parse, _timeout, _effort):
+            sent.append(content[0]["text"])
+            if len(sent) == 1:
+                claim = {"line": 3, "quote": "three rounds", "patterns": ["ROUNDS", canary]}
+                return reply(claim, claim)
+            asks = [wanted[:3], wanted[3:]]
+            return reply(*({"statement": n, "ruling": "unclear", "files": asks[n]} for n in (0, 1)))
+
+        excluded = lambda p: p.startswith("private/")  # noqa: E731
+        r = facts.document_review(self.repo, "readme.md", "a/one", excluded, call=call)
+        self.assertEqual(len(sent), 2, "none of the files it asked for may be sent")
+        self.assertIn("export const ROUNDS", sent[1])
+        self.assertNotIn(f"'{canary}'", "".join(sent))
+        self.assertNotIn(f"={canary}", "".join(sent))
+        self.assertEqual(r["unclear"], [3, 3])
+
     def test_a_false_ruling_with_no_line_of_code_is_unclear(self):
         replies = [
             reply({"line": 3, "quote": "three rounds", "patterns": ["ROUNDS"]}),
             reply({"statement": 0, "ruling": "false", "evidence": "rules.ts:99", "now": "Five."}),
         ]
-        r = facts.document_review(self.repo, "readme.md", "a/one", call=lambda *_: replies.pop(0))
+        r = facts.document_review(self.repo, "readme.md", "a/one", NONE, call=lambda *_: replies.pop(0))
         self.assertEqual((r["rows"], r["unclear"]), ([], [3]))
         self.assertIn("did not settle 1, on lines 3", facts.report([r], ["a/one"], whole=True))
 

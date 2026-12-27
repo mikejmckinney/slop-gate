@@ -563,7 +563,9 @@ PR's diff, without drawings, JSON, CSV and lock files.
 - **To check a whole document once**, run `python -m slopgate facts README.md`
   with `OPENROUTER_API_KEY` set. A model picks up to 60 statements, the code
   that settles each is searched for, and the model rules on what it is shown.
-  What that does not settle is listed as such.
+  What that does not settle is listed as such. It is only shown files that git
+  tracks, and never one that `exclude` names, a document, a lock file, an SVG
+  or a `.env`.
 - **It never blocks.** `judge.docs_models` sets the models, by default
   `anthropic/claude-opus-5.6` alone.
 

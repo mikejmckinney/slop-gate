@@ -176,7 +176,7 @@ def run_facts(args: argparse.Namespace) -> int:
         raise RuntimeError("no document matches; name one, or set judge.docs in .slop-gate.yml")
     model = args.model or cfg.judge.get("docs_models", facts.DEFAULT_MODELS)[0]
     effort = cfg.judge.get("reasoning_effort", judge.DEFAULT_EFFORT)
-    results = [facts.document_review(repo, d, model, args.max_claims, effort) for d in docs]
+    results = [facts.document_review(repo, d, model, cfg.excluded, args.max_claims, effort) for d in docs]
     print(facts.report(results, [model], whole=True))
     return 0
 

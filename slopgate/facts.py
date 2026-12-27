@@ -16,6 +16,7 @@ from __future__ import annotations
 import json
 import re
 import subprocess
+from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path, PurePosixPath
 
@@ -31,6 +32,8 @@ MAX_CLAIMS = 60
 CLAIMS_PER_CALL = 6
 MAX_EVIDENCE = 16_000
 MAX_FILE = 60_000
+# Other documents repeat a claim, and drawings and lock files settle none.
+NOT_CODE = {".md", ".mdx", ".rst", ".svg", ".lock"}
 TIMEOUT_S = 900
 
 SYSTEM = (
@@ -112,6 +115,12 @@ def find_evidence(repo: Path, cited: object) -> str | None:
     return f"{m[1]}:{m[2]}" if 1 <= int(m[2]) <= text.count("\n") + 1 else None
 
 
+def _span(lines: list[str], line: int, quote: str) -> tuple[int, int]:
+    """Where a quote found on `line` starts and ends, counted in the document's own words."""
+    start = _words(" ".join(lines)).find(_words(quote), len(_words(" ".join(lines[: line - 1]))))
+    return start, start + len(_words(quote))
+
+
 def _checked(repo: Path, lines: list[str], found: list[dict]) -> tuple[list[dict], int]:
     """The findings whose quote and evidence are really there, and how many were not."""
     kept = []
@@ -122,17 +131,42 @@ def _checked(repo: Path, lines: list[str], found: list[dict]) -> tuple[list[dict
         )
         if line and evidence:
             kept.append(
-                {"line": line, "quote": f["quote"], "evidence": evidence, "now": str(f.get("now", ""))}
+                {
+                    "line": line,
+                    "quote": f["quote"],
+                    "evidence": evidence,
+                    "now": str(f.get("now", "")),
+                    "span": _span(lines, line, f["quote"]),
+                }
             )
     return sorted(kept, key=lambda f: f["line"]), len(found) - len(kept)
+
+
+def _tracked(repo: Path) -> list[str]:
+    out = subprocess.run(["git", "ls-files", "-z"], cwd=repo, capture_output=True, text=True, check=True)
+    return [p for p in out.stdout.split("\0") if p and repo_file(repo, p)]
 
 
 def docs_in(repo: Path, globs: list[str]) -> list[str]:
     if not globs:
         return []
-    tracked = subprocess.run(["git", "ls-files", "-z"], cwd=repo, capture_output=True, text=True, check=True)
-    names = [p for p in tracked.stdout.split("\0") if p and repo_file(repo, p)]
-    return [p for p in names if any(PurePosixPath(p).full_match(g) for g in globs)]
+    return [p for p in _tracked(repo) if any(PurePosixPath(p).full_match(g) for g in globs)]
+
+
+def code_in(repo: Path, excluded: Callable[[str], bool]) -> set[str]:
+    """The files a whole-document check may send to the model: tracked, not excluded, and not prose or data.
+
+    The model names files it wants to see. Anything else in the checkout, such as
+    an untracked .env or .git/config, must stay out of its reach.
+    """
+    return {
+        p
+        for p in _tracked(repo)
+        if not excluded(p)
+        and PurePosixPath(p).suffix.lower() not in NOT_CODE
+        and PurePosixPath(p).name != "package-lock.json"
+        and not PurePosixPath(p).name.startswith(".env")
+    }
 
 
 def change_review(
@@ -163,10 +197,15 @@ def change_review(
         rows, dropped = _checked(repo, text.split("\n"), reply["findings"])
         result["dropped"] += dropped
         for row in rows:
-            # Two models rarely quote the same words, so a line either way is the same finding.
-            # Two from one model on neighbouring lines are two findings.
+            # Two models rarely quote a statement at the same length, so quotes that share words of
+            # the document are one finding. Neighbouring ones are not, nor are two from one model.
+            start, end = row["span"]
             same = next(
-                (r for r in result["rows"] if abs(r["line"] - row["line"]) <= 1 and m not in r["models"]),
+                (
+                    r
+                    for r in result["rows"]
+                    if m not in r["models"] and r["span"][0] < end and start < r["span"][1]
+                ),
                 None,
             )
             if same:
@@ -177,36 +216,27 @@ def change_review(
     return result
 
 
-def _evidence(repo: Path, patterns: list, exclude: set[str]) -> str:
-    """What the repository's tracked files say about each pattern, with a few lines around every hit."""
+def _evidence(repo: Path, patterns: list, code: set[str]) -> str:
+    """What the files in `code` say about each pattern, with a few lines around every hit."""
+    git = ["git", "--literal-pathspecs", "grep", "-i", "-I", "-E"]
     out = []
     for pattern in [p for p in patterns if isinstance(p, str) and p.strip()][:5]:
-        found = subprocess.run(
-            [
-                "git",
-                "grep",
-                "-n",
-                "-i",
-                "-I",
-                "-E",
-                "-m",
-                "6",
-                "-C",
-                "4",
-                "-e",
-                pattern,
-                "--",
-                ".",
-                *sorted(exclude),
-            ],
-            cwd=repo,
-            capture_output=True,
-            text=True,
-            errors="replace",
-            check=False,
-        )
-        # 1 is "no match"; anything else is a pattern git can't read, which the model should hear about.
-        lines = found.stdout.split("\n")[:90] if found.returncode < 2 else ["(not a valid pattern)"]
+
+        def grep(*args: str) -> subprocess.CompletedProcess:
+            return subprocess.run(
+                [*git, *args], cwd=repo, capture_output=True, text=True, errors="replace", check=False
+            )
+
+        names = grep("-l", "-z", "-e", pattern)
+        # Six hits of nine lines from each fill the 90 lines below long before 40 files do.
+        files = [f for f in names.stdout.split("\0") if f in code][:40]
+        if names.returncode > 1:
+            # 1 is "no match"; anything else is a pattern git can't read, which the model should hear about.
+            lines = ["(not a valid pattern)"]
+        elif files:
+            lines = grep("-n", "-m", "6", "-C", "4", "-e", pattern, "--", *files).stdout.split("\n")[:90]
+        else:
+            lines = []
         out.append(f"### {pattern}\n" + "\n".join(line[:220] for line in lines))
     return "\n".join(out)[:MAX_EVIDENCE]
 
@@ -220,7 +250,13 @@ def _statements(items: list[tuple[int, dict]], shown: dict[int, str]) -> list[di
 
 
 def document_review(
-    repo: Path, doc: str, model: str, limit: int = MAX_CLAIMS, effort: str = DEFAULT_EFFORT, call=_call
+    repo: Path,
+    doc: str,
+    model: str,
+    excluded: Callable[[str], bool],
+    limit: int = MAX_CLAIMS,
+    effort: str = DEFAULT_EFFORT,
+    call=_call,
 ) -> dict:
     """Pick statements out of the whole of `doc`, look each up in the code, and rule on them."""
     text = (repo / doc).read_text(encoding="utf-8", errors="replace")
@@ -248,20 +284,16 @@ def document_review(
         else:
             result["dropped"] += 1
 
-    # Other documents repeat the claim; only code settles it.
-    exclude = {":!*.md", ":!*.lock", ":!package-lock.json", ":!*.svg"}
+    code = code_in(repo, excluded)
 
     def rule(batch: list[tuple[int, dict]]) -> None:
-        shown = {n: _evidence(repo, c["patterns"], exclude) for n, c in batch}
+        shown = {n: _evidence(repo, c["patterns"], code) for n, c in batch}
         rulings = {f.get("statement"): f for f in ask(_statements(batch, shown))}
         # A search shows the lines around a name, and what settles a statement is often further down the file.
         again = []
         for n, c in batch:
-            files = [
-                f
-                for f in (rulings.get(n, {}).get("files") or [])[:3]
-                if isinstance(f, str) and repo_file(repo, f)
-            ]
+            wanted = rulings.get(n, {}).get("files") or []
+            files = [f for f in wanted[:3] if isinstance(f, str) and f in code]
             if rulings.get(n, {}).get("ruling") == "unclear" and files:
                 parts = [
                     f"=== {f}\n{_numbered((repo / f).read_text(errors='replace'))[:MAX_FILE]}" for f in files
