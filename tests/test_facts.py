@@ -187,13 +187,13 @@ class DocumentTests(RepoCase):
     def test_only_tracked_code_that_is_not_excluded_is_ever_sent(self):
         canary = "CANARY_VALUE"
         (self.repo / "private").mkdir()
-        for name in ("old.env", "private/keys.ts", "notes.md", ".env.shared"):
+        for name in ("old.env", "prod.env", "private/keys.ts", "notes.md", ".env.shared"):
             (self.repo / name).write_text(f"ROUNDS = '{canary}'\n")
-        self.git("add", "private/keys.ts", "notes.md", ".env.shared")
+        self.git("add", "prod.env", "private/keys.ts", "notes.md", ".env.shared")
         self.git("commit", "-q", "-m", "x")
         (self.repo / ".env").write_text(f"ROUNDS={canary}\n")
         self.git("config", "remote.origin.url", canary)
-        wanted = [".env", ".git/config", "old.env", "private/keys.ts", "notes.md", ".env.shared"]
+        wanted = [".env", ".git/config", "prod.env", "private/keys.ts", "notes.md", ".env.shared"]
         sent = []
 
         def call(_model, _system, content, _parse, _timeout, _effort):

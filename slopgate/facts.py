@@ -32,8 +32,9 @@ MAX_CLAIMS = 60
 CLAIMS_PER_CALL = 6
 MAX_EVIDENCE = 16_000
 MAX_FILE = 60_000
-# Other documents repeat a claim, and drawings and lock files settle none.
-NOT_CODE = {".md", ".mdx", ".rst", ".svg", ".lock"}
+# A document repeats a claim and never settles one.
+PROSE = {".md", ".mdx", ".rst"}
+NOT_CODE = PROSE | {".svg", ".lock", ".env"}
 TIMEOUT_S = 900
 
 SYSTEM = (
@@ -109,7 +110,7 @@ def find_quote(lines: list[str], line: object, quote: object) -> int | None:
 def find_evidence(repo: Path, cited: object) -> str | None:
     """`cited` as path:line when that line exists in the repository, else None. A document is not evidence."""
     m = re.match(r"`?([^\s:`]+):(\d+)", cited) if isinstance(cited, str) else None
-    if not m or PurePosixPath(m[1]).suffix.lower() in (".md", ".mdx", ".rst") or not repo_file(repo, m[1]):
+    if not m or PurePosixPath(m[1]).suffix.lower() in PROSE or not repo_file(repo, m[1]):
         return None
     text = (repo / m[1]).read_text(encoding="utf-8", errors="replace")
     return f"{m[1]}:{m[2]}" if 1 <= int(m[2]) <= text.count("\n") + 1 else None
