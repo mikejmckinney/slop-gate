@@ -567,13 +567,28 @@ PR's diff, without drawings, JSON, CSV and lock files.
 - **It never blocks.** `judge.docs_models` sets the models, by default
   `anthropic/claude-opus-5.6` alone.
 
-It was tried on five changes to a game with a 4,000-line readme. Opus 5.6
-listed 11 false statements and `google/gemini-4-argon` seven of the same 11.
-Each was then looked up by hand, and all were false; neither model said
-anything about a change to tests only. `google/gemini-4-neon` returned nothing
-readable on two of three. That is one repository and one run, so expect misses.
-Cost follows the document's length: about 45 cents a push with that readme
-(235,000 characters).
+This is what it wrote when three limits in this repository's code were lowered
+and this readme was left alone (all four are right, 8 cents):
+
+| Line | The document says | The code | Where |
+|---|---|---|---|
+| 488 | 5 sets a run (`judge.max_sets`) | By default at most 3 sets are sent per run (DEFAULT_MAX_SETS = 3). | `slopgate/judge.py:254` |
+| 499 | At most 20 images per run by default | The default cap is 12 images per run (DEFAULT_MAX_IMAGES = 12). | `slopgate/judge.py:491` |
+| 502 | most 20 images and 60 sheet cells to two models | With the defaults a run is capped at 12 images, not 20, alongside the sheet cells. | `slopgate/judge.py:491` |
+| 539 | At most 10 audio files per run | The default cap is 6 audio files per run (DEFAULT_MAX_AUDIO = 6). | `slopgate/listen.py:92` |
+
+It was also tried on five past changes to a private repository with a
+4,000-line readme. Opus 5.6 listed 11 false statements and
+`google/gemini-4-argon` seven of the same 11. Each was looked up by hand, and
+all were false. `google/gemini-4-neon` returned nothing readable on two of
+three. That is one run, so expect misses. Cost follows the document's length:
+about 45 cents a push with that readme (235,000 characters).
+
+The whole-document run is slower, dearer and less sure. On the same readme with
+Argon it took about nine minutes and $5.35. Of 60 statements 45 matched the
+code, 11 were not settled, and four were called false. Three of those were. The
+fourth was right, and the line that proved it was not in what the model was
+shown.
 
 ## Settings to pair with it
 
