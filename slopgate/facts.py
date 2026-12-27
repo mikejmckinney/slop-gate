@@ -34,7 +34,7 @@ MAX_EVIDENCE = 16_000
 MAX_FILE = 60_000
 # A document repeats a claim and never settles one.
 PROSE = {".md", ".mdx", ".rst"}
-NOT_CODE = PROSE | {".svg", ".lock", ".env"}
+NOT_CODE = PROSE | {".svg", ".lock"}
 TIMEOUT_S = 900
 
 SYSTEM = (
@@ -154,6 +154,12 @@ def docs_in(repo: Path, globs: list[str]) -> list[str]:
     return [p for p in _tracked(repo) if any(PurePosixPath(p).full_match(g) for g in globs)]
 
 
+def _env_file(name: str) -> bool:
+    """.env, .envrc, .ENV.local, prod.env and prod.env.local, but not env.ts."""
+    name = name.lower()
+    return name.startswith(".env") or "env" in name.split(".")[1:]
+
+
 def code_in(repo: Path, excluded: Callable[[str], bool]) -> set[str]:
     """The files a whole-document check may send to the model: tracked, not excluded, and not prose or data.
 
@@ -166,7 +172,7 @@ def code_in(repo: Path, excluded: Callable[[str], bool]) -> set[str]:
         if not excluded(p)
         and PurePosixPath(p).suffix.lower() not in NOT_CODE
         and PurePosixPath(p).name != "package-lock.json"
-        and not PurePosixPath(p).name.startswith(".env")
+        and not _env_file(PurePosixPath(p).name)
     }
 
 

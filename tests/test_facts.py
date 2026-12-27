@@ -187,22 +187,23 @@ class DocumentTests(RepoCase):
     def test_only_tracked_code_that_is_not_excluded_is_ever_sent(self):
         canary = "CANARY_VALUE"
         (self.repo / "private").mkdir()
-        for name in ("old.env", "prod.env", "private/keys.ts", "notes.md", ".env.shared"):
+        env_files = [".env.shared", ".ENV.local", "prod.env", "prod.env.local", "PROD.Env"]
+        for name in ("old.env", "private/keys.ts", "notes.md", *env_files):
             (self.repo / name).write_text(f"ROUNDS = '{canary}'\n")
-        self.git("add", "prod.env", "private/keys.ts", "notes.md", ".env.shared")
+        self.git("add", "private/keys.ts", "notes.md", *env_files)
         self.git("commit", "-q", "-m", "x")
         (self.repo / ".env").write_text(f"ROUNDS={canary}\n")
         self.git("config", "remote.origin.url", canary)
-        wanted = [".env", ".git/config", "prod.env", "private/keys.ts", "notes.md", ".env.shared"]
+        wanted = [".env", ".git/config", "old.env", "private/keys.ts", "notes.md", *env_files]
         sent = []
 
         def call(_model, _system, content, _parse, _timeout, _effort):
             sent.append(content[0]["text"])
             if len(sent) == 1:
                 claim = {"line": 3, "quote": "three rounds", "patterns": ["ROUNDS", canary]}
-                return reply(claim, claim)
-            asks = [wanted[:3], wanted[3:]]
-            return reply(*({"statement": n, "ruling": "unclear", "files": asks[n]} for n in (0, 1)))
+                return reply(*[claim] * 4)
+            asks = [wanted[n : n + 3] for n in range(0, len(wanted), 3)]
+            return reply(*({"statement": n, "ruling": "unclear", "files": f} for n, f in enumerate(asks)))
 
         excluded = lambda p: p.startswith("private/")  # noqa: E731
         r = facts.document_review(self.repo, "readme.md", "a/one", excluded, call=call)
@@ -210,7 +211,13 @@ class DocumentTests(RepoCase):
         self.assertIn("export const ROUNDS", sent[1])
         self.assertNotIn(f"'{canary}'", "".join(sent))
         self.assertNotIn(f"={canary}", "".join(sent))
-        self.assertEqual(r["unclear"], [3, 3])
+        self.assertEqual(r["unclear"], [3] * 4)
+
+    def test_code_with_env_in_its_name_is_still_code(self):
+        for name in ("env.ts", "environment.py", "next-env.d.ts"):
+            (self.repo / name).write_text("x\n")
+        self.git("add", "-A")
+        self.assertLessEqual({"env.ts", "environment.py", "next-env.d.ts"}, facts.code_in(self.repo, NONE))
 
     def test_a_false_ruling_with_no_line_of_code_is_unclear(self):
         replies = [
