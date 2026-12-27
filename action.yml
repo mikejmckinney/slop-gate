@@ -133,7 +133,7 @@ runs:
         # The strip step leaves the current description here; otherwise use the event's.
         [ -f "$RUNNER_TEMP/pr-body.md" ] || printf '%s' "$PR_BODY" > "$RUNNER_TEMP/pr-body.md"
         set +e
-        PYTHONPATH="$SLOPGATE_DIR" python -m slopgate check \
+        PYTHONPATH="$SLOPGATE_DIR" python -P -m slopgate check \
           --repo . --base "$BASE_SHA" --head "$HEAD_SHA" \
           --pr-title "$PR_TITLE" --pr-body-file "$RUNNER_TEMP/pr-body.md" \
           --report-md "$RUNNER_TEMP/slop-gate.md" --report-json "$RUNNER_TEMP/slop-gate.json" \

@@ -63,7 +63,7 @@ runs:
         ONLY: ${{ inputs.only }}
       run: |
         set +e
-        PYTHONPATH="$SLOPGATE_DIR" python -m slopgate check --repo . --all ${ONLY:+--only "$ONLY"} \
+        PYTHONPATH="$SLOPGATE_DIR" python -P -m slopgate check --repo . --all ${ONLY:+--only "$ONLY"} \
           --report-md "$RUNNER_TEMP/slop-audit.md" --report-json "$RUNNER_TEMP/slop-audit.json" >/dev/null
         echo "code=$?" >> "$GITHUB_OUTPUT"
         if [ -f "$RUNNER_TEMP/slop-audit.md" ]; then
