@@ -43,7 +43,7 @@ runs:
       env:
         GH_TOKEN: ${{ github.token }}
         REPO: ${{ github.repository }}
-      run: PYTHONPATH="$SLOPGATE_DIR" python3 -m slopgate.footers strip --repo "$REPO" --event
+      run: PYTHONPATH="$SLOPGATE_DIR" python3 -P -m slopgate.footers strip --repo "$REPO" --event
 
     - name: Backfill
       if: github.event_name == 'workflow_dispatch'
@@ -55,5 +55,5 @@ runs:
       run: |
         args=(--repo "$REPO" --summary-md "$RUNNER_TEMP/footer-backfill.md")
         if [ "$APPLY" = "true" ]; then args+=(--apply); fi
-        PYTHONPATH="$SLOPGATE_DIR" python3 -m slopgate.footers backfill "${args[@]}"
+        PYTHONPATH="$SLOPGATE_DIR" python3 -P -m slopgate.footers backfill "${args[@]}"
         cat "$RUNNER_TEMP/footer-backfill.md" >> "$GITHUB_STEP_SUMMARY"

@@ -16,7 +16,7 @@ step() { echo "::group::$1"; }
 end() { echo "::endgroup::"; }
 
 step "Python packages"
-timeout 300 python -m pip install --disable-pip-version-check --progress-bar off -r "$here/requirements.txt"
+timeout 300 python -P -m pip install --disable-pip-version-check --progress-bar off -r "$here/requirements.txt"
 end
 
 step "Vale ${VALE_VERSION}"

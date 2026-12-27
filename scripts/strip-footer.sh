@@ -8,5 +8,5 @@
 set -euo pipefail
 
 here="$(cd "$(dirname "$0")/.." && pwd)"
-PYTHONPATH="$here" python -m slopgate.footers strip \
+PYTHONPATH="$here" python -P -m slopgate.footers strip \
 	--repo "$REPO" --api-path "pulls/$PR_NUMBER" --body-out "$1"
