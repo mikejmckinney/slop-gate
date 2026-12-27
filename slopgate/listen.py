@@ -30,6 +30,7 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path, PurePosixPath
 
+from .judge import DEFAULT_EFFORT, MAX_TOKENS
 from .paths import repo_file
 
 API = "https://openrouter.ai/api/v1/chat/completions"
@@ -111,12 +112,15 @@ def _encode(path: Path, fmt: str) -> bytes:
 
 
 def _call(
-    model: str, text: str, audio: bytes, fmt: str, timeout: int = 300
+    model: str, text: str, audio: bytes, fmt: str, timeout: int = 300, effort: str | None = None
 ) -> tuple[str, float | None, float]:
+    """One chat call. `effort` is how hard the model thinks; None leaves it to the model."""
     body = {
         "model": model,
         "temperature": 0,
-        "max_tokens": 3000,
+        # Reasoning counts against max_tokens, so a call that asks for it gets the vision review's room.
+        "max_tokens": MAX_TOKENS if effort else 3000,
+        **({"reasoning": {"effort": effort}} if effort else {}),
         "messages": [
             {
                 "role": "user",
@@ -175,9 +179,9 @@ def parse(text: str) -> list[dict]:
     return out
 
 
-def review(model: str, path: Path, brief: str) -> dict:
+def review(model: str, path: Path, brief: str, effort: str = DEFAULT_EFFORT) -> dict:
     audio = _encode(path, "mp3")
-    text, cost, seconds = _call(model, prompt(brief), audio, "mp3")
+    text, cost, seconds = _call(model, prompt(brief), audio, "mp3", effort=effort)
     result = {"seconds": round(seconds, 1), "cost": cost, "raw": text, "error": None, "findings": []}
     try:
         result["findings"] = parse(text)
@@ -337,11 +341,21 @@ def check_words(expected: str, heard: str, truncated: bool) -> dict:
     return {"changes": word_diff(expected, heard)}
 
 
-def run(repo: Path, items: list[tuple[str, str]], models: list[str], transcribe_model: str) -> list[dict]:
+def run(
+    repo: Path,
+    items: list[tuple[str, str]],
+    models: list[str],
+    transcribe_model: str,
+    effort: str = DEFAULT_EFFORT,
+) -> list[dict]:
     """Review each (path, brief) with every model, and check its words when a sidecar has them."""
     out = []
     with ThreadPoolExecutor(max_workers=8) as pool:
-        jobs = {(rel, m): pool.submit(review, m, repo / rel, brief) for rel, brief in items for m in models}
+        jobs = {
+            (rel, m): pool.submit(review, m, repo / rel, brief, effort)
+            for rel, brief in items
+            for m in models
+        }
         texts = {}
         lengths = {rel: duration(repo / rel) for rel, _ in items}
         long = {rel for rel, n in lengths.items() if (n or 0) > MAX_SECONDS}

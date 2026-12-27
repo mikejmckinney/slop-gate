@@ -1,6 +1,8 @@
 """Listening review: reply parsing, the transcript diff, sidecars and the report. No network."""
 
+import io
 import json
+import os
 import shutil
 import tempfile
 import unittest
@@ -132,8 +134,9 @@ class RunTests(unittest.TestCase):
             "confidence": "high",
         }
 
-        def fake_review(model, path, brief):
+        def fake_review(model, path, brief, effort):
             self.assertIn("one voice", brief)
+            self.assertEqual(effort, "high")
             found = [finding] if model == "a/one" else []
             return {"findings": found, "error": None, "cost": 0.01}
 
@@ -151,6 +154,26 @@ class RunTests(unittest.TestCase):
         self.assertIn("high, model listening (one)", text)
         self.assertIn("expected “1250”, heard “12050”", text)
         self.assertIn("not a human listening check", text)
+
+    def test_review_sends_the_effort_and_a_transcript_does_not(self):
+        sent = []
+
+        def urlopen(req, timeout):
+            sent.append(json.loads(req.data))
+            return io.BytesIO(
+                json.dumps({"choices": [{"message": {"content": '{"findings": []}'}}]}).encode()
+            )
+
+        with (
+            mock.patch.dict(os.environ, {"OPENROUTER_API_KEY": "x"}),
+            mock.patch("urllib.request.urlopen", urlopen),
+            mock.patch.object(listen, "_encode", lambda path, fmt: b"audio"),
+        ):
+            listen.review("a/one", self.repo, "")
+            listen.review("a/one", self.repo, "", effort="low")
+            listen.transcribe("t/x", self.repo)
+        self.assertEqual([b.get("reasoning") for b in sent], [{"effort": "high"}, {"effort": "low"}, None])
+        self.assertEqual([b["max_tokens"] for b in sent], [16000, 16000, 3000])
 
     def test_overlapping_findings_from_both_models_merge(self):
         rows = [
@@ -191,7 +214,7 @@ class RunTests(unittest.TestCase):
         self.assertIn("high, model listening (both models)", text)
 
     def test_one_model_failing_is_reported_not_fatal(self):
-        def flaky(model, path, brief):
+        def flaky(model, path, brief, effort):
             if model == "b/two":
                 raise RuntimeError("HTTP 500")
             return {"findings": [], "error": None, "cost": 0.0}
@@ -208,7 +231,9 @@ class RunTests(unittest.TestCase):
             raise AssertionError("a truncated file must not be transcribed for the diff")
 
         with (
-            mock.patch.object(listen, "review", lambda m, p, b: {"findings": [], "error": None, "cost": 0}),
+            mock.patch.object(
+                listen, "review", lambda m, p, b, e: {"findings": [], "error": None, "cost": 0}
+            ),
             mock.patch.object(listen, "transcribe", no_transcribe),
             mock.patch.object(listen, "duration", lambda p: listen.MAX_SECONDS + 60),
         ):
@@ -231,7 +256,7 @@ class RunTests(unittest.TestCase):
         real = {**ghost, "start_s": 170, "end_s": 190}
         with (
             mock.patch.object(
-                listen, "review", lambda m, p, b: {"findings": [ghost, real], "error": None, "cost": 0}
+                listen, "review", lambda m, p, b, e: {"findings": [ghost, real], "error": None, "cost": 0}
             ),
             mock.patch.object(listen, "transcribe", lambda m, p: (SCRIPT, 0.0)),
             mock.patch.object(listen, "duration", lambda p: 176.3),

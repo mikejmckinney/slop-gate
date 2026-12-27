@@ -513,7 +513,9 @@ metallic shimmer, pitch wobble, reverb wash, voice drift, repetition without
 purpose, disconnected sections and the rest. In the
 [bakeoff](bakeoff/listen/README.md) the pair placed all six planted defects
 and made no medium or high finding on the clean clips, at about $0.014 per
-30-second clip.
+30-second clip. That was at each model's default effort. The review now asks
+for `judge.reasoning_effort`, `high` by default, which has not been through the
+bakeoff.
 
 - **Each finding says how it was found.** The report lists time range,
   pattern, what the model heard, its confidence with "model listening" as the
