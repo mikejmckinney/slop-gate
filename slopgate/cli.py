@@ -140,7 +140,7 @@ def run_judge(args: argparse.Namespace) -> int:
         audio_models = cfg.judge.get("audio_models", listen.DEFAULT_MODELS)
         max_audio = cfg.judge.get("max_audio", listen.DEFAULT_MAX_AUDIO)
         transcriber = cfg.judge.get("transcribe_model", listen.DEFAULT_TRANSCRIBE_MODEL)
-        results = listen.run(repo, audio[:max_audio], audio_models, transcriber)
+        results = listen.run(repo, audio[:max_audio], audio_models, transcriber, effort)
         if not parts:
             parts.append(judge.MARKER + "\n")
         parts.append(listen.report(results, audio_models, max(0, len(audio) - max_audio)))

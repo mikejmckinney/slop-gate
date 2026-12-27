@@ -1,5 +1,5 @@
-# Removes tool attribution footers from comments and issue bodies as they're
-# posted or edited, and from everything already in the repo on demand. PR
+# Removes tool attribution footers from comments, PR reviews and issue bodies as
+# they're posted or edited, and from everything already in the repo on demand. PR
 # descriptions on open PRs are handled by the gate's `strip-attribution-footer`
 # input.
 #
@@ -14,15 +14,15 @@
 #     with:
 #       apply: ${{ inputs.apply || false }}
 name: slop-footer
-description: Remove tool attribution footers from issue bodies, comments and PR descriptions.
+description: Remove tool attribution footers from issue bodies, comments, PR reviews and PR descriptions.
 author: mikejmckinney
 
 inputs:
   apply:
     description: >-
       Backfill only (workflow_dispatch). false counts what would change;
-      true edits every PR description, issue body and comment that has a
-      footer.
+      true edits every PR description, issue body, comment and PR review that
+      has a footer.
     required: false
     default: "false"
 
@@ -43,7 +43,7 @@ runs:
       env:
         GH_TOKEN: ${{ github.token }}
         REPO: ${{ github.repository }}
-      run: PYTHONPATH="$SLOPGATE_DIR" python3 -m slopgate.footers strip --repo "$REPO" --event
+      run: PYTHONPATH="$SLOPGATE_DIR" python3 -P -m slopgate.footers strip --repo "$REPO" --event
 
     - name: Backfill
       if: github.event_name == 'workflow_dispatch'
@@ -55,5 +55,5 @@ runs:
       run: |
         args=(--repo "$REPO" --summary-md "$RUNNER_TEMP/footer-backfill.md")
         if [ "$APPLY" = "true" ]; then args+=(--apply); fi
-        PYTHONPATH="$SLOPGATE_DIR" python3 -m slopgate.footers backfill "${args[@]}"
+        PYTHONPATH="$SLOPGATE_DIR" python3 -P -m slopgate.footers backfill "${args[@]}"
         cat "$RUNNER_TEMP/footer-backfill.md" >> "$GITHUB_STEP_SUMMARY"

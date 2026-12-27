@@ -1,6 +1,6 @@
 # Copy to .github/workflows/slop-footer.yml in a consumer repo. It removes tool
-# attribution footers from comments and issue bodies as they're posted or
-# edited. Run it from the Actions tab ("Run workflow") to clean up everything
+# attribution footers from comments, PR reviews and issue bodies as they're
+# posted or edited. Run it from the Actions tab ("Run workflow") to clean up everything
 # already in the repo: leave "apply" off first to see the counts.
 name: slop-footer
 
@@ -9,12 +9,14 @@ on:
     types: [created, edited]
   pull_request_review_comment:
     types: [created, edited]
+  pull_request_review:
+    types: [submitted, edited]
   issues:
     types: [opened, edited]
   workflow_dispatch:
     inputs:
       apply:
-        description: "Edit every PR description, issue body and comment with a footer (off: count only)"
+        description: "Edit every PR description, issue body, comment and PR review with a footer (off: count only)"
         type: boolean
         default: false
 

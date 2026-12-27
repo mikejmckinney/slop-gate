@@ -1,6 +1,10 @@
 """The composite actions: scripts they call exist, third-party actions are pinned, inputs are documented."""
 
+import os
 import re
+import subprocess
+import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -17,7 +21,7 @@ ACTIONS = {
     "judge/action.yml": ROOT / "judge" / "action.yml",
 }
 SCRIPT_PATH = re.compile(r"""\$\{?SLOPGATE_DIR\}?/([^"'\s;)]+)""")
-MODULE = re.compile(r"python3? -m (slopgate(?:\.\w+)?)")
+MODULE = re.compile(r"python3? -P -m (slopgate(?:\.\w+)?)")
 PINNED = re.compile(r"^[\w.-]+/[\w./-]+@[0-9a-f]{40}$")
 INPUT_REF = re.compile(r"inputs\.([\w-]+)")
 # A composite input is always a string, so `if: inputs.x` is true for "false".
@@ -36,6 +40,45 @@ class ActionsTest(unittest.TestCase):
     def test_every_action_yml_is_listed(self):
         found = {str(p.relative_to(ROOT)) for p in [ROOT / "action.yml", *ROOT.glob("*/action.yml")]}
         self.assertEqual(found, set(ACTIONS))
+
+    def test_python_never_imports_from_the_checkout(self):
+        files = [*ACTIONS.values(), *(ROOT / "scripts").glob("*.sh")]
+        starts = [
+            (path.name, line.strip())
+            for path in files
+            for line in path.read_text().splitlines()
+            if re.search(r"\bpython3?\s+-", line) and not line.lstrip().startswith("#")
+        ]
+        self.assertGreaterEqual(len(starts), 7)
+        for name, line in starts:
+            self.assertRegex(line, r"\bpython3? -P -m ", name)
+
+    def test_a_package_in_the_checkout_is_not_run(self):
+        # What `-P` is for, tried: a PR with its own `slopgate` and `pip`.
+        with tempfile.TemporaryDirectory() as checkout:
+            for package in ("slopgate", "pip"):
+                folder = Path(checkout) / package
+                folder.mkdir()
+                (folder / "__init__.py").write_text("")
+                (folder / "__main__.py").write_text("print('from the pull request')")
+            env = {**os.environ, "PYTHONPATH": str(ROOT)}
+            env.pop("PYTHONSAFEPATH", None)
+
+            def run(*args):
+                done = subprocess.run(
+                    [sys.executable, *args],
+                    cwd=checkout,
+                    env=env,
+                    capture_output=True,
+                    text=True,
+                    check=False,
+                )
+                return done.stdout + done.stderr
+
+            self.assertIn("from the pull request", run("-m", "slopgate", "--help"))
+            self.assertNotIn("from the pull request", run("-P", "-m", "slopgate", "--help"))
+            self.assertIn("usage", run("-P", "-m", "slopgate", "--help"))
+            self.assertNotIn("from the pull request", run("-P", "-m", "pip", "--version"))
 
     def test_composite(self):
         for name, path in ACTIONS.items():

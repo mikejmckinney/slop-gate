@@ -6,6 +6,28 @@ They are the reason `slop-judge` cuts a sheet into cells
 ([`split_sheet`](../../../slopgate/judge.py)) and the source of the current
 default models.
 
+## How the sheets were drawn
+
+The four sheets in [`sources/`](sources) come from one prompt, rebuilt by
+[`draw.py`](draw.py): 30 subjects in a 6 by 5 grid, black rubber-stamp ink on
+white, no text, no border ring. Each was drawn by
+`openai/gpt-image-2.6-sunburst` through OpenRouter at 5:4, quality "high"
+(1536 x 1232 pixels, about $0.057 and 40 seconds a sheet), on 2026-11-21 UTC.
+
+- **Names:** `b3` is the third stamp bakeoff. **firm** is the version of the
+  prompt that says the sheet is plain white paper at its start and again at
+  its end; the 30-stamp sheet drawn about half an hour earlier without those
+  sentences came back on a dark background. **a** and **b** are two draws of the same prompt.
+  `regions30-a` and `-b` are the same prompt with the regions.
+- **Subjects:** [`subjects-landmarks.json`](subjects-landmarks.json) (ten
+  cities, then twenty well-known ones) and
+  [`subjects-regions.json`](subjects-regions.json). Claude named each landmark
+  or scene in the prompt. In the first bakeoff the image model chose its own
+  and drew the wrong ones for Bend, Eugene, Medellín and Portland. Four of
+  the ten cities were checked against a source, and two buildings (Tacoma's
+  Museum of Glass, from SAH Archipedia; Eugene's Hayward Field tower, from
+  uoregon.edu) are described from it. The other subjects were not checked.
+
 ## What the tests found
 
 - **A whole sheet hides defects the same model finds one stamp at a time.** On

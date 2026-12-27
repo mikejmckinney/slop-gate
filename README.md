@@ -513,7 +513,9 @@ metallic shimmer, pitch wobble, reverb wash, voice drift, repetition without
 purpose, disconnected sections and the rest. In the
 [bakeoff](bakeoff/listen/README.md) the pair placed all six planted defects
 and made no medium or high finding on the clean clips, at about $0.014 per
-30-second clip.
+30-second clip. That was at each model's default effort. The review now asks
+for `judge.reasoning_effort`, `high` by default, which has not been through the
+bakeoff.
 
 - **Each finding says how it was found.** The report lists time range,
   pattern, what the model heard, its confidence with "model listening" as the
@@ -549,26 +551,30 @@ and made no medium or high finding on the clean clips, at about $0.014 per
   [reference](https://code.claude.com/docs/en/settings-reference#attribution-sessionurl)).
   A cloud session that clones several repositories reads only the plugin
   keys from each repo's settings file, so add a line to the repo's
-  `CLAUDE.md` as well ([this repo's](CLAUDE.md)). Some Claude Code versions
+  `CLAUDE.md` as well (this repo's imports [`AGENTS.md`](AGENTS.md), which
+  has it). Some Claude Code versions
   have ignored the setting, so the PR check stays as the backstop.
 - **Footers you can't turn off.** Some agent tooling adds a footer to
   everything it writes through GitHub (PR descriptions, issue bodies,
-  comments) and puts it back on every edit. No repo setting stops it.
+  comments, reviews) and puts it back on every edit. No repo setting stops it.
   - *PR descriptions:* pass `strip-attribution-footer: true` to the gate
     action and it deletes footer lines (and the rule above them) before
     the check reads the description. Fork PRs are skipped, since their token
     can't edit the PR, and so are descriptions by authors without write
     access (earlier versions stripped those too).
-  - *Comments and issue bodies:* copy
+  - *Comments, reviews and issue bodies:* copy
     [`examples/.github/workflows/slop-footer.yml`](examples/.github/workflows/slop-footer.yml).
-    It strips the footer from issue and PR comments, review comments and
-    issue bodies within a few seconds of each post or edit. The job installs
-    nothing, so a run takes seconds.
+    It strips the footer from issue and PR comments, review comments, the
+    text of PR reviews and issue bodies within a few seconds of each post or
+    edit. Reviews and review comments on a fork PR are skipped, because the
+    workflow token is read-only there; a backfill run picks them up. The job
+    installs nothing, so a run takes seconds.
   - *What's already there:* run the same workflow from the Actions tab. With
     `apply` off it counts, per kind, what it would change and lists every
     line it would remove, with a link to its item; with `apply` on it edits
-    every PR description (open or closed), issue body and comment that has
-    a footer. `python -m slopgate.footers backfill --repo owner/name`
+    every PR description (open or closed), issue body, comment and PR review
+    that has a footer. Reviews have no repo-wide listing, so the backfill
+    lists them PR by PR, one API call per PR. `python -m slopgate.footers backfill --repo owner/name`
     does the same locally through `gh`.
 
   In every case only a line that holds nothing but the footer is removed (a
@@ -582,7 +588,7 @@ and made no medium or high finding on the clean clips, at about $0.014 per
   description triggers a gate run is untested, so such a footer may stay until
   the next backfill.
 - **Rules for agent sessions.** Copy the "Copying files between repositories"
-  section of [this repo's `CLAUDE.md`](CLAUDE.md) into yours.
+  section of [this repo's `AGENTS.md`](AGENTS.md) into yours.
 - **Review.** Require one approving review from an account other than the
   PR author, dismiss stale approvals on new pushes, and require the
   `slop-gate` check.

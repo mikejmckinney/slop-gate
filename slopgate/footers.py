@@ -1,4 +1,4 @@
-"""Remove tool attribution footers from PR descriptions, issue bodies and comments.
+"""Remove tool attribution footers from PR descriptions, issue bodies, comments and reviews.
 
 Some agent tooling appends a footer to everything it writes through GitHub and
 puts it back on every edit. These helpers strip it with the workflow's token,
@@ -13,6 +13,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import subprocess
 import sys
 from collections import Counter
@@ -25,13 +26,18 @@ from .prtext import footer_lines, strip_footers
 TRUSTED = frozenset({"OWNER", "MEMBER", "COLLABORATOR"})
 REPORT_MARKERS = ("<!-- slop-gate-report -->", "<!-- slop-judge-report -->")
 
-# Backfill sources: (label, list endpoint, path for one item).
+# Backfill sources: (label, list endpoint, path for one item). Reviews have no
+# repo-wide listing, so theirs is per PR: {number} is each PR from the first row.
 SOURCES = [
     ("PR description", "pulls?state=all&per_page=100", "pulls/{number}"),
     ("issue body", "issues?state=all&per_page=100", "issues/{number}"),
     ("issue or PR comment", "issues/comments?per_page=100", "issues/comments/{id}"),
     ("review comment", "pulls/comments?per_page=100", "pulls/comments/{id}"),
+    ("PR review", "pulls/{number}/reviews?per_page=100", "pulls/{number}/reviews/{id}"),
 ]
+
+# GitHub updates a review's text with PUT; everything else here takes PATCH.
+REVIEW_PATH = re.compile(r"pulls/\d+/reviews/\d+")
 
 
 class GhClient:
@@ -56,8 +62,9 @@ class GhClient:
         return [item for page in pages for item in page]
 
     def set_body(self, path: str, body: str) -> None:
+        method = "PUT" if REVIEW_PATH.fullmatch(path) else "PATCH"
         self._api(
-            "--method", "PATCH", f"repos/{self.repo}/{path}", "--input", "-", stdin=json.dumps({"body": body})
+            "--method", method, f"repos/{self.repo}/{path}", "--input", "-", stdin=json.dumps({"body": body})
         )
 
 
@@ -145,14 +152,31 @@ def _short(line: str, limit: int = 100) -> str:
     return line if len(line) <= limit else line[: limit - 3] + "..."
 
 
+def _listed(client: GhClient, listing: str, pr_numbers: list[int]):
+    """(PR number, item) for each item a source lists."""
+    if "{number}" not in listing:
+        for item in client.list(listing):
+            yield item.get("number"), item
+        return
+    for number in pr_numbers:
+        for item in client.list(listing.format(number=number)):
+            yield number, item
+
+
 def backfill(client: GhClient, apply: bool) -> Backfill:
     out = Backfill()
+    pr_numbers: list[int] = []
     for label, listing, one in SOURCES:
-        for item in client.list(listing):
+        for number, item in _listed(client, listing, pr_numbers):
+            if label == "PR description":
+                pr_numbers.append(number)
             # The issues endpoint lists PRs too; their descriptions come from pulls.
             if label == "issue body" and "pull_request" in item:
                 continue
-            path = one.format(number=item.get("number"), id=item.get("id"))
+            # A pending review is a draft only its author can see or change.
+            if label == "PR review" and item.get("state") == "PENDING":
+                continue
+            path = one.format(number=number, id=item.get("id"))
             new, reason = decide(item)
             if new is not None and apply:
                 # Fetch again before editing so an edit made since the listing
@@ -170,11 +194,29 @@ def event_path(event_name: str, payload: dict) -> tuple[str, str] | None:
         return f"issues/comments/{payload['comment']['id']}", "issue or PR comment"
     if event_name == "pull_request_review_comment":
         return f"pulls/comments/{payload['comment']['id']}", "review comment"
+    if event_name == "pull_request_review":
+        number, review = payload["pull_request"]["number"], payload["review"]["id"]
+        return f"pulls/{number}/reviews/{review}", "PR review"
     if event_name == "issues":
         return f"issues/{payload['issue']['number']}", "issue body"
     if event_name == "pull_request":
         return f"pulls/{payload['pull_request']['number']}", "PR description"
     return None
+
+
+# Review and review-comment events on a fork PR run with a read-only token,
+# so an edit there would fail; issue_comment events run with the base repo's.
+READ_ONLY_ON_FORKS = frozenset({"pull_request_review", "pull_request_review_comment"})
+
+
+def from_fork(payload: dict) -> bool:
+    """Whether the event's PR comes from another repository (or a deleted one)."""
+    pr = payload.get("pull_request")
+    if not pr:
+        return False
+    head_repo = (pr.get("head") or {}).get("repo")
+    base_repo = ((pr.get("base") or {}).get("repo") or {}).get("full_name")
+    return head_repo is None or head_repo.get("full_name") != base_repo
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -183,7 +225,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--repo", required=True, help="owner/name")
     target = parser.add_mutually_exclusive_group()
     target.add_argument(
-        "--api-path", help="strip: pulls/N, issues/N, issues/comments/ID or pulls/comments/ID"
+        "--api-path",
+        help="strip: pulls/N, issues/N, issues/comments/ID, pulls/comments/ID or pulls/N/reviews/ID",
     )
     target.add_argument("--event", action="store_true", help="strip: the item the triggering event names")
     parser.add_argument("--body-out", help="strip: write the item's text, after any edit, to this file")
@@ -210,7 +253,14 @@ def _run(args: argparse.Namespace, client: GhClient) -> int:
     if args.event:
         with open(os.environ["GITHUB_EVENT_PATH"], encoding="utf-8") as fh:
             payload = json.load(fh)
-        target = event_path(os.environ["GITHUB_EVENT_NAME"], payload)
+        event_name = os.environ["GITHUB_EVENT_NAME"]
+        if event_name in READ_ONLY_ON_FORKS and from_fork(payload):
+            print(
+                f"::notice title=slop-gate::Skipped a {event_name} event on a fork PR: "
+                "the workflow token is read-only there, so nothing was edited."
+            )
+            return 0
+        target = event_path(event_name, payload)
         if target is None:
             print(f"Nothing to strip for a {os.environ['GITHUB_EVENT_NAME']} event.")
             return 0
