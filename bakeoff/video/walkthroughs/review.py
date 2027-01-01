@@ -1,7 +1,7 @@
 """Ask judges to find defects in recordings of real pull requests.
 
     set -a; . openrouter.env; set +a
-    python bakeoff/video/walkthroughs/run.py DIR --only p01b,p01a neon argon_s4 opus
+    python bakeoff/video/walkthroughs/review.py DIR --only p01b,p01a neon argon_s4 opus
 
 DIR holds items.json (clip ids, briefs, known defects), clips/ and replies/. It stays
 outside this repository: the recordings come from private ones. An approach is a judge,
