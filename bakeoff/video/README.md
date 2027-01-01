@@ -9,6 +9,8 @@ the job.
 
 **Round two, on real generated footage, is in [`geneva/`](geneva/README.md).** The numbers below are from drawn clips.
 
+**Round three, on recordings of real pull requests, is in [`walkthroughs/`](walkthroughs/README.md).**
+
 ## The approaches
 
 - **Native video (six models).** The MP4 as a `video_url` part: `google/gemini-4-argon`, `google/gemini-3.8-flash`,
