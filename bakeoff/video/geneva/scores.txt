@@ -1,23 +1,33 @@
 tolerance 0.5 s, minimum box IoU 0.1, one run per clip
+intervals are 99%, which is 95% shared across 5 approaches
 
-approach | discrimination (95%) | annotated flagged | unannotated flagged | ok/failed/missing
-native:google/gemini-4-argon | 0.233 (0.033 to 0.433) | 52/60 | 19/30 | 90/0/0
-native:meta/muse-spark-open | 0.0 (-0.217 to 0.217) | 26/60 | 13/30 | 90/0/0
-strip4:openai/gpt-6.1-terra | -0.05 (-0.217 to 0.1) | 7/60 | 5/30 | 90/0/0
-strip4:openai/gpt-6.1-sol | 0.117 (0.0 to 0.217) | 9/60 | 1/30 | 90/0/0
-strip4:anthropic/claude-opus-5.5 | 0.1 (-0.033 to 0.25) | 56/60 | 25/30 | 90/0/0
+approach | category+time+box | by chance | above chance (99%) | ok/failed/missing
+native:google/gemini-4-argon | 24/60 | 0.165 | 0.235 (0.077 to 0.397) | 90/0/0
+native:meta/muse-spark-open | 9/60 | 0.097 | 0.053 (-0.058 to 0.175) | 90/0/0
+strip4:openai/gpt-6.1-terra | 1/60 | 0.011 | 0.006 (-0.022 to 0.061) | 90/0/0
+strip4:openai/gpt-6.1-sol | 3/60 | 0.018 | 0.032 (-0.018 to 0.107) | 90/0/0
+strip4:anthropic/claude-opus-5.5 | 23/60 | 0.231 | 0.153 (0.0 to 0.307) | 90/0/0
 
-matches on annotated clips, real / shuffled baseline
+flag rates, which rank nothing: no clip here is known to be clean
+left out because their notes name a defect: g010, g041, g046
+approach | annotated flagged | unannotated flagged | discrimination (99%)
+native:google/gemini-4-argon | 52/60 | 16/27 | 0.274 (0.002 to 0.55)
+native:meta/muse-spark-open | 26/60 | 12/27 | -0.011 (-0.3 to 0.274)
+strip4:openai/gpt-6.1-terra | 7/60 | 4/27 | -0.031 (-0.25 to 0.163)
+strip4:openai/gpt-6.1-sol | 9/60 | 1/27 | 0.113 (-0.048 to 0.263)
+strip4:anthropic/claude-opus-5.5 | 56/60 | 22/27 | 0.119 (-0.067 to 0.341)
+
+matches on annotated clips, real / by chance
 approach | category | time | box | category+time+box | findings | malformed | $/clip | $/min
-native:google/gemini-4-argon | 33/60 / 0.513 | 49/60 / 0.76 | 40/60 / 0.341 | 24/60 / 0.169 | 123 | 0 | 0.0027 | 0.0505
-native:meta/muse-spark-open | 17/60 / 0.261 | 20/60 / 0.324 | 15/60 / 0.166 | 9/60 / 0.098 | 57 | 0 | 0.006 | 0.1125
-strip4:openai/gpt-6.1-terra | 4/60 / 0.065 | 7/60 / 0.116 | 3/60 / 0.019 | 1/60 / 0.009 | 13 | 0 | 0.0058 | 0.1081
-strip4:openai/gpt-6.1-sol | 4/60 / 0.079 | 9/60 / 0.136 | 5/60 / 0.037 | 3/60 / 0.019 | 11 | 0 | 0.0109 | 0.205
-strip4:anthropic/claude-opus-5.5 | 38/60 / 0.611 | 56/60 / 0.858 | 44/60 / 0.476 | 23/60 / 0.232 | 205 | 0 | 0.0308 | 0.5781
+native:google/gemini-4-argon | 33/60 / 0.511 | 49/60 / 0.757 | 40/60 / 0.339 | 24/60 / 0.165 | 123 | 0 | 0.0027 | 0.0505
+native:meta/muse-spark-open | 17/60 / 0.261 | 20/60 / 0.324 | 15/60 / 0.165 | 9/60 / 0.097 | 57 | 0 | 0.006 | 0.1125
+strip4:openai/gpt-6.1-terra | 4/60 / 0.065 | 7/60 / 0.116 | 3/60 / 0.019 | 1/60 / 0.011 | 13 | 0 | 0.0058 | 0.1081
+strip4:openai/gpt-6.1-sol | 4/60 / 0.081 | 9/60 / 0.136 | 5/60 / 0.037 | 3/60 / 0.018 | 11 | 0 | 0.0109 | 0.205
+strip4:anthropic/claude-opus-5.5 | 38/60 / 0.611 | 56/60 / 0.86 | 44/60 / 0.475 | 23/60 / 0.231 | 205 | 0 | 0.0308 | 0.5781
 
 by generator: annotated flagged, unannotated flagged, category+time+box
-native:google/gemini-4-argon | sora 17/20, 7/10, 7/20 | pika1 17/20, 7/10, 10/20 | vc2 18/20, 5/10, 7/20
-native:meta/muse-spark-open | sora 4/20, 4/10, 0/20 | pika1 11/20, 4/10, 5/20 | vc2 11/20, 5/10, 4/20
-strip4:openai/gpt-6.1-terra | sora 1/20, 1/10, 0/20 | pika1 4/20, 3/10, 1/20 | vc2 2/20, 1/10, 0/20
-strip4:openai/gpt-6.1-sol | sora 1/20, 0/10, 1/20 | pika1 2/20, 1/10, 0/20 | vc2 6/20, 0/10, 2/20
-strip4:anthropic/claude-opus-5.5 | sora 16/20, 7/10, 5/20 | pika1 20/20, 10/10, 9/20 | vc2 20/20, 8/10, 9/20
+native:google/gemini-4-argon | sora 17/20, 7/10, 7/20 | pika1 17/20, 4/7, 10/20 | vc2 18/20, 5/10, 7/20
+native:meta/muse-spark-open | sora 4/20, 4/10, 0/20 | pika1 11/20, 3/7, 5/20 | vc2 11/20, 5/10, 4/20
+strip4:openai/gpt-6.1-terra | sora 1/20, 1/10, 0/20 | pika1 4/20, 2/7, 1/20 | vc2 2/20, 1/10, 0/20
+strip4:openai/gpt-6.1-sol | sora 1/20, 0/10, 1/20 | pika1 2/20, 1/7, 0/20 | vc2 6/20, 0/10, 2/20
+strip4:anthropic/claude-opus-5.5 | sora 16/20, 7/10, 5/20 | pika1 20/20, 7/7, 9/20 | vc2 20/20, 8/10, 9/20

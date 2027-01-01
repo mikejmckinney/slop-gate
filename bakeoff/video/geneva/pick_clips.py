@@ -73,6 +73,13 @@ def artifacts(annotation: list[dict], width: float, height: float) -> list[dict]
     return out
 
 
+def noted_defects(notes: list[dict]) -> set[str]:
+    """The defect categories an annotator's written notes name. GeneVA keeps notes apart from the
+    boxes, and 1,440 videos have a note and no box. "Other" is left out: among the sampled clips it
+    holds "n/a" and "All good."."""
+    return {c for note in notes for c in note["categories"]} & set(CATEGORIES) - {"Other"}
+
+
 def load_labels(path: Path) -> tuple[dict[str, dict], dict[str, int]]:
     """Every usable video by ID, and counts of the rows left out. A changed file is an error."""
     raw = path.read_bytes()
@@ -100,6 +107,7 @@ def load_labels(path: Path) -> tuple[dict[str, dict], dict[str, int]]:
         try:
             annotation = json.loads(row["annotation"])
             found = artifacts(annotation, float(row["videoWidth"]), float(row["videoHeight"]))
+            noted = noted_defects(json.loads(row["labels"]))
         except (TypeError, KeyError, ValueError, ZeroDivisionError):
             counts["unparsable_annotation"] += 1
             continue
@@ -107,12 +115,20 @@ def load_labels(path: Path) -> tuple[dict[str, dict], dict[str, int]]:
             counts["semantic_only_videos"] += 1
             continue
         rating = str(row.get("videoRating"))
-        videos[vid] = {"generator": vid.split("/")[0], "artifacts": found, "rating": rating}
+        videos[vid] = {
+            "generator": vid.split("/")[0],
+            "artifacts": found,
+            "noted": sorted(noted),
+            "rating": rating,
+        }
     return videos, counts
 
 
 def candidates(videos: dict[str, dict]) -> dict[tuple[str, str], list[str]]:
-    """Every eligible video per stratum, in the fixed seeded order."""
+    """Every eligible video per stratum, in the fixed seeded order.
+
+    "Unannotated" here means no box. That let in clips whose notes name a defect. It stays as it
+    was so that selection.json can be redrawn, and score_geneva.py leaves those clips out."""
     rng = random.Random(SEED)
     out: dict[tuple[str, str], list[str]] = {}
     for gen in GENERATORS:
