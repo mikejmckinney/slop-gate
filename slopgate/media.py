@@ -30,6 +30,9 @@ from .video import (
 
 IMAGE_EXTS = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".bmp"}
 AUDIO_EXTS = {".wav", ".mp3", ".ogg", ".oga", ".opus", ".flac", ".m4a", ".aac"}
+# Only the containers AUDIO_EXTS names, and only from disk, for the reason given at
+# video.INPUT_GUARD: a text playlist renamed .wav is otherwise measured as the file it lists.
+AUDIO_INPUT_GUARD = ["-format_whitelist", "wav,mp3,ogg,flac,mov,aac", "-protocol_whitelist", "file"]
 PIL_FORMATS = {
     ".png": {"PNG"},
     ".jpg": {"JPEG", "MPO"},
@@ -259,6 +262,7 @@ def _probe(path: Path) -> dict:
             "ffprobe",
             "-v",
             "error",
+            *AUDIO_INPUT_GUARD,
             "-select_streams",
             "a:0",
             "-show_entries",
@@ -293,6 +297,7 @@ def _decode(path: Path, sr: int, ch: int) -> np.ndarray:
             "ffmpeg",
             "-v",
             "error",
+            *AUDIO_INPUT_GUARD,
             "-i",
             str(path),
             "-f",
@@ -327,9 +332,8 @@ def _ebur128(path: Path) -> tuple[float | None, float | None, float | None]:
     None means ffmpeg measured the file and printed -inf, as it does for the
     true peak of digital silence. Raises RuntimeError when the run fails or
     its summary is missing or unreadable."""
-    out = _run(
-        ["ffmpeg", "-nostats", "-v", "info", "-i", str(path), "-af", "ebur128=peak=true", "-f", "null", "-"]
-    )
+    read = ["ffmpeg", "-nostats", "-v", "info", *AUDIO_INPUT_GUARD, "-i", str(path)]
+    out = _run([*read, "-af", "ebur128=peak=true", "-f", "null", "-"])
     if out.returncode != 0:
         # The last line, because at -v info the first is ffmpeg's banner.
         lines = out.stderr.strip().splitlines()

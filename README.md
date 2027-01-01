@@ -365,6 +365,7 @@ effects, and cover the defects a measurement can find:
 
 | Rule | Finds | Doesn't find |
 |---|---|---|
+| `audio-unreadable` | An error: the file doesn't decode, has no audio stream, or isn't a WAV, MP3, Ogg, FLAC, MP4/M4A or AAC file inside, such as a text playlist renamed `.wav` | One of those formats under another's extension, such as an MP3 named `.wav` |
 | `dropout` | 20 ms or more of digital silence with sound on both sides | Quiet passages and deliberate stops at a lower level |
 | `cut-off-ending` | Sound that stops within 12 dB of the file's average level, a severed tail | Loops, once the manifest says `loop: true` |
 | `starts-mid-waveform` | A first sample above 5% of full scale, which clicks on playback | |
