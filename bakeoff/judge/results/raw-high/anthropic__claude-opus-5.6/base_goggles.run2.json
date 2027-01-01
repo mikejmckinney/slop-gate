@@ -1,0 +1,36 @@
+{
+ "seconds": 11.4,
+ "cost": 0.030512,
+ "raw": "{\"findings\": [{\"category\": \"mismatched-pair\", \"severity\": \"blocking\", \"where\": \"The two lens housings, left versus right\", \"evidence\": \"The right lens shows a deep, silvery inner cylinder wall behind the glass, while the left lens looks like a flat pane with no inner wall visible from the same viewpoint, so the two eyepieces do not match as the spec requires.\"}, {\"category\": \"construction\", \"severity\": \"advisory\", \"where\": \"Thin brass rod across the top of the bridge\", \"evidence\": \"The rod runs from the top of the left rim to the top of the right rim and ends in small tabs resting on the rims, with no clear screw, hinge, or adjuster to secure it or give it a function.\"}, {\"category\": \"construction\", \"severity\": \"advisory\", \"where\": \"Outer edge of the right eyepiece\", \"evidence\": \"The left side has a metal loop and bracket holding the strap, but the right side shows only a small dark knob with no visible bracket or strap attachment.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"Shadows on the table in front and to the right of the goggles\", \"evidence\": \"The shadows are dark and crisp-edged with bright sun patches, which reads as hard direct sunlight rather than the soft window light the spec asks for.\"}], \"verdict\": \"fail\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "mismatched-pair",
+   "severity": "blocking",
+   "where": "The two lens housings, left versus right",
+   "evidence": "The right lens shows a deep, silvery inner cylinder wall behind the glass, while the left lens looks like a flat pane with no inner wall visible from the same viewpoint, so the two eyepieces do not match as the spec requires."
+  },
+  {
+   "category": "construction",
+   "severity": "advisory",
+   "where": "Thin brass rod across the top of the bridge",
+   "evidence": "The rod runs from the top of the left rim to the top of the right rim and ends in small tabs resting on the rims, with no clear screw, hinge, or adjuster to secure it or give it a function."
+  },
+  {
+   "category": "construction",
+   "severity": "advisory",
+   "where": "Outer edge of the right eyepiece",
+   "evidence": "The left side has a metal loop and bracket holding the strap, but the right side shows only a small dark knob with no visible bracket or strap attachment."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "Shadows on the table in front and to the right of the goggles",
+   "evidence": "The shadows are dark and crisp-edged with bright sun patches, which reads as hard direct sunlight rather than the soft window light the spec asks for."
+  }
+ ],
+ "verdict": "fail",
+ "model": "anthropic/claude-opus-5.6",
+ "image": "base_goggles",
+ "run": 2
+}

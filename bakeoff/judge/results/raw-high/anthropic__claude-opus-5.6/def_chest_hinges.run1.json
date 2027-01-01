@@ -1,0 +1,30 @@
+{
+ "seconds": 3.4,
+ "cost": 0.01436,
+ "raw": "{\"findings\": [{\"category\": \"count-repetition\", \"severity\": \"blocking\", \"where\": \"Front face and top of the lid\", \"evidence\": \"Four hinges are visible, two on the upper lid and two on the front face flanking the latch, where the spec asks for exactly two.\"}, {\"category\": \"construction\", \"severity\": \"blocking\", \"where\": \"Front face, left and right of the latch\", \"evidence\": \"Two strap hinges span the seam between lid and body on the same side as the latch, so they would pin the front shut and the lid could not open.\"}, {\"category\": \"construction\", \"severity\": \"advisory\", \"where\": \"Top of the lid, upper left and upper right hinges\", \"evidence\": \"The upper hinges have their barrels on the curved top of the lid rather than at the lid-to-body seam on the back edge, so they pivot where there is no joint.\"}], \"verdict\": \"fail\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "count-repetition",
+   "severity": "blocking",
+   "where": "Front face and top of the lid",
+   "evidence": "Four hinges are visible, two on the upper lid and two on the front face flanking the latch, where the spec asks for exactly two."
+  },
+  {
+   "category": "construction",
+   "severity": "blocking",
+   "where": "Front face, left and right of the latch",
+   "evidence": "Two strap hinges span the seam between lid and body on the same side as the latch, so they would pin the front shut and the lid could not open."
+  },
+  {
+   "category": "construction",
+   "severity": "advisory",
+   "where": "Top of the lid, upper left and upper right hinges",
+   "evidence": "The upper hinges have their barrels on the curved top of the lid rather than at the lid-to-body seam on the back edge, so they pivot where there is no joint."
+  }
+ ],
+ "verdict": "fail",
+ "model": "anthropic/claude-opus-5.6",
+ "image": "def_chest_hinges",
+ "run": 1
+}

@@ -1,0 +1,24 @@
+{
+ "seconds": 7.0,
+ "cost": 0.022396,
+ "raw": "{\"findings\": [{\"category\": \"spec-mismatch\", \"severity\": \"blocking\", \"where\": \"bottom edge of the frame, at the waist\", \"evidence\": \"The spec asks for a full body, but the figure is cut off just below the red waist sash, so the hips, legs, and feet are missing.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"blocking\", \"where\": \"raised open hand at upper left and staff hand at lower right\", \"evidence\": \"The raised palm is on the character's right arm, with the thumb pointing toward the head as on a right hand, and the staff is in the left hand, which reverses the hands the spec assigns.\"}], \"verdict\": \"fail\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "spec-mismatch",
+   "severity": "blocking",
+   "where": "bottom edge of the frame, at the waist",
+   "evidence": "The spec asks for a full body, but the figure is cut off just below the red waist sash, so the hips, legs, and feet are missing."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "blocking",
+   "where": "raised open hand at upper left and staff hand at lower right",
+   "evidence": "The raised palm is on the character's right arm, with the thumb pointing toward the head as on a right hand, and the staff is in the left hand, which reverses the hands the spec assigns."
+  }
+ ],
+ "verdict": "fail",
+ "model": "anthropic/claude-opus-5.6",
+ "image": "base_ninja",
+ "run": 2
+}

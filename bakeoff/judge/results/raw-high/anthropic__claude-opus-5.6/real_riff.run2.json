@@ -1,0 +1,30 @@
+{
+ "seconds": 10.4,
+ "cost": 0.033252,
+ "raw": "{\"findings\": [{\"category\": \"mismatched-pair\", \"severity\": \"blocking\", \"where\": \"sneakers, toe bumpers and side panels\", \"evidence\": \"The image-left shoe has a pale muted-teal toe bumper while the image-right shoe has a saturated dark-teal one, so the color blocking of the pair does not match.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"tail, lower left behind the leg\", \"evidence\": \"The tail sweeps well out to the image-left, with its tip past the shorts and shoe, instead of staying directly behind the body as specified.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"both hands\", \"evidence\": \"The hands show grooves and separate fingertip lobes beside the thumb, reading as partly fused fingers rather than the simple rounded mittens specified.\"}], \"verdict\": \"fail\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "mismatched-pair",
+   "severity": "blocking",
+   "where": "sneakers, toe bumpers and side panels",
+   "evidence": "The image-left shoe has a pale muted-teal toe bumper while the image-right shoe has a saturated dark-teal one, so the color blocking of the pair does not match."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "tail, lower left behind the leg",
+   "evidence": "The tail sweeps well out to the image-left, with its tip past the shorts and shoe, instead of staying directly behind the body as specified."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "both hands",
+   "evidence": "The hands show grooves and separate fingertip lobes beside the thumb, reading as partly fused fingers rather than the simple rounded mittens specified."
+  }
+ ],
+ "verdict": "fail",
+ "model": "anthropic/claude-opus-5.6",
+ "image": "real_riff",
+ "run": 2
+}

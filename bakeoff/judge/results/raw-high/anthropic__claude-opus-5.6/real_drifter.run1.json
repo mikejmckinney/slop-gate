@@ -1,0 +1,30 @@
+{
+ "seconds": 6.4,
+ "cost": 0.02446,
+ "raw": "{\"findings\": [{\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"Both ear fins at the upper left and upper right of the shell\", \"evidence\": \"The ears are thick, round, conical horns that point outward and curl upward to tips, not short fins curving backward as the spec asks.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"Underside between the two feet\", \"evidence\": \"The crimson shell runs to the bottom of the body and the feet tuck directly under it, so the tiny charcoal lower body in the spec is not visible.\"}, {\"category\": \"mismatched-pair\", \"severity\": \"advisory\", \"where\": \"Left ear versus right ear\", \"evidence\": \"The left ear is a broad, blunt, leaf-like wedge while the right is a narrower curved horn, a difference that seems larger than the three-quarter view explains and could reconstruct asymmetrically.\"}], \"verdict\": \"pass\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "Both ear fins at the upper left and upper right of the shell",
+   "evidence": "The ears are thick, round, conical horns that point outward and curl upward to tips, not short fins curving backward as the spec asks."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "Underside between the two feet",
+   "evidence": "The crimson shell runs to the bottom of the body and the feet tuck directly under it, so the tiny charcoal lower body in the spec is not visible."
+  },
+  {
+   "category": "mismatched-pair",
+   "severity": "advisory",
+   "where": "Left ear versus right ear",
+   "evidence": "The left ear is a broad, blunt, leaf-like wedge while the right is a narrower curved horn, a difference that seems larger than the three-quarter view explains and could reconstruct asymmetrically."
+  }
+ ],
+ "verdict": "pass",
+ "model": "anthropic/claude-opus-5.6",
+ "image": "real_drifter",
+ "run": 1
+}

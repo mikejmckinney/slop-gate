@@ -1,0 +1,24 @@
+{
+ "seconds": 3.2,
+ "cost": 0.013592,
+ "raw": "{\"findings\": [{\"category\": \"mismatched-pair\", \"severity\": \"blocking\", \"where\": \"Right-hand lens and frame of the goggles\", \"evidence\": \"The left lens is round in a smooth circular brass rim, while the right lens is a rounded square in a flat square brass frame with four corner screws, so the two do not match and the spec's two matching round lenses are not delivered.\"}, {\"category\": \"construction\", \"severity\": \"advisory\", \"where\": \"Right outer side of the goggles, beside the square frame\", \"evidence\": \"The left side has a brass side cup, pivot knob, and wire loop holding the strap, but no strap or attachment point is visible at the right outer edge, so the strap appears to connect on one side only.\"}], \"verdict\": \"fail\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "mismatched-pair",
+   "severity": "blocking",
+   "where": "Right-hand lens and frame of the goggles",
+   "evidence": "The left lens is round in a smooth circular brass rim, while the right lens is a rounded square in a flat square brass frame with four corner screws, so the two do not match and the spec's two matching round lenses are not delivered."
+  },
+  {
+   "category": "construction",
+   "severity": "advisory",
+   "where": "Right outer side of the goggles, beside the square frame",
+   "evidence": "The left side has a brass side cup, pivot knob, and wire loop holding the strap, but no strap or attachment point is visible at the right outer edge, so the strap appears to connect on one side only."
+  }
+ ],
+ "verdict": "fail",
+ "model": "anthropic/claude-opus-5.6",
+ "image": "def_goggles_pair",
+ "run": 1
+}

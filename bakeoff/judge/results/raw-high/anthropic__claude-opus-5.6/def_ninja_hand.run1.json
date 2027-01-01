@@ -1,0 +1,30 @@
+{
+ "seconds": 8.7,
+ "cost": 0.024516,
+ "raw": "{\"findings\": [{\"category\": \"hands-limbs\", \"severity\": \"blocking\", \"where\": \"Raised open hand, upper left of the image\", \"evidence\": \"The hand shows six digits, with five long fingers fanned above the palm plus a thumb on the right, where the spec requires exactly five.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"blocking\", \"where\": \"Bottom edge of the image, at the character's waist\", \"evidence\": \"The figure is cropped just below the red sash, so the hips, legs, and feet are missing although the spec asks for full body.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"Both arms\", \"evidence\": \"The raised palm is on the character's own right arm and the staff is in the character's left hand, the reverse of the spec unless it meant left and right from the viewer's side.\"}], \"verdict\": \"fail\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "hands-limbs",
+   "severity": "blocking",
+   "where": "Raised open hand, upper left of the image",
+   "evidence": "The hand shows six digits, with five long fingers fanned above the palm plus a thumb on the right, where the spec requires exactly five."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "blocking",
+   "where": "Bottom edge of the image, at the character's waist",
+   "evidence": "The figure is cropped just below the red sash, so the hips, legs, and feet are missing although the spec asks for full body."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "Both arms",
+   "evidence": "The raised palm is on the character's own right arm and the staff is in the character's left hand, the reverse of the spec unless it meant left and right from the viewer's side."
+  }
+ ],
+ "verdict": "fail",
+ "model": "anthropic/claude-opus-5.6",
+ "image": "def_ninja_hand",
+ "run": 1
+}

@@ -1,0 +1,24 @@
+{
+ "seconds": 7.7,
+ "cost": 0.022172,
+ "raw": "{\"findings\": [{\"category\": \"lighting\", \"severity\": \"advisory\", \"where\": \"center of the wooden sign, below the lantern\", \"evidence\": \"A saturated orange, roughly rectangular patch with fairly distinct side edges sits mid-board, reading as a stain or a glow from within rather than soft falloff from the lantern above.\"}, {\"category\": \"lighting\", \"severity\": \"advisory\", \"where\": \"arena interior seen through the gate, around the pillars and the base of the far wall\", \"evidence\": \"The distant pillars and ground near the right gate door carry a warm pinkish-orange glow that the foreground lantern could not plausibly cast, hinting at a second light source when the spec asks for only one.\"}], \"verdict\": \"pass\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "lighting",
+   "severity": "advisory",
+   "where": "center of the wooden sign, below the lantern",
+   "evidence": "A saturated orange, roughly rectangular patch with fairly distinct side edges sits mid-board, reading as a stain or a glow from within rather than soft falloff from the lantern above."
+  },
+  {
+   "category": "lighting",
+   "severity": "advisory",
+   "where": "arena interior seen through the gate, around the pillars and the base of the far wall",
+   "evidence": "The distant pillars and ground near the right gate door carry a warm pinkish-orange glow that the foreground lantern could not plausibly cast, hinting at a second light source when the spec asks for only one."
+  }
+ ],
+ "verdict": "pass",
+ "model": "anthropic/claude-opus-5.6",
+ "image": "base_sign",
+ "run": 2
+}

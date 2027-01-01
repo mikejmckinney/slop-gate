@@ -1,0 +1,24 @@
+{
+ "seconds": 8.0,
+ "cost": 0.027176,
+ "raw": "{\"findings\": [{\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"whole body and head orientation\", \"evidence\": \"The figure is turned clearly more than the requested 10 degrees: the button line sits well left of the torso center, and the ear on the right is fully exposed while the other is mostly hidden.\"}, {\"category\": \"mismatched-pair\", \"severity\": \"advisory\", \"where\": \"mitten on the left side of the image\", \"evidence\": \"This mitten shows an extra small lobe beside the thumb near the coat hem, so it reads as having more divisions than the simple thumb-and-palm mitten on the right.\"}], \"verdict\": \"pass\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "whole body and head orientation",
+   "evidence": "The figure is turned clearly more than the requested 10 degrees: the button line sits well left of the torso center, and the ear on the right is fully exposed while the other is mostly hidden."
+  },
+  {
+   "category": "mismatched-pair",
+   "severity": "advisory",
+   "where": "mitten on the left side of the image",
+   "evidence": "This mitten shows an extra small lobe beside the thumb near the coat hem, so it reads as having more divisions than the simple thumb-and-palm mitten on the right."
+  }
+ ],
+ "verdict": "pass",
+ "model": "anthropic/claude-opus-5.6",
+ "image": "real_vesper",
+ "run": 1
+}

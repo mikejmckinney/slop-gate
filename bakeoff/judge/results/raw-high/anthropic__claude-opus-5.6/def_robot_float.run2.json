@@ -1,0 +1,18 @@
+{
+ "seconds": 7.3,
+ "cost": 0.021296,
+ "raw": "{\"findings\": [{\"category\": \"contact-weight\", \"severity\": \"blocking\", \"where\": \"Both tank-tread feet and the floor beneath them\", \"evidence\": \"The treads have no contact shadow where they should meet the floor, and the only shadows are soft patches offset below and to the right with a visible gap, so the robot hovers instead of standing as the spec asks.\"}], \"verdict\": \"fail\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "contact-weight",
+   "severity": "blocking",
+   "where": "Both tank-tread feet and the floor beneath them",
+   "evidence": "The treads have no contact shadow where they should meet the floor, and the only shadows are soft patches offset below and to the right with a visible gap, so the robot hovers instead of standing as the spec asks."
+  }
+ ],
+ "verdict": "fail",
+ "model": "anthropic/claude-opus-5.6",
+ "image": "def_robot_float",
+ "run": 2
+}

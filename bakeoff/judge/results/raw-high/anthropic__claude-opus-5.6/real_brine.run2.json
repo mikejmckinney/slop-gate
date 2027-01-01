@@ -1,0 +1,36 @@
+{
+ "seconds": 8.8,
+ "cost": 0.031852,
+ "raw": "{\"findings\": [{\"category\": \"construction\", \"severity\": \"advisory\", \"where\": \"Amber goggle lenses on the forehead\", \"evidence\": \"The lenses show lumpy, curl-like orange shapes inside, although the goggles sit mostly over the smooth blue hood, so what is seen through them does not match what is behind them.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"Head covering and jacket neckline\", \"evidence\": \"The character wears a fitted blue hood on the head plus a second thick folded hood-like collar on the jacket, where the spec describes a single diving hood folded back around the head.\"}, {\"category\": \"mismatched-pair\", \"severity\": \"advisory\", \"where\": \"Brown shoulder straps on the chest\", \"evidence\": \"The strap on the image left has a brass buckle at chest height, while the visible length of the strap on the image right has none.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"Cream mittens and ribbed cuffs\", \"evidence\": \"The mittens have a grainy, woolly fabric surface that reads as real textile rather than the smooth matte painted vinyl specified.\"}], \"verdict\": \"pass\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "construction",
+   "severity": "advisory",
+   "where": "Amber goggle lenses on the forehead",
+   "evidence": "The lenses show lumpy, curl-like orange shapes inside, although the goggles sit mostly over the smooth blue hood, so what is seen through them does not match what is behind them."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "Head covering and jacket neckline",
+   "evidence": "The character wears a fitted blue hood on the head plus a second thick folded hood-like collar on the jacket, where the spec describes a single diving hood folded back around the head."
+  },
+  {
+   "category": "mismatched-pair",
+   "severity": "advisory",
+   "where": "Brown shoulder straps on the chest",
+   "evidence": "The strap on the image left has a brass buckle at chest height, while the visible length of the strap on the image right has none."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "Cream mittens and ribbed cuffs",
+   "evidence": "The mittens have a grainy, woolly fabric surface that reads as real textile rather than the smooth matte painted vinyl specified."
+  }
+ ],
+ "verdict": "pass",
+ "model": "anthropic/claude-opus-5.6",
+ "image": "real_brine",
+ "run": 2
+}

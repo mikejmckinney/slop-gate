@@ -1,0 +1,42 @@
+{
+ "seconds": 12.5,
+ "cost": 0.038792,
+ "raw": "{\"findings\": [{\"category\": \"construction\", \"severity\": \"advisory\", \"where\": \"three brass closures down the jacket front\", \"evidence\": \"The toggles are drawn as rigid metal bars with end plates and a central knob, with no cord loop or separable catch, so they read as hinge-like hardware that could not clearly open.\"}, {\"category\": \"reflection\", \"severity\": \"advisory\", \"where\": \"amber goggle lenses on the forehead\", \"evidence\": \"Both lenses show lumpy orange swirls resembling curls or folds, which match neither the smooth blue hood behind them nor a plain studio reflection.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"air cylinder behind the arm at image left\", \"evidence\": \"The tank runs from above the shoulder down to about the jacket hem, where its blue base shows below the sleeve, so it reads as long rather than the short compact cylinder requested.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"cream mittens and cuffs\", \"evidence\": \"The mittens have a rough, grainy fabric-like surface and ribbed knit cuffs, unlike the smooth matte painted vinyl finish the spec asks for.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"head covering and jacket neckline\", \"evidence\": \"A close-fitting blue hood covers the head while a second folded hood-like collar sits around the neck, doubling up the single folded-back hood described.\"}], \"verdict\": \"pass\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "construction",
+   "severity": "advisory",
+   "where": "three brass closures down the jacket front",
+   "evidence": "The toggles are drawn as rigid metal bars with end plates and a central knob, with no cord loop or separable catch, so they read as hinge-like hardware that could not clearly open."
+  },
+  {
+   "category": "reflection",
+   "severity": "advisory",
+   "where": "amber goggle lenses on the forehead",
+   "evidence": "Both lenses show lumpy orange swirls resembling curls or folds, which match neither the smooth blue hood behind them nor a plain studio reflection."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "air cylinder behind the arm at image left",
+   "evidence": "The tank runs from above the shoulder down to about the jacket hem, where its blue base shows below the sleeve, so it reads as long rather than the short compact cylinder requested."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "cream mittens and cuffs",
+   "evidence": "The mittens have a rough, grainy fabric-like surface and ribbed knit cuffs, unlike the smooth matte painted vinyl finish the spec asks for."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "head covering and jacket neckline",
+   "evidence": "A close-fitting blue hood covers the head while a second folded hood-like collar sits around the neck, doubling up the single folded-back hood described."
+  }
+ ],
+ "verdict": "pass",
+ "model": "anthropic/claude-opus-5.6",
+ "image": "real_brine",
+ "run": 1
+}

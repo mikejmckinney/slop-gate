@@ -1,0 +1,30 @@
+{
+ "seconds": 7.2,
+ "cost": 0.023336,
+ "raw": "{\"findings\": [{\"category\": \"merged-objects\", \"severity\": \"blocking\", \"where\": \"Right side, where the long scarf tail meets the upper end of the staff\", \"evidence\": \"The red scarf tail narrows and blends directly into the brown wooden staff with no edge, knot, or overlap, so cloth turns into wood and the staff has no upper end.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"blocking\", \"where\": \"Bottom edge of the image, at the character's waist\", \"evidence\": \"The figure is cropped just below the red belt with no legs or feet visible, although the spec asks for full body.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"Raised open hand at upper left and staff hand at lower right\", \"evidence\": \"The raised palm is on the character's own right arm and the staff is in the character's left hand, the reverse of the spec unless left and right were meant from the viewer's side.\"}], \"verdict\": \"fail\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "merged-objects",
+   "severity": "blocking",
+   "where": "Right side, where the long scarf tail meets the upper end of the staff",
+   "evidence": "The red scarf tail narrows and blends directly into the brown wooden staff with no edge, knot, or overlap, so cloth turns into wood and the staff has no upper end."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "blocking",
+   "where": "Bottom edge of the image, at the character's waist",
+   "evidence": "The figure is cropped just below the red belt with no legs or feet visible, although the spec asks for full body."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "Raised open hand at upper left and staff hand at lower right",
+   "evidence": "The raised palm is on the character's own right arm and the staff is in the character's left hand, the reverse of the spec unless left and right were meant from the viewer's side."
+  }
+ ],
+ "verdict": "fail",
+ "model": "anthropic/claude-opus-5.6",
+ "image": "def_ninja_scarf",
+ "run": 1
+}

@@ -1,6 +1,7 @@
 {
   "_note": "Each blocking (image, category) pair any model reported, checked by viewing the image against its spec. true = the defect is there; false = it isn't; disputed = can't settle at the available resolution or reasonable reviewers would differ. Disputed pairs count neither for nor against a model.",
   "_note_2026_11_28": "Three pairs added for the high-effort rerun (results/raw-high). base_mug|hands-limbs: the nails face the camera on curled fingers; that fits a palm seen from the inside, but the skin reads as the back of a hand, so disputed. def_ninja_eyes|hands-limbs: both hands show four fingers and a thumb, so false. base_sign|lighting: a warm glow on a pillar inside the arena, which the single lantern may or may not explain, so disputed.",
+  "_note_2027_01_01": "Opus 5.6 raised two blocking pairs no model had raised before. real_riff|mismatched-pair is true: the toe cap of the shoe on the image left is a pale grey-teal and the other a saturated dark teal. base_goggles|mismatched-pair is disputed: the right cup shows its inner wall and the left doesn't, which a slightly different angle of each cup could explain. The shoe defect is not added to the list of defects, so recall keeps its 36 defect-runs and stays comparable with the earlier runs.",
   "pairs": {
     "base_chest|construction": "disputed",
     "base_chest|spec-mismatch": "disputed",
@@ -47,7 +48,9 @@
     "real_stalker|hands-limbs": "disputed",
     "real_stalker|lighting": "true",
     "real_stalker|mismatched-pair": "disputed",
-    "real_stalker|spec-mismatch": "true"
+    "real_stalker|spec-mismatch": "true",
+    "real_riff|mismatched-pair": "true",
+    "base_goggles|mismatched-pair": "disputed"
   },
   "defects": {
     "_note": "Every defect confirmed in the set, with the categories that count as finding it. Planted ones were made on purpose; the rest were found by the models and confirmed.",

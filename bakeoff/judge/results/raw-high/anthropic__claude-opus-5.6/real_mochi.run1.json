@@ -1,0 +1,36 @@
+{
+ "seconds": 10.1,
+ "cost": 0.032824,
+ "raw": "{\"findings\": [{\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"both eyes\", \"evidence\": \"The spec asks for sculpted black oval eyes, but these are white eyeballs with large black pupils and a visible white crescent on the outer side of each.\"}, {\"category\": \"face\", \"severity\": \"advisory\", \"where\": \"pupils of both eyes\", \"evidence\": \"Both pupils sit against the inner edge of their eyes, with white showing only on the outer sides, so the gaze reads as slightly cross-eyed.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"overall body and head angle\", \"evidence\": \"The torso and head look turned well past the requested 10 degrees, with the chest zipper and nose shifted to the left and the backpack showing only on the right side.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"backpack and belt at the right side of the image\", \"evidence\": \"The spec asks for a small smooth backpack, but it has a flapped side pocket with an orange tab, and the suit has an unrequested belt with a snap pouch.\"}], \"verdict\": \"pass\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "both eyes",
+   "evidence": "The spec asks for sculpted black oval eyes, but these are white eyeballs with large black pupils and a visible white crescent on the outer side of each."
+  },
+  {
+   "category": "face",
+   "severity": "advisory",
+   "where": "pupils of both eyes",
+   "evidence": "Both pupils sit against the inner edge of their eyes, with white showing only on the outer sides, so the gaze reads as slightly cross-eyed."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "overall body and head angle",
+   "evidence": "The torso and head look turned well past the requested 10 degrees, with the chest zipper and nose shifted to the left and the backpack showing only on the right side."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "backpack and belt at the right side of the image",
+   "evidence": "The spec asks for a small smooth backpack, but it has a flapped side pocket with an orange tab, and the suit has an unrequested belt with a snap pouch."
+  }
+ ],
+ "verdict": "pass",
+ "model": "anthropic/claude-opus-5.6",
+ "image": "real_mochi",
+ "run": 1
+}

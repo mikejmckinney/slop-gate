@@ -21,6 +21,17 @@
   "median_seconds": 10.2,
   "calls": 52
  },
+ "anthropic/claude-opus-5.6": {
+  "planted_recall": 1.0,
+  "natural_recall": 0.25,
+  "precision": 1.0,
+  "false_alarm_rate": 0.0,
+  "consistency": 1.0,
+  "invalid_rate": 0.0,
+  "cost_per_image_usd": 0.02458,
+  "median_seconds": 7.7,
+  "calls": 52
+ },
  "google/gemini-4-argon": {
   "planted_recall": 1.0,
   "natural_recall": 0.188,

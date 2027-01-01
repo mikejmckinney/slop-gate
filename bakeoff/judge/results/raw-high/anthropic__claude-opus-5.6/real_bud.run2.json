@@ -1,0 +1,30 @@
+{
+ "seconds": 7.2,
+ "cost": 0.027732,
+ "raw": "{\"findings\": [{\"category\": \"face\", \"severity\": \"advisory\", \"where\": \"both eyes\", \"evidence\": \"Both pupils sit toward the nose, with more cream showing on the outer side of each eye, so the gaze converges slightly cross-eyed instead of settling on one direction.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"legs between tunic hem and boots\", \"evidence\": \"Only a short band of leg shows between the leaf skirt and the boot cuffs, so the legs read as short and stubby rather than the 'moderately long' legs the spec asks for.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"both arms\", \"evidence\": \"The arms flare out from the shoulders at roughly 35-40 degrees from the torso, wider than the 25 degrees specified for the A pose.\"}], \"verdict\": \"pass\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "face",
+   "severity": "advisory",
+   "where": "both eyes",
+   "evidence": "Both pupils sit toward the nose, with more cream showing on the outer side of each eye, so the gaze converges slightly cross-eyed instead of settling on one direction."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "legs between tunic hem and boots",
+   "evidence": "Only a short band of leg shows between the leaf skirt and the boot cuffs, so the legs read as short and stubby rather than the 'moderately long' legs the spec asks for."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "both arms",
+   "evidence": "The arms flare out from the shoulders at roughly 35-40 degrees from the torso, wider than the 25 degrees specified for the A pose."
+  }
+ ],
+ "verdict": "pass",
+ "model": "anthropic/claude-opus-5.6",
+ "image": "real_bud",
+ "run": 2
+}
