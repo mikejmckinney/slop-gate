@@ -6,10 +6,21 @@
    "failed": 0,
    "missing": 0
   },
+  "chance": {
+   "category": 0.511,
+   "time": 0.757,
+   "box": 0.339,
+   "full": 0.165
+  },
+  "location": {
+   "value": 0.235,
+   "low": 0.077,
+   "high": 0.397
+  },
   "discrimination": {
-   "value": 0.233,
-   "low": 0.033,
-   "high": 0.433
+   "value": 0.274,
+   "low": 0.002,
+   "high": 0.55
   },
   "flagged_annotated": {
    "k": 52,
@@ -19,11 +30,11 @@
    "high": 0.931
   },
   "flagged_unannotated": {
-   "k": 19,
-   "n": 30,
-   "rate": 0.633,
-   "low": 0.455,
-   "high": 0.781
+   "k": 16,
+   "n": 27,
+   "rate": 0.593,
+   "low": 0.407,
+   "high": 0.755
   },
   "category": {
    "k": 33,
@@ -52,12 +63,6 @@
    "rate": 0.4,
    "low": 0.286,
    "high": 0.526
-  },
-  "shuffled": {
-   "category": 0.513,
-   "time": 0.76,
-   "box": 0.341,
-   "full": 0.169
   },
   "findings": 123,
   "malformed_findings": 0,
@@ -115,11 +120,11 @@
      "high": 0.948
     },
     "flagged_unannotated": {
-     "k": 7,
-     "n": 10,
-     "rate": 0.7,
-     "low": 0.397,
-     "high": 0.892
+     "k": 4,
+     "n": 7,
+     "rate": 0.571,
+     "low": 0.25,
+     "high": 0.842
     },
     "category": {
      "k": 10,
@@ -207,10 +212,21 @@
    "failed": 0,
    "missing": 0
   },
+  "chance": {
+   "category": 0.261,
+   "time": 0.324,
+   "box": 0.165,
+   "full": 0.097
+  },
+  "location": {
+   "value": 0.053,
+   "low": -0.058,
+   "high": 0.175
+  },
   "discrimination": {
-   "value": 0.0,
-   "low": -0.217,
-   "high": 0.217
+   "value": -0.011,
+   "low": -0.3,
+   "high": 0.274
   },
   "flagged_annotated": {
    "k": 26,
@@ -220,11 +236,11 @@
    "high": 0.559
   },
   "flagged_unannotated": {
-   "k": 13,
-   "n": 30,
-   "rate": 0.433,
-   "low": 0.274,
-   "high": 0.608
+   "k": 12,
+   "n": 27,
+   "rate": 0.444,
+   "low": 0.276,
+   "high": 0.627
   },
   "category": {
    "k": 17,
@@ -253,12 +269,6 @@
    "rate": 0.15,
    "low": 0.081,
    "high": 0.261
-  },
-  "shuffled": {
-   "category": 0.261,
-   "time": 0.324,
-   "box": 0.166,
-   "full": 0.098
   },
   "findings": 57,
   "malformed_findings": 0,
@@ -316,11 +326,11 @@
      "high": 0.742
     },
     "flagged_unannotated": {
-     "k": 4,
-     "n": 10,
-     "rate": 0.4,
-     "low": 0.168,
-     "high": 0.687
+     "k": 3,
+     "n": 7,
+     "rate": 0.429,
+     "low": 0.158,
+     "high": 0.75
     },
     "category": {
      "k": 8,
@@ -408,10 +418,21 @@
    "failed": 0,
    "missing": 0
   },
+  "chance": {
+   "category": 0.065,
+   "time": 0.116,
+   "box": 0.019,
+   "full": 0.011
+  },
+  "location": {
+   "value": 0.006,
+   "low": -0.022,
+   "high": 0.061
+  },
   "discrimination": {
-   "value": -0.05,
-   "low": -0.217,
-   "high": 0.1
+   "value": -0.031,
+   "low": -0.25,
+   "high": 0.163
   },
   "flagged_annotated": {
    "k": 7,
@@ -421,11 +442,11 @@
    "high": 0.222
   },
   "flagged_unannotated": {
-   "k": 5,
-   "n": 30,
-   "rate": 0.167,
-   "low": 0.073,
-   "high": 0.336
+   "k": 4,
+   "n": 27,
+   "rate": 0.148,
+   "low": 0.059,
+   "high": 0.325
   },
   "category": {
    "k": 4,
@@ -454,12 +475,6 @@
    "rate": 0.017,
    "low": 0.003,
    "high": 0.089
-  },
-  "shuffled": {
-   "category": 0.065,
-   "time": 0.116,
-   "box": 0.019,
-   "full": 0.009
   },
   "findings": 13,
   "malformed_findings": 0,
@@ -517,11 +532,11 @@
      "high": 0.416
     },
     "flagged_unannotated": {
-     "k": 3,
-     "n": 10,
-     "rate": 0.3,
-     "low": 0.108,
-     "high": 0.603
+     "k": 2,
+     "n": 7,
+     "rate": 0.286,
+     "low": 0.082,
+     "high": 0.641
     },
     "category": {
      "k": 3,
@@ -609,10 +624,21 @@
    "failed": 0,
    "missing": 0
   },
+  "chance": {
+   "category": 0.081,
+   "time": 0.136,
+   "box": 0.037,
+   "full": 0.018
+  },
+  "location": {
+   "value": 0.032,
+   "low": -0.018,
+   "high": 0.107
+  },
   "discrimination": {
-   "value": 0.117,
-   "low": 0.0,
-   "high": 0.217
+   "value": 0.113,
+   "low": -0.048,
+   "high": 0.263
   },
   "flagged_annotated": {
    "k": 9,
@@ -623,10 +649,10 @@
   },
   "flagged_unannotated": {
    "k": 1,
-   "n": 30,
-   "rate": 0.033,
-   "low": 0.006,
-   "high": 0.167
+   "n": 27,
+   "rate": 0.037,
+   "low": 0.007,
+   "high": 0.183
   },
   "category": {
    "k": 4,
@@ -655,12 +681,6 @@
    "rate": 0.05,
    "low": 0.017,
    "high": 0.137
-  },
-  "shuffled": {
-   "category": 0.079,
-   "time": 0.136,
-   "box": 0.037,
-   "full": 0.019
   },
   "findings": 11,
   "malformed_findings": 0,
@@ -719,10 +739,10 @@
     },
     "flagged_unannotated": {
      "k": 1,
-     "n": 10,
-     "rate": 0.1,
-     "low": 0.018,
-     "high": 0.404
+     "n": 7,
+     "rate": 0.143,
+     "low": 0.026,
+     "high": 0.513
     },
     "category": {
      "k": 1,
@@ -810,10 +830,21 @@
    "failed": 0,
    "missing": 0
   },
+  "chance": {
+   "category": 0.611,
+   "time": 0.86,
+   "box": 0.475,
+   "full": 0.231
+  },
+  "location": {
+   "value": 0.153,
+   "low": 0.0,
+   "high": 0.307
+  },
   "discrimination": {
-   "value": 0.1,
-   "low": -0.033,
-   "high": 0.25
+   "value": 0.119,
+   "low": -0.067,
+   "high": 0.341
   },
   "flagged_annotated": {
    "k": 56,
@@ -823,11 +854,11 @@
    "high": 0.974
   },
   "flagged_unannotated": {
-   "k": 25,
-   "n": 30,
-   "rate": 0.833,
-   "low": 0.664,
-   "high": 0.927
+   "k": 22,
+   "n": 27,
+   "rate": 0.815,
+   "low": 0.633,
+   "high": 0.918
   },
   "category": {
    "k": 38,
@@ -856,12 +887,6 @@
    "rate": 0.383,
    "low": 0.271,
    "high": 0.51
-  },
-  "shuffled": {
-   "category": 0.611,
-   "time": 0.858,
-   "box": 0.476,
-   "full": 0.232
   },
   "findings": 205,
   "malformed_findings": 0,
@@ -919,10 +944,10 @@
      "high": 1.0
     },
     "flagged_unannotated": {
-     "k": 10,
-     "n": 10,
+     "k": 7,
+     "n": 7,
      "rate": 1.0,
-     "low": 0.722,
+     "low": 0.646,
      "high": 1.0
     },
     "category": {
