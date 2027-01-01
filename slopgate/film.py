@@ -50,8 +50,9 @@ BEFORE. Look for:
 - state: two parts of the screen that should agree and don't
 A difference is only a defect when it makes AFTER worse. Don't report a difference the
 author's description asks for, compression, sparks and particles in other places, deliberate
-style, or a matter of taste. Report a defect once, at the first still that shows it. If
-nothing got worse, return no findings.
+style, or a matter of taste. Report a defect once, at the first still that shows it; in
+words, name another still by its scene and time, not its number. If nothing got worse,
+return no findings.
 
 2. "visible": for every numbered thing under "Must be visible", look for it in both pictures
 and answer "yes", "partly" or "no" for each. Answer from the picture, not from the text.

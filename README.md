@@ -582,6 +582,12 @@ the comment has the words and no films or pictures.
   [pilot](bakeoff/video/walkthroughs/README.md) stills missed small shaking and
   uneven movement. Measure those, and have somebody watch the film.
 - **It never blocks**, and an outage of the model still posts what was measured.
+- **Tried on one game** on 2027-01-02: it named ten faults out of ten put in on
+  purpose (flames not drawn, characters facing backwards, a minimap upside down)
+  and both visible faults of a real change, in two runs out of two. It had
+  nothing to say about three harmless changes. All of these were plain to see,
+  so expect it to miss subtler ones. Three stills cost about 3 cents, and a film
+  of five scenes where most changed about 10.
 
 ## Listening review (advisory)
 
