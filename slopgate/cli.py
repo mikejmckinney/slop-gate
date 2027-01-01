@@ -1,4 +1,4 @@
-"""Command line entry point: `python -m slopgate check|judge|facts|media-init`.
+"""Command line entry point: `python -m slopgate check|judge|film|facts|media-init`.
 
 Footer stripping has its own entry point, `python -m slopgate.footers`, so it
 runs without the image and audio dependencies.
@@ -12,7 +12,7 @@ import sys
 import tempfile
 from pathlib import Path, PurePosixPath
 
-from . import code, config, facts, gitdiff, judge, listen, media, media_init, prose, prtext
+from . import code, config, facts, film, gitdiff, judge, listen, media, media_init, prose, prtext
 from .findings import Finding, annotations, apply_overrides, exit_code, markdown_report, to_json
 from .paths import repo_file
 
@@ -165,6 +165,19 @@ def run_judge(args: argparse.Namespace) -> int:
     return 0
 
 
+def run_film(args: argparse.Namespace) -> int:
+    """Advisory review of scenes filmed before and after a change. Exits 0 unless it cannot run."""
+    if not os.environ.get("OPENROUTER_API_KEY"):
+        raise RuntimeError("OPENROUTER_API_KEY is not set; add it as a repository secret")
+    brief = Path(args.brief_file).read_text(encoding="utf-8") if args.brief_file else ""
+    outcome = film.run(Path(args.dir).resolve(), brief, args.model, args.effort)
+    text = film.report(outcome, args.media_url)
+    if args.report_md:
+        Path(args.report_md).write_text(text, encoding="utf-8")
+    print(text)
+    return 0
+
+
 def run_facts(args: argparse.Namespace) -> int:
     """Check whole documents against the code. Exits 0 unless it cannot run."""
     repo = Path(args.repo).resolve()
@@ -206,6 +219,17 @@ def main(argv: list[str] | None = None) -> int:
     j.add_argument("--max-images", type=int)
     j.add_argument("--report-md")
     j.set_defaults(func=run_judge)
+
+    v = sub.add_parser("film", help="advisory review of scenes filmed before and after a change")
+    v.add_argument("dir", help=f"folder with {film.MANIFEST} and the files it names")
+    v.add_argument("--brief-file", help="what the author says the change does")
+    v.add_argument(
+        "--media-url", default="", help="public address of the same folder, for links and pictures"
+    )
+    v.add_argument("--model", default=film.DEFAULT_MODEL)
+    v.add_argument("--effort", default=judge.DEFAULT_EFFORT, choices=judge.EFFORTS)
+    v.add_argument("--report-md")
+    v.set_defaults(func=run_film)
 
     f = sub.add_parser("facts", help="advisory check of a whole readme against the code")
     f.add_argument("docs", nargs="*", help="documents or globs (default: judge.docs, else the readme)")
