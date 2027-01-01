@@ -17,6 +17,7 @@ ROOT = Path(__file__).resolve().parent.parent
 ACTIONS = {
     "action.yml": ROOT / "action.yml",
     "audit/action.yml": ROOT / "audit" / "action.yml",
+    "film/action.yml": ROOT / "film" / "action.yml",
     "footer/action.yml": ROOT / "footer" / "action.yml",
     "judge/action.yml": ROOT / "judge" / "action.yml",
 }

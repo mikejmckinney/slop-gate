@@ -1,0 +1,96 @@
+# Advisory review of scenes a repository filmed of itself before and after a
+# change, as a composite action. It posts its own comment and never fails on
+# findings; it fails only when it cannot run. The repository makes the films:
+# `dir` holds `scenes.json` and the files it names, in the format the README
+# gives.
+#
+# Film in one job and call this in another that checks nothing out, so that no
+# code from the PR runs next to the key:
+#
+#   - uses: actions/download-artifact@<sha>
+#     with:
+#       name: film
+#       path: film
+#   - uses: mikejmckinney/slop-gate/film@v1
+#     with:
+#       dir: film
+#       openrouter-api-key: ${{ secrets.OPENROUTER_API_KEY }}
+name: slop-film
+description: Advisory review of scenes filmed before and after a PR.
+author: mikejmckinney
+
+inputs:
+  dir:
+    description: Folder with scenes.json and the films and stills it names.
+    required: false
+    default: "film"
+  media-url:
+    description: >-
+      Public address where the same files can be opened. The comment links the
+      films and shows the stills from there; without it, it has text only.
+    required: false
+    default: ""
+  openrouter-api-key:
+    description: >-
+      OpenRouter API key for the review model. Pass a repository secret.
+      When it is empty, as on fork PRs, the review is skipped with a warning.
+    required: false
+    default: ""
+
+runs:
+  using: composite
+  steps:
+    - name: Check the event and the key
+      id: pre
+      shell: bash
+      env:
+        ACTION_DIR: ${{ github.action_path }}
+        EVENT: ${{ github.event_name }}
+        KEY: ${{ inputs.openrouter-api-key }}
+      run: |
+        echo "SLOPGATE_DIR=$(cd "$ACTION_DIR/.." && pwd)" >> "$GITHUB_ENV"
+        run=true
+        if [ "$EVENT" != "pull_request" ]; then
+          echo "::warning::slop-film skipped: it reviews pull_request events, and this run is '$EVENT'."
+          run=false
+        elif [ -z "$KEY" ]; then
+          echo "::warning::slop-film skipped: no openrouter-api-key (fork PRs never get the secret)."
+          run=false
+        fi
+        echo "run=$run" >> "$GITHUB_OUTPUT"
+
+    - if: steps.pre.outputs.run == 'true'
+      uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+      with:
+        python-version: "3.13"
+
+    # Without the key: only the review itself is given it.
+    - name: Install Python packages
+      if: steps.pre.outputs.run == 'true'
+      shell: bash
+      run: python -P -m pip install --disable-pip-version-check --progress-bar off -r "$SLOPGATE_DIR/requirements.txt"
+
+    - name: Review the scenes
+      if: steps.pre.outputs.run == 'true'
+      shell: bash
+      env:
+        OPENROUTER_API_KEY: ${{ inputs.openrouter-api-key }}
+        DIR: ${{ inputs.dir }}
+        MEDIA_URL: ${{ inputs.media-url }}
+        TITLE: ${{ github.event.pull_request.title }}
+        BODY: ${{ github.event.pull_request.body }}
+      run: |
+        printf '%s\n\n%s\n' "$TITLE" "$BODY" > "$RUNNER_TEMP/slop-film-brief.md"
+        PYTHONPATH="$SLOPGATE_DIR" python -P -m slopgate film "$DIR" --media-url "$MEDIA_URL" \
+          --brief-file "$RUNNER_TEMP/slop-film-brief.md" --report-md "$RUNNER_TEMP/slop-film.md" > /dev/null
+        cat "$RUNNER_TEMP/slop-film.md" >> "$GITHUB_STEP_SUMMARY"
+
+    - name: Post review comment
+      if: steps.pre.outputs.run == 'true' && github.event.pull_request.head.repo.full_name == github.repository
+      shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+        PR_NUMBER: ${{ github.event.pull_request.number }}
+        REPO: ${{ github.repository }}
+        MARKER: "<!-- slop-film-report -->"
+      run: '"$SLOPGATE_DIR/scripts/post-comment.sh" "$RUNNER_TEMP/slop-film.md"'

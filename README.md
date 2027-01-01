@@ -54,6 +54,7 @@ download as its `action.yml`, at the ref in your `uses:` line:
 |---|---|---|---|
 | PR gate | `mikejmckinney/slop-gate@v1` | `contents: read`, `pull-requests: write` | PR head, `fetch-depth: 0` |
 | Image, audio and documentation review | `mikejmckinney/slop-gate/judge@v1` | `contents: read`, `pull-requests: write` | PR head, `fetch-depth: 0` |
+| [Film review](#film-review-advisory) | `mikejmckinney/slop-gate/film@v1` | `pull-requests: write` | none |
 | Whole-repo audit | `mikejmckinney/slop-gate/audit@v1` | `contents: read` | any depth |
 | Footer removal | `mikejmckinney/slop-gate/footer@v1` | `contents: read`, `issues: write`, `pull-requests: write` | none |
 
@@ -505,6 +506,83 @@ re-runs the review on the images the PR changed and updates one comment.
   the example job's timeout is 30 minutes.
 - **Fork PRs are skipped**, because GitHub doesn't give them repository secrets.
 
+## Film review (advisory)
+
+A game or an app can film the same few scenes of itself before and after a PR.
+The `film` action takes those films and posts one comment with three things:
+links to the films, what the repository's own tool measured in them, and what
+`anthropic/claude-opus-5.6` sees in the stills.
+
+The repository makes the films, because only it knows how to start itself and
+which scenes matter. It hands over a folder with a `scenes.json`:
+
+```json
+{
+  "scenes": [
+    {
+      "title": "The menu on a phone",
+      "shows": "The main menu, with a message over it from the start.",
+      "film": "menu.mp4",
+      "measured": [
+        {
+          "start_s": 1.5,
+          "end_s": 1.52,
+          "claim": "9% of the picture changes for one frame and changes back.",
+          "pictures": ["menu-flash-90.jpg"]
+        }
+      ],
+      "stills": [
+        {
+          "at_s": 0.3,
+          "must": ["a Play button that can be read in full"],
+          "before": "menu-0.3-before.jpg",
+          "after": "menu-0.3-after.jpg"
+        }
+      ]
+    }
+  ]
+}
+```
+
+`film`, `measured`, `must` and `before` can be left out; `before` is missing when
+the scene is new. Files are pictures (`.jpg`, `.png`, `.webp`) and films (`.mp4`,
+`.webm`) in the folder itself.
+
+Film in one job and report from another that checks nothing out, so the PR's
+code never runs beside the key:
+
+```yaml
+  report:
+    needs: film
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: film
+          path: film
+      - uses: mikejmckinney/slop-gate/film@v1
+        with:
+          dir: film
+          media-url: https://media.example/pr-${{ github.event.number }}
+          openrouter-api-key: ${{ secrets.OPENROUTER_API_KEY }}
+```
+
+`media-url` is a public address where the same files can be opened. Without it
+the comment has the words and no films or pictures.
+
+- **Only what changed is sent.** A still that looks the same as before is left
+  out, and if they all do, no model is asked. That needs films that come out the
+  same each time: fix the clock, the random numbers and the input.
+- **It asks two questions.** What got worse, and whether each thing under `must`
+  can be seen, before and after. Asked about one picture, models say "partly" of
+  things that are plainly there, so only a change from before to after counts.
+- **It can't see motion.** In the
+  [pilot](bakeoff/video/walkthroughs/README.md) stills missed small shaking and
+  uneven movement. Measure those, and have somebody watch the film.
+- **It never blocks**, and an outage of the model still posts what was measured.
+
 ## Listening review (advisory)
 
 The same `slop-judge` job also listens to the audio a PR changes. Two audio
@@ -694,5 +772,6 @@ the documents you name. Image defects such as malformed hands or garbled letteri
 advisory vision review described above, which is a second opinion, not a gate.
 
 Video checks read metadata and frame statistics. They can't judge flicker,
-drift, motion, physics or lip-sync, no model reviews video, and a passing file
-may still look wrong at playback speed.
+drift, motion, physics or lip-sync, and a passing file may still look wrong at
+playback speed. The [film review](#film-review-advisory) sends a model stills, never
+motion, and only of scenes a repository films of itself.
