@@ -571,7 +571,7 @@ code never runs beside the key:
 ```
 
 `media-url` is a public address where the same files can be opened. Without it
-the comment has the words and no films or pictures.
+the comment has the words only, and names the run whose artifacts hold the files.
 
 - **Only what changed is sent.** A still that looks the same as before is left
   out, and if they all do, no model is asked. That needs films that come out the
