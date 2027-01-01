@@ -171,7 +171,7 @@ def run_film(args: argparse.Namespace) -> int:
         raise RuntimeError("OPENROUTER_API_KEY is not set; add it as a repository secret")
     brief = Path(args.brief_file).read_text(encoding="utf-8") if args.brief_file else ""
     outcome = film.run(Path(args.dir).resolve(), brief, args.model, args.effort)
-    text = film.report(outcome, args.media_url)
+    text = film.report(outcome, args.media_url, args.run_url)
     if args.report_md:
         Path(args.report_md).write_text(text, encoding="utf-8")
     print(text)
@@ -225,6 +225,9 @@ def main(argv: list[str] | None = None) -> int:
     v.add_argument("--brief-file", help="what the author says the change does")
     v.add_argument(
         "--media-url", default="", help="public address of the same folder, for links and pictures"
+    )
+    v.add_argument(
+        "--run-url", default="", help="the run that holds the files, named when there is no media-url"
     )
     v.add_argument("--model", default=film.DEFAULT_MODEL)
     v.add_argument("--effort", default=judge.DEFAULT_EFFORT, choices=judge.EFFORTS)

@@ -146,6 +146,11 @@ class FilmTest(unittest.TestCase):
         text = film.report(self.run_film(self.reply()))
         self.assertNotIn("<img", text)
         self.assertNotIn("Watch", text)
+        run = "https://github.com/o/r/actions/runs/1"
+        self.assertIn(
+            f"in the artifacts of [this run]({run})", film.report(self.run_film(self.reply()), "", run)
+        )
+        self.assertNotIn(run, film.report(self.run_film(self.reply()), "https://media.example", run))
         self.assertIn("No defects seen", text)
 
     def test_model_text_cannot_add_html_or_notify_anybody(self):

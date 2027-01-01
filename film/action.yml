@@ -27,7 +27,8 @@ inputs:
   media-url:
     description: >-
       Public address where the same files can be opened. The comment links the
-      films and shows the stills from there; without it, it has text only.
+      films and shows the stills from there; without it, it has text only, and
+      names this run for its artifacts.
     required: false
     default: ""
   openrouter-api-key:
@@ -77,11 +78,12 @@ runs:
         OPENROUTER_API_KEY: ${{ inputs.openrouter-api-key }}
         DIR: ${{ inputs.dir }}
         MEDIA_URL: ${{ inputs.media-url }}
+        RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         TITLE: ${{ github.event.pull_request.title }}
         BODY: ${{ github.event.pull_request.body }}
       run: |
         printf '%s\n\n%s\n' "$TITLE" "$BODY" > "$RUNNER_TEMP/slop-film-brief.md"
-        PYTHONPATH="$SLOPGATE_DIR" python -P -m slopgate film "$DIR" --media-url "$MEDIA_URL" \
+        PYTHONPATH="$SLOPGATE_DIR" python -P -m slopgate film "$DIR" --media-url "$MEDIA_URL" --run-url "$RUN_URL" \
           --brief-file "$RUNNER_TEMP/slop-film-brief.md" --report-md "$RUNNER_TEMP/slop-film.md" > /dev/null
         cat "$RUNNER_TEMP/slop-film.md" >> "$GITHUB_STEP_SUMMARY"
 

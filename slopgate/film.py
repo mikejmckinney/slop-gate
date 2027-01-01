@@ -251,7 +251,7 @@ def _plain(text: str) -> str:
     return re.sub(r"@(?=\w)", "@\u200b", text)
 
 
-def report(outcome: dict, media_url: str = "") -> str:
+def report(outcome: dict, media_url: str = "", run_url: str = "") -> str:
     base = media_url.rstrip("/")
 
     def show(label: str, name: str | None, width: int = 380) -> str:
@@ -272,6 +272,8 @@ def report(outcome: dict, media_url: str = "") -> str:
         "This never blocks the merge. Stills don't show motion, so somebody still has to watch the films.",
         "",
     ]
+    if run_url and not base:
+        lines += [f"The films and stills are in the artifacts of [this run]({run_url}), as a zip.", ""]
     for s in scenes:
         film = f" [Watch]({base}/{s['film']})" if base and s["film"] else ""
         lines.append(f"- **{_plain(s['title'])}**:{film} {_plain(s['shows'])}")
