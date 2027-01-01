@@ -31,6 +31,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path, PurePosixPath
 
 from .judge import DEFAULT_EFFORT, MAX_TOKENS
+from .media import AUDIO_INPUT_GUARD
 from .paths import repo_file
 
 API = "https://openrouter.ai/api/v1/chat/completions"
@@ -103,11 +104,8 @@ def _encode(path: Path, fmt: str) -> bytes:
     with tempfile.TemporaryDirectory() as tmp:
         out = Path(tmp) / f"clip.{fmt}"
         codec = ["-ac", "2", "-b:a", "128k"] if fmt == "mp3" else ["-ac", "1", "-ar", "16000"]
-        subprocess.run(
-            ["ffmpeg", "-v", "error", "-y", "-i", str(path), "-t", str(MAX_SECONDS), *codec, str(out)],
-            check=True,
-            capture_output=True,
-        )
+        read = ["ffmpeg", "-v", "error", "-y", *AUDIO_INPUT_GUARD, "-i", str(path)]
+        subprocess.run([*read, "-t", str(MAX_SECONDS), *codec, str(out)], check=True, capture_output=True)
         return out.read_bytes()
 
 
@@ -321,8 +319,9 @@ def find_brief(repo: Path, rel: str, rule: dict) -> str:
 
 
 def duration(path: Path) -> float | None:
+    read = ["ffprobe", "-v", "error", *AUDIO_INPUT_GUARD]
     r = subprocess.run(
-        ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(path)],
+        [*read, "-show_entries", "format=duration", "-of", "csv=p=0", str(path)],
         capture_output=True,
         text=True,
     )
