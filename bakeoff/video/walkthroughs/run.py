@@ -5,8 +5,9 @@
 
 DIR holds items.json (clip ids, briefs, known defects), clips/ and replies/. It stays
 outside this repository: the recordings come from private ones. An approach is a judge,
-with _s4 for the clip slowed to a quarter of its speed. Opus can't take video, so it
-gets up to 40 frames. Replies are kept and not repeated on a re-run.
+with _s4 for the clip slowed to a quarter of its speed and @medium or @high:40000 for
+another reasoning effort or token limit. Opus can't take video, so it gets up to 40
+frames. Replies are kept and not repeated on a re-run.
 """
 
 from __future__ import annotations
@@ -127,6 +128,13 @@ def content(approach: str, item: dict, root: Path) -> tuple[list[dict], float]:
     return [{"type": "text", "text": text}, *parts], bound + len(text) / 2
 
 
+def settings(approach: str) -> tuple[str, str, int]:
+    """What to send, the reasoning effort, and the token limit of `neon_s4@high:40000`."""
+    name, _, rest = approach.partition("@")
+    effort, _, limit = rest.partition(":")
+    return name, effort or DEFAULT_EFFORT, int(limit or MAX_TOKENS)
+
+
 def parse(text: str) -> list[dict]:
     found = _extract_json(text)["findings"]
     for f in found:
@@ -136,17 +144,18 @@ def parse(text: str) -> list[dict]:
 
 
 def job(approach: str, item: dict, run: int, root: Path, budget: Budget) -> str:
-    dest = root / "replies" / approach / f"{item['id']}.run{run}.json"
+    name, effort, limit = settings(approach)
+    dest = root / "replies" / approach.replace(":", "-") / f"{item['id']}.run{run}.json"
     if dest.exists():
         return "cached"
-    message, tokens = content(approach, item, root)
-    bound = tokens * INPUT_USD_PER_TOKEN + MAX_TOKENS * OUTPUT_USD_PER_TOKEN
-    model = JUDGES[approach.partition("_")[0]]
+    message, tokens = content(name, item, root)
+    bound = tokens * INPUT_USD_PER_TOKEN + limit * OUTPUT_USD_PER_TOKEN
+    model = JUDGES[name.partition("_")[0]]
     body = {
         "model": model,
         "temperature": 0,
-        "max_tokens": MAX_TOKENS,
-        "reasoning": {"effort": DEFAULT_EFFORT},
+        "max_tokens": limit,
+        "reasoning": {"effort": effort},
         "messages": [{"role": "user", "content": message}],
         "usage": {"include": True},
     }
