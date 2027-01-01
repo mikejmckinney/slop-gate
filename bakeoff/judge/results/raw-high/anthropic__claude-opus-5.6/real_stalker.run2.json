@@ -1,0 +1,30 @@
+{
+ "seconds": 5.9,
+ "cost": 0.024,
+ "raw": "{\"findings\": [{\"category\": \"spec-mismatch\", \"severity\": \"blocking\", \"where\": \"Ground beneath the body and around all four feet\", \"evidence\": \"A soft grey shadow spreads under the belly and darkens around the feet, implying a ground plane, although the spec calls for no cast shadow and no ground plane.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"Carapace and hindquarters behind the head\", \"evidence\": \"The segmented back arches up above the top of the head and stays bulky to the rear, instead of a compact body sloping down behind a dominant head in a low wedge.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"Two ear fins on the head\", \"evidence\": \"The fins stand nearly upright and splay outward like tall horns rather than sweeping back along the body as specified.\"}], \"verdict\": \"fail\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "spec-mismatch",
+   "severity": "blocking",
+   "where": "Ground beneath the body and around all four feet",
+   "evidence": "A soft grey shadow spreads under the belly and darkens around the feet, implying a ground plane, although the spec calls for no cast shadow and no ground plane."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "Carapace and hindquarters behind the head",
+   "evidence": "The segmented back arches up above the top of the head and stays bulky to the rear, instead of a compact body sloping down behind a dominant head in a low wedge."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "Two ear fins on the head",
+   "evidence": "The fins stand nearly upright and splay outward like tall horns rather than sweeping back along the body as specified."
+  }
+ ],
+ "verdict": "fail",
+ "model": "anthropic/claude-opus-5.6",
+ "image": "real_stalker",
+ "run": 2
+}

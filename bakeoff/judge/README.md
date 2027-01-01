@@ -146,11 +146,52 @@ BAKEOFF_RAW=raw-high python bakeoff/judge/score.py
 cd bakeoff/judge && BAKEOFF_RAW=raw-high python analyze.py
 ```
 
+## Opus 5.6 added (2027-01-01)
+
+`anthropic/claude-opus-5.6` went through the same 26 images twice at high effort,
+to see whether it should replace Opus 5.5 as a default. It should not, on this set.
+
+| Model | Planted recall (20) | Unplanted recall (16) | Precision | False alarms on clean images | Cost / image | Median seconds |
+|---|---|---|---|---|---|---|
+| `anthropic/claude-opus-5.6` | **1.00** | 0.25 | 1.00 | 0% | $0.025 | 8 |
+| `anthropic/claude-opus-5.5` | 0.65 | **0.69** | 1.00 | 0% | $0.029 | 10 |
+
+| Pair | Planted (20) | Unplanted (16) | Recall (36 defect-runs) | False claims | Cost / image |
+|---|---|---|---|---|---|
+| Opus 5.5 + Gemini 4 Argon (the default) | 20 | 12 | **0.89** (32) | 2 | $0.040 |
+| Opus 5.5 + Opus 5.6 | 20 | 11 | 0.86 (31) | 0 | $0.053 |
+| Opus 5.5 + Gemini 4 Neon | 18 | 11 | 0.81 (29) | 0 | $0.079 |
+| Opus 5.6 + GPT-6.2 Astra | 20 | 6 | 0.72 (26) | 0 | $0.055 |
+| Opus 5.6 + Gemini 4 Argon | 20 | 5 | 0.69 (25) | 2 | $0.036 |
+| Opus 5.6 + Gemini 4 Neon | 20 | 5 | 0.69 (25) | 0 | $0.074 |
+
+- **Opus 5.6 is good at what Gemini is good at.** It blocked on all 20 planted
+  defects, among them the six-digit hand, the floating robot and the mismatched
+  eyes. 5.5 blocked on none of those three; it called the eyes advisory. A Gemini
+  model beside 5.6 adds one defect-run.
+- **It is milder about the spec.** It saw the logo on Pip's sneakers and Riff's
+  tail in both runs and called both advisory, where 5.5 blocked on them. Only
+  blocking findings count in these tables. The long ears and the frontal view it
+  did not mention at all.
+- **It found one defect nobody had.** Riff's toe caps are two different teals.
+  That is marked true in [`adjudication.json`](adjudication.json) but not added to
+  the 36 defect-runs, so the tables stay comparable. Counting it, Opus 5.6 with
+  Argon would have 27 of 38 and the default 32 of 38.
+
+The caution above weighs more here: the unplanted defects are ones the October
+models found, Opus 5.5 among them, so that column favours 5.5. An unplanted set
+drawn up without either Opus could narrow the gap.
+
+```sh
+BAKEOFF_RAW=raw-high BAKEOFF_WORKERS=3 python bakeoff/judge/run.py anthropic/claude-opus-5.6
+```
+
 ## Recommendation
 
 > This is the October recommendation, and the default today: the
 > [high-effort rerun](#rerun-at-high-effort-2026-11-28) kept Opus with Argon
-> ahead of every other pair it tried.
+> ahead of every other pair it tried, and [Opus 5.6](#opus-56-added-2027-01-01)
+> did not change that.
 
 Run **`anthropic/claude-opus-5.5` and `google/gemini-4-argon` together** and
 post the union of their findings, marking findings both models raised. Gemini

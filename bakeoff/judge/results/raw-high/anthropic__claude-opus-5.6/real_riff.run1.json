@@ -1,0 +1,36 @@
+{
+ "seconds": 9.9,
+ "cost": 0.035132,
+ "raw": "{\"findings\": [{\"category\": \"mismatched-pair\", \"severity\": \"blocking\", \"where\": \"Sneakers, toe caps and side panels\", \"evidence\": \"The viewer-left shoe has a pale muted-teal toe band with a dark teal side panel, while the viewer-right shoe has a saturated dark teal toe band with a lighter side panel, so the pair's color blocking does not match.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"Tail, lower left behind the leg\", \"evidence\": \"The tail sweeps well out to the viewer's left and curls up past the shoe, instead of staying directly behind the body as the spec asks.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"Both hands\", \"evidence\": \"The hands show grooves and separate finger lobes beside the thumb, reading as partly fused fingers rather than the simple rounded mitten hands specified.\"}, {\"category\": \"mismatched-pair\", \"severity\": \"advisory\", \"where\": \"Puffer vest, lower front panels\", \"evidence\": \"The viewer-left panel has a faint slanted pocket-like crease cutting across the quilting, with no counterpart on the viewer-right panel.\"}], \"verdict\": \"fail\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "mismatched-pair",
+   "severity": "blocking",
+   "where": "Sneakers, toe caps and side panels",
+   "evidence": "The viewer-left shoe has a pale muted-teal toe band with a dark teal side panel, while the viewer-right shoe has a saturated dark teal toe band with a lighter side panel, so the pair's color blocking does not match."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "Tail, lower left behind the leg",
+   "evidence": "The tail sweeps well out to the viewer's left and curls up past the shoe, instead of staying directly behind the body as the spec asks."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "Both hands",
+   "evidence": "The hands show grooves and separate finger lobes beside the thumb, reading as partly fused fingers rather than the simple rounded mitten hands specified."
+  },
+  {
+   "category": "mismatched-pair",
+   "severity": "advisory",
+   "where": "Puffer vest, lower front panels",
+   "evidence": "The viewer-left panel has a faint slanted pocket-like crease cutting across the quilting, with no counterpart on the viewer-right panel."
+  }
+ ],
+ "verdict": "fail",
+ "model": "anthropic/claude-opus-5.6",
+ "image": "real_riff",
+ "run": 1
+}

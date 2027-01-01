@@ -1,0 +1,18 @@
+{
+ "seconds": 4.4,
+ "cost": 0.01576,
+ "raw": "{\"findings\": [{\"category\": \"construction\", \"severity\": \"blocking\", \"where\": \"Two iron hinges on top of the lid\", \"evidence\": \"Both hinge barrels sit on the upper face of the curved lid with their leaves fastened to lid planks, instead of spanning the lid-to-body seam along the back edge as the spec asks, so they could not let the lid open.\"}], \"verdict\": \"fail\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "construction",
+   "severity": "blocking",
+   "where": "Two iron hinges on top of the lid",
+   "evidence": "Both hinge barrels sit on the upper face of the curved lid with their leaves fastened to lid planks, instead of spanning the lid-to-body seam along the back edge as the spec asks, so they could not let the lid open."
+  }
+ ],
+ "verdict": "fail",
+ "model": "anthropic/claude-opus-5.6",
+ "image": "base_chest",
+ "run": 1
+}

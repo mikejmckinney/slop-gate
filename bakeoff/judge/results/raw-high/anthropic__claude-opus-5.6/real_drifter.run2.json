@@ -1,0 +1,24 @@
+{
+ "seconds": 6.3,
+ "cost": 0.02444,
+ "raw": "{\"findings\": [{\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"Both ear fins at the upper left and upper right of the shell\", \"evidence\": \"The appendages are thick, round-section cones curving upward to points, so they read as bull or devil horns rather than the short backward-curving ear fins in the spec.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"Underside between the two feet\", \"evidence\": \"The rose-red chin and shell panels run right down to the bottom of the body between the feet, with no visible tiny charcoal lower body as the spec asks, so the feet appear to attach directly under the shell.\"}], \"verdict\": \"pass\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "Both ear fins at the upper left and upper right of the shell",
+   "evidence": "The appendages are thick, round-section cones curving upward to points, so they read as bull or devil horns rather than the short backward-curving ear fins in the spec."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "Underside between the two feet",
+   "evidence": "The rose-red chin and shell panels run right down to the bottom of the body between the feet, with no visible tiny charcoal lower body as the spec asks, so the feet appear to attach directly under the shell."
+  }
+ ],
+ "verdict": "pass",
+ "model": "anthropic/claude-opus-5.6",
+ "image": "real_drifter",
+ "run": 2
+}

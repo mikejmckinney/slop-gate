@@ -1,0 +1,24 @@
+{
+ "seconds": 6.0,
+ "cost": 0.018352,
+ "raw": "{\"findings\": [{\"category\": \"mismatched-pair\", \"severity\": \"blocking\", \"where\": \"right-hand lens and frame of the goggles\", \"evidence\": \"The right lens is a rounded square in a flat brass frame with four corner screws, while the left is a round lens in a smooth circular brass rim, so they are not the two matching round lenses the spec asks for.\"}, {\"category\": \"lighting\", \"severity\": \"advisory\", \"where\": \"tabletop in front of and to the right of the goggles\", \"evidence\": \"The goggles and strap cast dark, crisp-edged shadows with bright sun patches between them, which reads as direct hard sunlight rather than the soft window light in the spec.\"}], \"verdict\": \"fail\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "mismatched-pair",
+   "severity": "blocking",
+   "where": "right-hand lens and frame of the goggles",
+   "evidence": "The right lens is a rounded square in a flat brass frame with four corner screws, while the left is a round lens in a smooth circular brass rim, so they are not the two matching round lenses the spec asks for."
+  },
+  {
+   "category": "lighting",
+   "severity": "advisory",
+   "where": "tabletop in front of and to the right of the goggles",
+   "evidence": "The goggles and strap cast dark, crisp-edged shadows with bright sun patches between them, which reads as direct hard sunlight rather than the soft window light in the spec."
+  }
+ ],
+ "verdict": "fail",
+ "model": "anthropic/claude-opus-5.6",
+ "image": "def_goggles_pair",
+ "run": 2
+}

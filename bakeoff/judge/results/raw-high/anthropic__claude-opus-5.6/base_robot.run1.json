@@ -1,0 +1,11 @@
+{
+ "seconds": 7.7,
+ "cost": 0.019176,
+ "raw": "{\"findings\": [], \"verdict\": \"pass\"}",
+ "error": null,
+ "findings": [],
+ "verdict": "pass",
+ "model": "anthropic/claude-opus-5.6",
+ "image": "base_robot",
+ "run": 1
+}

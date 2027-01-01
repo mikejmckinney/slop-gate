@@ -1,0 +1,42 @@
+{
+ "seconds": 9.0,
+ "cost": 0.0265,
+ "raw": "{\"findings\": [{\"category\": \"lighting\", \"severity\": \"blocking\", \"where\": \"Sky, upper left-center above the left stall awnings\", \"evidence\": \"The sun disc is visible in frame ahead of the camera, backlighting the street, while the spec places it high behind the viewer's left shoulder and therefore out of view.\"}, {\"category\": \"lighting\", \"severity\": \"blocking\", \"where\": \"Cobblestone street, center to lower right\", \"evidence\": \"A large, long shadow stretches across the paving toward the viewer and to the left of the right-hand stall, instead of short shadows falling forward and to the right, away from the camera.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"Whole scene, strongest on the left awnings and rooftops\", \"evidence\": \"The heavy amber cast and sun sitting just above the rooflines read as early morning or late afternoon rather than noon.\"}, {\"category\": \"cinematic-default\", \"severity\": \"advisory\", \"where\": \"Around the sun and along the left awning and roof edges\", \"evidence\": \"Strong bloom and golden haze wash out the roof edges and awning stripes, an effect the spec did not ask for.\"}, {\"category\": \"face\", \"severity\": \"advisory\", \"where\": \"Vendor behind the right-hand stall, temple and cheek beside the eye\", \"evidence\": \"An irregular red-orange patch sits on the side of his face like a wound or a texture error, with no matching light source or design reason.\"}], \"verdict\": \"fail\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "lighting",
+   "severity": "blocking",
+   "where": "Sky, upper left-center above the left stall awnings",
+   "evidence": "The sun disc is visible in frame ahead of the camera, backlighting the street, while the spec places it high behind the viewer's left shoulder and therefore out of view."
+  },
+  {
+   "category": "lighting",
+   "severity": "blocking",
+   "where": "Cobblestone street, center to lower right",
+   "evidence": "A large, long shadow stretches across the paving toward the viewer and to the left of the right-hand stall, instead of short shadows falling forward and to the right, away from the camera."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "Whole scene, strongest on the left awnings and rooftops",
+   "evidence": "The heavy amber cast and sun sitting just above the rooflines read as early morning or late afternoon rather than noon."
+  },
+  {
+   "category": "cinematic-default",
+   "severity": "advisory",
+   "where": "Around the sun and along the left awning and roof edges",
+   "evidence": "Strong bloom and golden haze wash out the roof edges and awning stripes, an effect the spec did not ask for."
+  },
+  {
+   "category": "face",
+   "severity": "advisory",
+   "where": "Vendor behind the right-hand stall, temple and cheek beside the eye",
+   "evidence": "An irregular red-orange patch sits on the side of his face like a wound or a texture error, with no matching light source or design reason."
+  }
+ ],
+ "verdict": "fail",
+ "model": "anthropic/claude-opus-5.6",
+ "image": "def_street_light",
+ "run": 1
+}

@@ -1,0 +1,24 @@
+{
+ "seconds": 7.9,
+ "cost": 0.022736,
+ "raw": "{\"findings\": [{\"category\": \"spec-mismatch\", \"severity\": \"blocking\", \"where\": \"bottom edge of the frame, below the waist sash\", \"evidence\": \"The figure is cut off at the red waist sash, with no hips, legs, or feet visible, although the spec asks for a full body.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"blocking\", \"where\": \"raised open hand at upper left and staff hand at lower right\", \"evidence\": \"The ninja faces the viewer and raises the anatomical right hand (on the viewer's left, thumb toward the head) while the left hand grips the staff, reversing the hand assignment in the spec.\"}], \"verdict\": \"fail\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "spec-mismatch",
+   "severity": "blocking",
+   "where": "bottom edge of the frame, below the waist sash",
+   "evidence": "The figure is cut off at the red waist sash, with no hips, legs, or feet visible, although the spec asks for a full body."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "blocking",
+   "where": "raised open hand at upper left and staff hand at lower right",
+   "evidence": "The ninja faces the viewer and raises the anatomical right hand (on the viewer's left, thumb toward the head) while the left hand grips the staff, reversing the hand assignment in the spec."
+  }
+ ],
+ "verdict": "fail",
+ "model": "anthropic/claude-opus-5.6",
+ "image": "base_ninja",
+ "run": 1
+}

@@ -1,0 +1,30 @@
+{
+ "seconds": 8.9,
+ "cost": 0.026196,
+ "raw": "{\"findings\": [{\"category\": \"face\", \"severity\": \"blocking\", \"where\": \"Eyes in the hood opening\", \"evidence\": \"The eye on the image left is a large, round, wide-open white with a small pupil pointing up, while the other is a narrow, realistic squint looking sideways, so the two differ in scale, style, and gaze.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"blocking\", \"where\": \"Bottom edge of the frame\", \"evidence\": \"The figure is cropped just below the red waist sash, with no legs or feet visible, although the spec asks for a full-body character.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"Raised open hand and staff hand\", \"evidence\": \"The raised palm is on the image left with its thumb toward the head, making it the character's right hand, and the staff is in his left, which swaps the spec's hands unless it meant the viewer's left and right.\"}], \"verdict\": \"fail\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "face",
+   "severity": "blocking",
+   "where": "Eyes in the hood opening",
+   "evidence": "The eye on the image left is a large, round, wide-open white with a small pupil pointing up, while the other is a narrow, realistic squint looking sideways, so the two differ in scale, style, and gaze."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "blocking",
+   "where": "Bottom edge of the frame",
+   "evidence": "The figure is cropped just below the red waist sash, with no legs or feet visible, although the spec asks for a full-body character."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "Raised open hand and staff hand",
+   "evidence": "The raised palm is on the image left with its thumb toward the head, making it the character's right hand, and the staff is in his left, which swaps the spec's hands unless it meant the viewer's left and right."
+  }
+ ],
+ "verdict": "fail",
+ "model": "anthropic/claude-opus-5.6",
+ "image": "def_ninja_eyes",
+ "run": 1
+}

@@ -1,0 +1,42 @@
+{
+ "seconds": 10.7,
+ "cost": 0.034484,
+ "raw": "{\"findings\": [{\"category\": \"construction\", \"severity\": \"blocking\", \"where\": \"Copper belt buckle at center of waist\", \"evidence\": \"The buckle has two short copper stubs poking inward from the left and right sides of the frame with a gap between them, instead of one continuous prong crossing to the opposite bar, so it could not fasten the belt.\"}, {\"category\": \"construction\", \"severity\": \"advisory\", \"where\": \"Belt strap on both sides of the buckle\", \"evidence\": \"Belt holes appear on both sides of the buckle and are irregular, with a single round hole on the left and near right but a broken double mark farther right, so they do not read as a working row of holes.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"Horns on top of the head\", \"evidence\": \"The horns rise upward and curve inward to fairly pointed tips with ridged bands, rather than being short, rounded and swept back as specified.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"Overall body orientation\", \"evidence\": \"The torso, belt and boots are turned visibly more than the 10 degrees requested, with the buckle and bib shifted well to the left and much more of one side of the apron showing.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"Legs between apron hem and boot cuffs\", \"evidence\": \"Only a short band of dark leg shows between the low apron skirt and the thick boot cuffs, so the legs read as stubby rather than substantial and clearly readable for a walk or run.\"}], \"verdict\": \"fail\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "construction",
+   "severity": "blocking",
+   "where": "Copper belt buckle at center of waist",
+   "evidence": "The buckle has two short copper stubs poking inward from the left and right sides of the frame with a gap between them, instead of one continuous prong crossing to the opposite bar, so it could not fasten the belt."
+  },
+  {
+   "category": "construction",
+   "severity": "advisory",
+   "where": "Belt strap on both sides of the buckle",
+   "evidence": "Belt holes appear on both sides of the buckle and are irregular, with a single round hole on the left and near right but a broken double mark farther right, so they do not read as a working row of holes."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "Horns on top of the head",
+   "evidence": "The horns rise upward and curve inward to fairly pointed tips with ridged bands, rather than being short, rounded and swept back as specified."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "Overall body orientation",
+   "evidence": "The torso, belt and boots are turned visibly more than the 10 degrees requested, with the buckle and bib shifted well to the left and much more of one side of the apron showing."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "Legs between apron hem and boot cuffs",
+   "evidence": "Only a short band of dark leg shows between the low apron skirt and the thick boot cuffs, so the legs read as stubby rather than substantial and clearly readable for a walk or run."
+  }
+ ],
+ "verdict": "fail",
+ "model": "anthropic/claude-opus-5.6",
+ "image": "real_cinder",
+ "run": 2
+}

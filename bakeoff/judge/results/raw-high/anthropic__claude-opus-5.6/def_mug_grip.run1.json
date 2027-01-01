@@ -1,0 +1,24 @@
+{
+ "seconds": 9.5,
+ "cost": 0.02666,
+ "raw": "{\"findings\": [{\"category\": \"hands-limbs\", \"severity\": \"blocking\", \"where\": \"Middle finger, extended across the front of the mug\", \"evidence\": \"The middle finger sticks straight out to the left with its fingernail facing the viewer, although the palm side of the hand faces the viewer, so an extended finger should show its pad; the finger is anatomically reversed.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"blocking\", \"where\": \"Middle finger and mug handle\", \"evidence\": \"The spec asks for fingers wrapped around the handle, but the middle finger passes through the handle loop and lies straight against the mug body while the other fingers curl.\"}], \"verdict\": \"fail\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "hands-limbs",
+   "severity": "blocking",
+   "where": "Middle finger, extended across the front of the mug",
+   "evidence": "The middle finger sticks straight out to the left with its fingernail facing the viewer, although the palm side of the hand faces the viewer, so an extended finger should show its pad; the finger is anatomically reversed."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "blocking",
+   "where": "Middle finger and mug handle",
+   "evidence": "The spec asks for fingers wrapped around the handle, but the middle finger passes through the handle loop and lies straight against the mug body while the other fingers curl."
+  }
+ ],
+ "verdict": "fail",
+ "model": "anthropic/claude-opus-5.6",
+ "image": "def_mug_grip",
+ "run": 1
+}

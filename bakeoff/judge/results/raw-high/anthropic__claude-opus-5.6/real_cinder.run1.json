@@ -1,0 +1,48 @@
+{
+ "seconds": 12.1,
+ "cost": 0.037884,
+ "raw": "{\"findings\": [{\"category\": \"construction\", \"severity\": \"blocking\", \"where\": \"Copper belt buckle at the waist\", \"evidence\": \"The buckle has two short prong stubs, one on the left bar and one on the right, with no single prong crossing the frame to the opposite side, so it could not fasten the belt as drawn.\"}, {\"category\": \"construction\", \"severity\": \"advisory\", \"where\": \"Belt holes either side of the buckle\", \"evidence\": \"Punched holes appear on both sides of the buckle, and the one at far right breaks into an irregular double mark instead of a clean round hole matching the others.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"Horns on top of the head\", \"evidence\": \"The horns are tall, ringed, and curve upward to narrow tips, while the spec asks for two short, rounded, swept-back horns.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"Shoulder on the image right, beside the apron strap\", \"evidence\": \"A curved seam separates the upper arm from the torso like an articulated toy's shoulder joint, although the spec forbids exposed joints.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"Legs between the apron hem and boot cuffs\", \"evidence\": \"Only a short band of leg shows between the low apron skirt and the thick boot cuffs, so the legs read as stubby rather than substantial enough for a believable walk or run.\"}, {\"category\": \"mixed-medium\", \"severity\": \"advisory\", \"where\": \"Apron, gloves, and boots compared with the head and arms\", \"evidence\": \"The apron, gloves, and boots have realistic leather grain, scuffs, and fine stitching, while the head and arms are smooth matte vinyl, so they look like different materials rather than one painted toy.\"}], \"verdict\": \"fail\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "construction",
+   "severity": "blocking",
+   "where": "Copper belt buckle at the waist",
+   "evidence": "The buckle has two short prong stubs, one on the left bar and one on the right, with no single prong crossing the frame to the opposite side, so it could not fasten the belt as drawn."
+  },
+  {
+   "category": "construction",
+   "severity": "advisory",
+   "where": "Belt holes either side of the buckle",
+   "evidence": "Punched holes appear on both sides of the buckle, and the one at far right breaks into an irregular double mark instead of a clean round hole matching the others."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "Horns on top of the head",
+   "evidence": "The horns are tall, ringed, and curve upward to narrow tips, while the spec asks for two short, rounded, swept-back horns."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "Shoulder on the image right, beside the apron strap",
+   "evidence": "A curved seam separates the upper arm from the torso like an articulated toy's shoulder joint, although the spec forbids exposed joints."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "Legs between the apron hem and boot cuffs",
+   "evidence": "Only a short band of leg shows between the low apron skirt and the thick boot cuffs, so the legs read as stubby rather than substantial enough for a believable walk or run."
+  },
+  {
+   "category": "mixed-medium",
+   "severity": "advisory",
+   "where": "Apron, gloves, and boots compared with the head and arms",
+   "evidence": "The apron, gloves, and boots have realistic leather grain, scuffs, and fine stitching, while the head and arms are smooth matte vinyl, so they look like different materials rather than one painted toy."
+  }
+ ],
+ "verdict": "fail",
+ "model": "anthropic/claude-opus-5.6",
+ "image": "real_cinder",
+ "run": 1
+}

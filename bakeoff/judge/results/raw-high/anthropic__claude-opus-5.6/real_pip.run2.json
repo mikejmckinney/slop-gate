@@ -1,0 +1,30 @@
+{
+ "seconds": 11.7,
+ "cost": 0.03616,
+ "raw": "{\"findings\": [{\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"side panels of both yellow sneakers\", \"evidence\": \"A raised, curved swoosh-like shape on the side of each shoe resembles a real sportswear brand mark, although the spec forbids logos.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"legs between the shorts' cuffs and the socks\", \"evidence\": \"Only a short, smooth orange cylinder shows on each leg, with no knee form visible, although the spec asks for recognizable knees.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"both cream hands\", \"evidence\": \"The hands show grooves separating individual curled fingers, so they read as gloves or bare paws rather than the simple mittens in the spec.\"}], \"verdict\": \"pass\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "side panels of both yellow sneakers",
+   "evidence": "A raised, curved swoosh-like shape on the side of each shoe resembles a real sportswear brand mark, although the spec forbids logos."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "legs between the shorts' cuffs and the socks",
+   "evidence": "Only a short, smooth orange cylinder shows on each leg, with no knee form visible, although the spec asks for recognizable knees."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "both cream hands",
+   "evidence": "The hands show grooves separating individual curled fingers, so they read as gloves or bare paws rather than the simple mittens in the spec."
+  }
+ ],
+ "verdict": "pass",
+ "model": "anthropic/claude-opus-5.6",
+ "image": "real_pip",
+ "run": 2
+}

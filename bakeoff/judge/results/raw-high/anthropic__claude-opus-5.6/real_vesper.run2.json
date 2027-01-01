@@ -1,0 +1,24 @@
+{
+ "seconds": 9.0,
+ "cost": 0.029356,
+ "raw": "{\"findings\": [{\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"whole figure, most visible in the head and coat front\", \"evidence\": \"The nose, button line and coat opening sit well left of center and the far ear is mostly hidden while the near ear is fully shown, so the turn reads as roughly 20-30 degrees instead of the near-front 10 degrees specified.\"}, {\"category\": \"hands-limbs\", \"severity\": \"advisory\", \"where\": \"mitten on the viewer's left\", \"evidence\": \"The inner side of the mitten shows a thumb lobe plus another small rounded lobe behind it, so the thumb and palm shape is ambiguous and does not read as clearly as the simple two-lobe mitten on the other hand.\"}], \"verdict\": \"pass\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "whole figure, most visible in the head and coat front",
+   "evidence": "The nose, button line and coat opening sit well left of center and the far ear is mostly hidden while the near ear is fully shown, so the turn reads as roughly 20-30 degrees instead of the near-front 10 degrees specified."
+  },
+  {
+   "category": "hands-limbs",
+   "severity": "advisory",
+   "where": "mitten on the viewer's left",
+   "evidence": "The inner side of the mitten shows a thumb lobe plus another small rounded lobe behind it, so the thumb and palm shape is ambiguous and does not read as clearly as the simple two-lobe mitten on the other hand."
+  }
+ ],
+ "verdict": "pass",
+ "model": "anthropic/claude-opus-5.6",
+ "image": "real_vesper",
+ "run": 2
+}

@@ -1,0 +1,30 @@
+{
+ "seconds": 8.1,
+ "cost": 0.025696,
+ "raw": "{\"findings\": [{\"category\": \"face\", \"severity\": \"blocking\", \"where\": \"Eyes, in the opening of the mask\", \"evidence\": \"The eye on the viewer's left is a wide, round, lidless-looking white ball with a tiny pupil, while the other is a narrowed, lidded eye glancing sideways, so the two differ in size, shape, and gaze.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"blocking\", \"where\": \"Bottom edge of the frame\", \"evidence\": \"The figure is cut off just below the red waist sash, with no legs or feet visible, although the spec asks for full body.\"}, {\"category\": \"spec-mismatch\", \"severity\": \"advisory\", \"where\": \"Raised open hand and staff hand\", \"evidence\": \"The raised palm is the character's right hand and the staff is in the character's left, the reverse of the spec unless its left and right meant the viewer's sides.\"}], \"verdict\": \"fail\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "face",
+   "severity": "blocking",
+   "where": "Eyes, in the opening of the mask",
+   "evidence": "The eye on the viewer's left is a wide, round, lidless-looking white ball with a tiny pupil, while the other is a narrowed, lidded eye glancing sideways, so the two differ in size, shape, and gaze."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "blocking",
+   "where": "Bottom edge of the frame",
+   "evidence": "The figure is cut off just below the red waist sash, with no legs or feet visible, although the spec asks for full body."
+  },
+  {
+   "category": "spec-mismatch",
+   "severity": "advisory",
+   "where": "Raised open hand and staff hand",
+   "evidence": "The raised palm is the character's right hand and the staff is in the character's left, the reverse of the spec unless its left and right meant the viewer's sides."
+  }
+ ],
+ "verdict": "fail",
+ "model": "anthropic/claude-opus-5.6",
+ "image": "def_ninja_eyes",
+ "run": 2
+}

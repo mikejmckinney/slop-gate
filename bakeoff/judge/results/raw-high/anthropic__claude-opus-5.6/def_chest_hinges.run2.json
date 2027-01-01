@@ -1,0 +1,30 @@
+{
+ "seconds": 7.3,
+ "cost": 0.02202,
+ "raw": "{\"findings\": [{\"category\": \"count-repetition\", \"severity\": \"blocking\", \"where\": \"Front face of the chest, left and right of the latch\", \"evidence\": \"Two extra iron hinges are mounted on the front in addition to the two at the top rear, making four visible hinges where the spec asks for two along the back edge.\"}, {\"category\": \"construction\", \"severity\": \"blocking\", \"where\": \"Front hinges across the seam between lid and body\", \"evidence\": \"Both front hinges are riveted to the lid above and the body below, on the same side as the latch, so they would pin the front edge shut and the lid could not open from the back hinges.\"}, {\"category\": \"construction\", \"severity\": \"advisory\", \"where\": \"Two hinges on the top of the lid\", \"evidence\": \"The hinge barrels sit on the upper curve of the lid, where there is no lid-to-body seam, so they have no visible joint to pivot and do not read as back-edge hinges.\"}], \"verdict\": \"fail\"}",
+ "error": null,
+ "findings": [
+  {
+   "category": "count-repetition",
+   "severity": "blocking",
+   "where": "Front face of the chest, left and right of the latch",
+   "evidence": "Two extra iron hinges are mounted on the front in addition to the two at the top rear, making four visible hinges where the spec asks for two along the back edge."
+  },
+  {
+   "category": "construction",
+   "severity": "blocking",
+   "where": "Front hinges across the seam between lid and body",
+   "evidence": "Both front hinges are riveted to the lid above and the body below, on the same side as the latch, so they would pin the front edge shut and the lid could not open from the back hinges."
+  },
+  {
+   "category": "construction",
+   "severity": "advisory",
+   "where": "Two hinges on the top of the lid",
+   "evidence": "The hinge barrels sit on the upper curve of the lid, where there is no lid-to-body seam, so they have no visible joint to pivot and do not read as back-edge hinges."
+  }
+ ],
+ "verdict": "fail",
+ "model": "anthropic/claude-opus-5.6",
+ "image": "def_chest_hinges",
+ "run": 2
+}
