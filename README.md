@@ -53,7 +53,7 @@ download as its `action.yml`, at the ref in your `uses:` line:
 | Action | `uses:` | Job permissions | Checkout |
 |---|---|---|---|
 | PR gate | `mikejmckinney/slop-gate@v1` | `contents: read`, `pull-requests: write` | PR head, `fetch-depth: 0` |
-| Image and audio review | `mikejmckinney/slop-gate/judge@v1` | `contents: read`, `pull-requests: write` | PR head, `fetch-depth: 0` |
+| Image, audio and documentation review | `mikejmckinney/slop-gate/judge@v1` | `contents: read`, `pull-requests: write` | PR head, `fetch-depth: 0` |
 | Whole-repo audit | `mikejmckinney/slop-gate/audit@v1` | `contents: read` | any depth |
 | Footer removal | `mikejmckinney/slop-gate/footer@v1` | `contents: read`, `issues: write`, `pull-requests: write` | none |
 
@@ -365,6 +365,7 @@ effects, and cover the defects a measurement can find:
 
 | Rule | Finds | Doesn't find |
 |---|---|---|
+| `audio-unreadable` | An error: the file doesn't decode, has no audio stream, or isn't a WAV, MP3, Ogg, FLAC, MP4/M4A or AAC file inside, such as a text playlist renamed `.wav` | One of those formats under another's extension, such as an MP3 named `.wav` |
 | `dropout` | 20 ms or more of digital silence with sound on both sides | Quiet passages and deliberate stops at a lower level |
 | `cut-off-ending` | Sound that stops within 12 dB of the file's average level, a severed tail | Loops, once the manifest says `loop: true` |
 | `starts-mid-waveform` | A first sample above 5% of full scale, which clicks on playback | |
@@ -541,6 +542,58 @@ bakeoff.
   `judge.transcribe_model` or `judge.max_audio` in `.slop-gate.yml` to change
   that.
 
+## Documentation check (advisory)
+
+A readme goes wrong when the code moves and the sentence stays. Name the
+documents to watch, and the `slop-judge` job also asks a model which of their
+statements a PR leaves false:
+
+```yaml
+judge:
+  docs: [README.md, "docs/**/*.md"]
+```
+
+It is off until you set `judge.docs`. The model gets the whole document and the
+PR's diff, without drawings, JSON, CSV and lock files.
+
+- **A finding has to quote the document and name a line of code.** Both are
+  looked up before it is reported. One that quotes words the document does not
+  have, or a line that is not there, is left out and counted.
+- **It reports what is false, not what is missing.** A new feature the readme
+  does not mention yet is not a finding.
+- **To check a whole document once**, run `python -m slopgate facts README.md`
+  with `OPENROUTER_API_KEY` set. A model picks up to 60 statements, the code
+  that settles each is searched for, and the model rules on what it is shown.
+  What that does not settle is listed as such. It is only shown files that git
+  tracks, and never one that `exclude` names, a document, a lock file, an SVG
+  or an env file (`.env`, `.env.local`, `prod.env.local`).
+- **It never blocks.** `judge.docs_models` sets the models, by default
+  `anthropic/claude-opus-5.6` alone.
+
+This is what it wrote when three limits in this repository's code were lowered
+and this readme was left alone (all four are right, 8 cents):
+
+| Line | The document says | The code | Where |
+|---|---|---|---|
+| 488 | 5 sets a run (`judge.max_sets`) | By default at most 3 sets are sent per run (DEFAULT_MAX_SETS = 3). | `slopgate/judge.py:254` |
+| 499 | At most 20 images per run by default | The default cap is 12 images per run (DEFAULT_MAX_IMAGES = 12). | `slopgate/judge.py:491` |
+| 502 | most 20 images and 60 sheet cells to two models | With the defaults a run is capped at 12 images, not 20, alongside the sheet cells. | `slopgate/judge.py:491` |
+| 539 | At most 10 audio files per run | The default cap is 6 audio files per run (DEFAULT_MAX_AUDIO = 6). | `slopgate/listen.py:92` |
+
+It was also tried on five past changes to a private repository with a
+4,000-line readme. Opus 5.6 listed 11 false statements and
+`google/gemini-4-argon` seven of the same 11. Each was looked up by hand, and
+all were false. `google/gemini-4-neon` returned nothing readable on two of
+three. That is one run, so expect misses. Cost follows the document's length:
+about 45 cents a push with that readme (235,000 characters), and every document
+that `judge.docs` matches is a call of its own.
+
+The whole-document run is slower, dearer and less sure. On the same readme with
+Argon it took about nine minutes and $5.35. Of 60 statements 45 matched the
+code, 11 were not settled, and four were called false. Three of those were. The
+fourth was right, and the line that proved it was not in what the model was
+shown.
+
 ## Settings to pair with it
 
 - **Attribution at the source.** In Claude Code's `.claude/settings.json`,
@@ -635,7 +688,9 @@ aren't on `PATH`.
 These checks are patterns, not authorship detection, and plenty of human
 writing trips them. They also miss what needs judgment: invented citations
 and statistics, paragraphs that repeat each other, comments that restate the
-code. Image defects such as malformed hands or garbled lettering get the
+code. Whether a readme is still true is the advisory
+[documentation check](#documentation-check-advisory)'s job, and it reads only
+the documents you name. Image defects such as malformed hands or garbled lettering get the
 advisory vision review described above, which is a second opinion, not a gate.
 
 Video checks read metadata and frame statistics. They can't judge flicker,

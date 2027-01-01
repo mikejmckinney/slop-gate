@@ -89,6 +89,8 @@ def load(repo: Path) -> Config:
         "audio_models",
         "transcribe_model",
         "max_audio",
+        "docs",
+        "docs_models",
     }
     unknown_judge = set(cfg.judge) - judge_keys
     if unknown_judge:
@@ -101,6 +103,13 @@ def load(repo: Path) -> Config:
         value = cfg.judge[key]
         if isinstance(value, bool) or not isinstance(value, int) or value < 0:
             raise ValueError(f"{CONFIG_NAME}: judge.{key} must be a whole number, 0 or more (got {value!r})")
+    # A string would be read as a list of its letters, and match nothing.
+    for key in ("docs", "docs_models"):
+        value = cfg.judge.get(key, [""])
+        if not isinstance(value, list) or not value or not all(isinstance(v, str) for v in value):
+            raise ValueError(
+                f"{CONFIG_NAME}: judge.{key} must be a list with at least one entry (got {value!r})"
+            )
     effort = cfg.judge.get("reasoning_effort", "high")
     if effort not in JUDGE_EFFORTS:
         raise ValueError(f"{CONFIG_NAME}: judge.reasoning_effort must be one of {list(JUDGE_EFFORTS)}")

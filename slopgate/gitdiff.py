@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import re
 import subprocess
+from collections.abc import Callable
 from pathlib import Path
 
 # None means "the whole file is in scope" (new binary file, or --all mode).
@@ -91,6 +92,36 @@ def changed_lines(repo: Path, base: str, head: str) -> ChangedLines:
         head,
     )
     return parse_unified_diff(diff)
+
+
+def numbered_patch(repo: Path, base: str, head: str, skip: Callable[[str], bool]) -> str:
+    """The change as a patch whose kept and added lines carry their line number in `head`.
+
+    A reader who has to point at a line should not have to count down from the
+    hunk header to find its number. Files `skip` names are left out.
+    """
+    merge_base = _git(repo, "merge-base", base, head).strip()
+    diff = _git(repo, "diff", "--no-color", "--no-ext-diff", "--find-renames", merge_base, head)
+    out: list[str] = []
+    for part in re.split(r"^(?=diff --git )", diff, flags=re.MULTILINE):
+        # Only the header: a removed line that starts with "-- " looks the same as a file name.
+        header = part.split("\n@@ ", 1)[0]
+        names = re.findall(r"^(?:---|\+\+\+) (.+)$", header, flags=re.MULTILINE)
+        paths = [_unquote(n)[2:] for n in names if n != "/dev/null"]
+        if not paths or any(skip(p) for p in paths):
+            continue
+        out.append(f"=== {paths[-1]}" + (" (deleted)" if names[1:] == ["/dev/null"] else ""))
+        n = 0
+        for line in part.split("\n"):
+            if m := _HUNK.match(line):
+                n = int(m.group(1))
+                out.append("...")
+            elif n and line[:1] in ("+", " "):
+                out.append(f"{line[0]} {n}: {line[1:]}")
+                n += 1
+            elif n and line[:1] == "-":
+                out.append(f"- {line[1:]}")
+    return "\n".join(out)
 
 
 def all_files(repo: Path) -> ChangedLines:

@@ -9,8 +9,8 @@ from unittest import mock
 import numpy as np
 from PIL import Image
 
-from slopgate import media_init
-from slopgate.media import check_audio, check_image, rules_for
+from slopgate import listen, media, media_init
+from slopgate.media import AUDIO_EXTS, check_audio, check_image, rules_for
 from tests.fake_tools import FakeToolMixin
 
 SR = 44100
@@ -260,6 +260,59 @@ class AudioDefectTests(unittest.TestCase):
         flat = self.music(40.0) * 0.5
         self.assertNotIn("flat-dynamics", self.check("song.wav", flat))
         self.assertIn("flat-dynamics", self.check("song.wav", flat, min_loudness_range_lu=8))
+
+
+@unittest.skipUnless(REAL_FFMPEG and REAL_FFPROBE, "ffmpeg not installed")
+class DisguisedAudioTests(unittest.TestCase):
+    """ffmpeg picks a reader from a file's bytes, so a text playlist named .wav used to be
+    measured as the audio file it lists."""
+
+    PLAYLISTS = {
+        "concat script": "ffconcat version 1.0\nfile real.wav\n",
+        "HLS playlist": "#EXTM3U\n#EXT-X-TARGETDURATION:2\n#EXTINF:2.0,\nreal.wav\n#EXT-X-ENDLIST\n",
+    }
+
+    def setUp(self):
+        self.dir = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, self.dir)
+        self.real = self.dir / "real.wav"
+        write_wav(self.real, decaying(2.0))
+
+    def playlist(self, text):
+        path = self.dir / "fake.wav"
+        path.write_text(text)
+        return path
+
+    def test_a_playlist_is_reported_as_unreadable(self):
+        for name, text in self.PLAYLISTS.items():
+            with self.subTest(name):
+                path = self.playlist(text)
+                [found] = check_audio(path, path.name, rules_for(path.name, {}))
+                self.assertEqual((found.rule, found.severity), ("audio-unreadable", "error"))
+
+    def test_every_read_refuses_a_playlist(self):
+        path = self.playlist(self.PLAYLISTS["concat script"])
+        reads = {
+            "probe": media._probe,
+            "decode": lambda p: media._decode(p, SR, 1),
+            "loudness": media._ebur128,
+            "listening review": lambda p: listen._encode(p, "wav"),
+        }
+        for name, read in reads.items():
+            with self.subTest(name):
+                read(self.real)
+                with self.assertRaises((RuntimeError, subprocess.CalledProcessError)):
+                    read(path)
+        self.assertIsNotNone(listen.duration(self.real))
+        self.assertIsNone(listen.duration(path))
+
+    def test_every_audio_extension_is_still_read(self):
+        for ext in sorted(AUDIO_EXTS):
+            with self.subTest(ext):
+                path = self.dir / f"clip{ext}"
+                subprocess.run([REAL_FFMPEG, "-v", "error", "-i", str(self.real), str(path)], check=True)
+                found = rule_ids(check_audio(path, path.name, rules_for(path.name, {})))
+                self.assertFalse(found & {"audio-unreadable", "audio-check-failed"}, found)
 
 
 def only_when(arg: str, body: str, real: str) -> str:
