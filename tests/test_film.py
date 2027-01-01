@@ -109,7 +109,7 @@ class FilmTest(unittest.TestCase):
 
         text = film.report(self.run_film(call))
         self.assertIn("all 1 stills look the same as before", text)
-        self.assertIn("No flashes, shaking or uneven steps.", text)
+        self.assertIn("Nothing was measured in these films.", text)
 
     def test_only_what_went_missing_counts(self):
         for before, after, reported in [
@@ -151,7 +151,7 @@ class FilmTest(unittest.TestCase):
     def test_model_text_cannot_add_html_or_notify_anybody(self):
         finding = {"still": 1, "kind": "other", "claim": "<img src=x> ask @somebody\n# now", "evidence": ""}
         text = film.report(self.run_film(self.reply([finding])))
-        self.assertIn("&lt;img src=x> ask @\u200bsomebody # now", text)
+        self.assertIn("- &lt;img src=x> ask @\u200bsomebody # now\n", text)
 
     def test_an_outage_keeps_what_was_measured(self):
         def call(*_):
@@ -159,21 +159,91 @@ class FilmTest(unittest.TestCase):
 
         text = film.report(self.run_film(call))
         self.assertIn("9% of the picture flashes.", text)
-        self.assertIn("The review failed: maker/model: HTTP 503", text)
+        self.assertIn("The review failed: RuntimeError: maker/model: HTTP 503", text)
+
+    def test_measured_and_found_nothing_is_not_the_same_as_not_measured(self):
+        for scene, measured in zip(self.scenes, ([], None), strict=True):
+            scene["measured"] = measured
+        self.write()
+        text = film.report(self.run_film(self.reply()))
+        self.assertIn("Nothing found in the 1 of 2 scenes that were measured.", text)
+
+    def test_scenes_without_stills_are_called_unreviewed(self):
+        for scene in self.scenes:
+            scene.pop("stills")
+        self.write()
+        text = film.report(self.run_film(lambda *_: self.fail("the model was called")))
+        self.assertIn("Not reviewed: there are no stills in these scenes.", text)
+        self.assertNotIn("look the same", text)
+
+    def test_a_clean_answer_says_how_much_was_looked_at(self):
+        text = film.report(self.run_film(self.reply()))
+        self.assertIn(
+            "No defects seen in the 2 sent, and nothing lost of the 2 things that must be visible in them.",
+            text,
+        )
+
+    def test_a_new_scene_is_asked_without_a_before(self):
+        self.scenes = [
+            {"title": "New", "stills": [{"at_s": 1, "after": "new-after.jpg", "must": ["a lamp", "a door"]}]}
+        ]
+        self.write()
+        for before in (None, "no", "yes"):
+            text = film.report(self.run_film(self.reply(visible=((before, "no"), (before, "partly")))))
+            self.assertIn('Must be visible: a lamp. _Asked whether it is, "no"._', text)
+            self.assertNotIn("a door", text)
+            self.assertNotIn("None", text)
 
     def test_a_reply_must_answer_for_everything_it_was_asked(self):
-        stills = [{"must": ["a lamp", "a door"]}]
-        with self.assertRaisesRegex(ValueError, "no answer for thing 2"):
-            film.parse(
-                '{"findings": [], "visible": [{"still": 1, "thing": 1, "before": "yes", "after": "yes"}]}',
-                stills,
-            )
-        with self.assertRaisesRegex(ValueError, "bad finding"):
-            film.parse('{"findings": [{"still": 2, "claim": "x"}], "visible": []}', stills)
+        stills = [{"must": ["a lamp", "a door"], "before": "x.jpg"}]
+        full = {"still": 1, "thing": 1, "before": "yes", "after": "partly"}
+        for visible in (
+            [full],
+            [full, {"still": 1, "thing": 2, "after": "yes"}],
+            [full, {"still": 1, "thing": 2, "before": "maybe", "after": "yes"}],
+            [full, {"still": 1, "thing": 2, "before": "yes"}],
+        ):
+            with self.assertRaisesRegex(ValueError, "no full answer for thing 2"):
+                film.parse(json.dumps({"findings": [], "visible": visible}), stills)
+        for reply in (
+            {"findings": [{"still": 2, "claim": "x"}], "visible": []},
+            {"findings": ["x"], "visible": []},
+            {"findings": [], "visible": ["x"]},
+            {"findings": [], "visible": None},
+            {"findings": {}, "visible": []},
+            {"visible": []},
+        ):
+            with self.assertRaises(ValueError, msg=str(reply)):
+                film.parse(json.dumps(reply), stills)
+
+    def test_no_failure_of_the_model_loses_what_was_measured(self):
+        for error in (
+            KeyError("choices"),
+            IndexError("0"),
+            TypeError("x"),
+            ValueError("not JSON"),
+            TimeoutError("t"),
+        ):
+
+            def call(*_, error=error):
+                raise error
+
+            text = film.report(self.run_film(call))
+            self.assertIn("9% of the picture flashes.", text)
+            self.assertIn(f"The review failed: {type(error).__name__}", text)
 
     def test_files_outside_the_folder_are_refused(self):
         (self.dir / "link.jpg").symlink_to("/etc/hostname")
-        for name in ("../secret.jpg", "/etc/passwd", "a/b.jpg", "missing.jpg", "link.jpg", "page.html", 7):
+        for name in (
+            "../secret.jpg",
+            "/etc/passwd",
+            "a/b.jpg",
+            "missing.jpg",
+            "link.jpg",
+            "board.mp4",
+            7,
+            None,
+        ):
             self.scenes[0]["stills"][0]["after"] = name
             self.write()
             with self.assertRaises(ValueError, msg=str(name)):

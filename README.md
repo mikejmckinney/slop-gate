@@ -544,8 +544,9 @@ which scenes matter. It hands over a folder with a `scenes.json`:
 }
 ```
 
-`film`, `measured`, `must` and `before` can be left out; `before` is missing when
-the scene is new. Files are pictures (`.jpg`, `.png`, `.webp`) and films (`.mp4`,
+`film`, `measured`, `must` and `before` can be left out. An empty `measured` list says
+the scene was measured and nothing was found; without one the comment says nobody
+measured. `before` is missing when the scene is new. Files are pictures (`.jpg`, `.png`, `.webp`) and films (`.mp4`,
 `.webm`) in the folder itself.
 
 Film in one job and report from another that checks nothing out, so the PR's
@@ -584,7 +585,7 @@ the comment has the words and no films or pictures.
 - **It never blocks**, and an outage of the model still posts what was measured.
 - **Tried on one game** on 2027-01-02: it named ten faults out of ten put in on
   purpose (flames not drawn, characters facing backwards, a minimap upside down)
-  and both visible faults of a real change, in two runs out of two. It had
+  and both visible faults of a real change, in three runs out of three. It had
   nothing to say about three harmless changes. All of these were plain to see,
   so expect it to miss subtler ones. Three stills cost about 3 cents, and a film
   of five scenes where most changed about 10.
