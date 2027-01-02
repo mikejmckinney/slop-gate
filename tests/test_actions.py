@@ -98,6 +98,58 @@ class ActionsTest(unittest.TestCase):
             nested = "/" in name
             self.assertEqual('"$ACTION_DIR/.."' in first["run"], nested, name)
 
+    def test_which_events_the_reviews_run_on(self):
+        def decides(name, **env):
+            pre = next(s for s in steps(load(ACTIONS[name])) if s.get("id") == "pre")
+            with tempfile.TemporaryDirectory() as folder:
+                out = Path(folder, "out")
+                given = {
+                    "ACTION_DIR": str(ROOT / "film"),
+                    "GITHUB_ENV": str(Path(folder, "env")),
+                    "GITHUB_OUTPUT": str(out),
+                }
+                # The checkout a judge needs is this repository's own.
+                head = subprocess.run(
+                    ["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True, check=True
+                ).stdout.strip()
+                given |= {
+                    "KEY": "key",
+                    "PR_NUMBER": "7",
+                    "BASE_SHA": head,
+                    "HEAD_SHA": head,
+                    "PATH": os.environ["PATH"],
+                }
+                ran = subprocess.run(
+                    ["bash", "-e", "-c", pre["run"]],
+                    cwd=ROOT,
+                    env=given | env,
+                    capture_output=True,
+                    text=True,
+                    check=True,
+                )
+                return "run=true" in out.read_text(), ran.stdout
+
+        for name, event in (
+            ("film/action.yml", "pull_request"),
+            ("film/action.yml", "workflow_run"),
+            ("judge/action.yml", "pull_request"),
+            ("judge/action.yml", "pull_request_target"),
+        ):
+            with self.subTest(action=name, event=event):
+                self.assertTrue(decides(name, EVENT=event)[0])
+                self.assertFalse(decides(name, EVENT=event, KEY="")[0])
+        # Filming runs the PR's code, which has no place in a pull_request_target workflow.
+        for name, event in (
+            ("film/action.yml", "pull_request_target"),
+            ("film/action.yml", "push"),
+            ("judge/action.yml", "workflow_run"),
+        ):
+            with self.subTest(action=name, event=event):
+                self.assertFalse(decides(name, EVENT=event)[0])
+        ran, said = decides("film/action.yml", EVENT="workflow_run", PR_NUMBER="")
+        self.assertFalse(ran)
+        self.assertIn("pull-request", said)
+
     def test_script_paths_exist(self):
         for name, path in ACTIONS.items():
             runs = [s["run"] for s in steps(load(path)) if "run" in s]

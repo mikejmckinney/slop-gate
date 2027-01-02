@@ -1,7 +1,8 @@
 # Advisory model review of the images and audio a PR changes, and of the
 # documents its code can make false, as a composite action. It posts its own
 # comment and never fails on findings; it fails only when it cannot run. Call it
-# from a pull_request job after checking out the PR head with full history:
+# from a pull_request job after checking out the PR head with full history, or from
+# a pull_request_target job, whose workflow always comes from the default branch:
 #
 #   - uses: actions/checkout@<sha>
 #     with:
@@ -39,8 +40,8 @@ runs:
         HEAD_SHA: ${{ github.event.pull_request.head.sha }}
       run: |
         echo "SLOPGATE_DIR=$(cd "$ACTION_DIR/.." && pwd)" >> "$GITHUB_ENV"
-        if [ "$EVENT" != "pull_request" ]; then
-          echo "::warning::slop-judge skipped: it reviews pull_request events, and this run is '$EVENT'."
+        if [ "$EVENT" != "pull_request" ] && [ "$EVENT" != "pull_request_target" ]; then
+          echo "::warning::slop-judge skipped: it reviews pull_request and pull_request_target events, and this run is '$EVENT'."
           echo "run=false" >> "$GITHUB_OUTPUT"
           exit 0
         fi

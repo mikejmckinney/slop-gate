@@ -15,6 +15,10 @@
 #     with:
 #       dir: film
 #       openrouter-api-key: ${{ secrets.OPENROUTER_API_KEY }}
+#
+# That keeps the key from the PR's code. Somebody who may push a branch can still
+# change the workflow. The README has the same in two workflows, where the second
+# always comes from the default branch ("Keys that no branch can read").
 name: slop-film
 description: Advisory review of scenes filmed before and after a PR.
 author: mikejmckinney
@@ -31,6 +35,12 @@ inputs:
       names this run for its artifacts.
     required: false
     default: ""
+  pull-request:
+    description: >-
+      Number of the PR, for a `workflow_run` workflow, whose event has no PR of
+      its own. In a pull_request workflow the event has it.
+    required: false
+    default: ${{ github.event.pull_request.number }}
   openrouter-api-key:
     description: >-
       OpenRouter API key for the review model. Pass a repository secret.
@@ -48,11 +58,15 @@ runs:
         ACTION_DIR: ${{ github.action_path }}
         EVENT: ${{ github.event_name }}
         KEY: ${{ inputs.openrouter-api-key }}
+        PR_NUMBER: ${{ inputs.pull-request }}
       run: |
         echo "SLOPGATE_DIR=$(cd "$ACTION_DIR/.." && pwd)" >> "$GITHUB_ENV"
         run=true
-        if [ "$EVENT" != "pull_request" ]; then
-          echo "::warning::slop-film skipped: it reviews pull_request events, and this run is '$EVENT'."
+        if [ "$EVENT" != "pull_request" ] && [ "$EVENT" != "workflow_run" ]; then
+          echo "::warning::slop-film skipped: it reviews pull_request and workflow_run events, and this run is '$EVENT'."
+          run=false
+        elif [ -z "$PR_NUMBER" ]; then
+          echo "::warning::slop-film skipped: no PR to review. In a workflow_run workflow, give its number as pull-request."
           run=false
         elif [ -z "$KEY" ]; then
           echo "::warning::slop-film skipped: no openrouter-api-key (fork PRs never get the secret)."
@@ -78,21 +92,23 @@ runs:
         OPENROUTER_API_KEY: ${{ inputs.openrouter-api-key }}
         DIR: ${{ inputs.dir }}
         MEDIA_URL: ${{ inputs.media-url }}
-        RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-        TITLE: ${{ github.event.pull_request.title }}
-        BODY: ${{ github.event.pull_request.body }}
+        # The run that made the films, because its artifacts hold them.
+        RUN_URL: ${{ github.event.workflow_run.html_url || format('{0}/{1}/actions/runs/{2}', github.server_url, github.repository, github.run_id) }}
+        GH_TOKEN: ${{ github.token }}
+        REPO: ${{ github.repository }}
+        PR_NUMBER: ${{ inputs.pull-request }}
       run: |
-        printf '%s\n\n%s\n' "$TITLE" "$BODY" > "$RUNNER_TEMP/slop-film-brief.md"
+        gh api "repos/$REPO/pulls/$PR_NUMBER" --jq '.title + "\n\n" + (.body // "")' > "$RUNNER_TEMP/slop-film-brief.md"
         PYTHONPATH="$SLOPGATE_DIR" python -P -m slopgate film "$DIR" --media-url "$MEDIA_URL" --run-url "$RUN_URL" \
           --brief-file "$RUNNER_TEMP/slop-film-brief.md" --report-md "$RUNNER_TEMP/slop-film.md" > /dev/null
         cat "$RUNNER_TEMP/slop-film.md" >> "$GITHUB_STEP_SUMMARY"
 
     - name: Post review comment
-      if: steps.pre.outputs.run == 'true' && github.event.pull_request.head.repo.full_name == github.repository
+      if: steps.pre.outputs.run == 'true' && (github.event.pull_request.head.repo.full_name || github.event.workflow_run.head_repository.full_name) == github.repository
       shell: bash
       env:
         GH_TOKEN: ${{ github.token }}
-        PR_NUMBER: ${{ github.event.pull_request.number }}
+        PR_NUMBER: ${{ inputs.pull-request }}
         REPO: ${{ github.repository }}
         MARKER: "<!-- slop-film-report -->"
       run: '"$SLOPGATE_DIR/scripts/post-comment.sh" "$RUNNER_TEMP/slop-film.md"'
