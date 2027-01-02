@@ -654,9 +654,10 @@ concurrency:
   cancel-in-progress: true
 ```
 
-A second workflow starts when that one is done. It joins the same group, so
-asking again stops a report that is still being written, and an older film is
-never posted over a newer one:
+A second workflow starts when that one is done. It has no such group: GitHub
+doesn't promise to start one report before the next, so a late one could stop
+newer filming. `labels` settles it instead. A report whose label was put on again
+since its films were started posts nothing and leaves the label to the newer ones:
 
 ```yaml
 name: film-report
@@ -665,14 +666,11 @@ on:
     workflows: [film]
     types: [completed]
 permissions: {}
-# A run that reports nothing stays out of the group, or it would stop the filming.
-concurrency:
-  group: film-${{ github.event.workflow_run.pull_requests[0].number }}${{ github.event.workflow_run.conclusion != 'success' && format('-nothing-to-report-{0}', github.run_id) || '' }}
-  cancel-in-progress: true
 jobs:
   report:
+    # Another label ends `film` as `skipped`, and asking again as `cancelled`.
     if: >-
-      github.event.workflow_run.conclusion == 'success'
+      contains(fromJSON('["success", "failure"]'), github.event.workflow_run.conclusion)
       && github.event.workflow_run.head_repository.full_name == github.repository
     runs-on: ubuntu-24.04
     environment:
@@ -680,9 +678,10 @@ jobs:
       deployment: false
     permissions:
       actions: read # the other run's artifact
-      pull-requests: write
+      pull-requests: write # the comment, and when the label was put on
     steps:
-      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+      - if: github.event.workflow_run.conclusion == 'success'
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           name: film
           path: film
@@ -691,6 +690,7 @@ jobs:
       - uses: mikejmckinney/slop-gate/film@v1
         with:
           dir: film
+          labels: film
           pull-request: ${{ github.event.workflow_run.pull_requests[0].number }}
           openrouter-api-key: ${{ secrets.OPENROUTER_API_KEY }}
 ```

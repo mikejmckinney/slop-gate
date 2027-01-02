@@ -114,6 +114,7 @@ class ActionsTest(unittest.TestCase):
                 ).stdout.strip()
                 given |= {
                     "KEY": "key",
+                    "ENDED": "success",
                     "PR_NUMBER": "7",
                     "BASE_SHA": head,
                     "HEAD_SHA": head,
@@ -146,6 +147,9 @@ class ActionsTest(unittest.TestCase):
         ):
             with self.subTest(action=name, event=event):
                 self.assertFalse(decides(name, EVENT=event)[0])
+        ran, said = decides("film/action.yml", EVENT="workflow_run", ENDED="failure")
+        self.assertFalse(ran)
+        self.assertIn("nothing to review", said)
         ran, said = decides("film/action.yml", EVENT="workflow_run", PR_NUMBER="")
         self.assertFalse(ran)
         self.assertIn("pull-request", said)

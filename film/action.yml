@@ -41,6 +41,14 @@ inputs:
       its own. In a pull_request workflow the event has it.
     required: false
     default: ${{ github.event.pull_request.number }}
+  labels:
+    description: >-
+      Labels that ask for the films, separated by commas, for a `workflow_run`
+      workflow. They are taken off the PR, also after filming failed. When one
+      was put on again since the films were started, newer ones are on their way:
+      then this posts nothing and leaves the labels to them.
+    required: false
+    default: ""
   openrouter-api-key:
     description: >-
       OpenRouter API key for the review model. Pass a repository secret.
@@ -57,6 +65,7 @@ runs:
       env:
         ACTION_DIR: ${{ github.action_path }}
         EVENT: ${{ github.event_name }}
+        ENDED: ${{ github.event.workflow_run.conclusion }}
         KEY: ${{ inputs.openrouter-api-key }}
         PR_NUMBER: ${{ inputs.pull-request }}
       run: |
@@ -68,25 +77,46 @@ runs:
         elif [ -z "$PR_NUMBER" ]; then
           echo "::warning::slop-film skipped: no PR to review. In a workflow_run workflow, give its number as pull-request."
           run=false
+        elif [ "$EVENT" = "workflow_run" ] && [ "$ENDED" != "success" ]; then
+          echo "::notice::slop-film has nothing to review: the film run ended as '$ENDED'."
+          run=false
         elif [ -z "$KEY" ]; then
           echo "::warning::slop-film skipped: no openrouter-api-key (fork PRs never get the secret)."
           run=false
         fi
         echo "run=$run" >> "$GITHUB_OUTPUT"
 
-    - if: steps.pre.outputs.run == 'true'
+    # A report can start late, after newer films were asked for.
+    - name: Take the labels off, unless newer films were asked for
+      id: request
+      if: github.event_name == 'workflow_run' && inputs.pull-request != ''
+      shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+        REPO: ${{ github.repository }}
+        PR_NUMBER: ${{ inputs.pull-request }}
+        LABELS: ${{ inputs.labels }}
+        FILMED: ${{ github.event.workflow_run.created_at }}
+      run: |
+        newest="$("$SLOPGATE_DIR/scripts/newest-films.sh" --take-off)"
+        echo "newest=$newest" >> "$GITHUB_OUTPUT"
+        if [ "$newest" != true ]; then
+          echo "::notice::slop-film skipped: newer films were asked for after these were started."
+        fi
+
+    - if: steps.pre.outputs.run == 'true' && steps.request.outputs.newest != 'false'
       uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
       with:
         python-version: "3.13"
 
     # Without the key: only the review itself is given it.
     - name: Install Python packages
-      if: steps.pre.outputs.run == 'true'
+      if: steps.pre.outputs.run == 'true' && steps.request.outputs.newest != 'false'
       shell: bash
       run: python -P -m pip install --disable-pip-version-check --progress-bar off -r "$SLOPGATE_DIR/requirements.txt"
 
     - name: Review the scenes
-      if: steps.pre.outputs.run == 'true'
+      if: steps.pre.outputs.run == 'true' && steps.request.outputs.newest != 'false'
       shell: bash
       env:
         OPENROUTER_API_KEY: ${{ inputs.openrouter-api-key }}
@@ -105,12 +135,23 @@ runs:
           --brief-file "$RUNNER_TEMP/slop-film-brief.md" --report-md "$RUNNER_TEMP/slop-film.md" > /dev/null
         cat "$RUNNER_TEMP/slop-film.md" >> "$GITHUB_STEP_SUMMARY"
 
+    # Asked once more, because the review takes a minute.
     - name: Post review comment
-      if: steps.pre.outputs.run == 'true' && (github.event.pull_request.head.repo.full_name || github.event.workflow_run.head_repository.full_name) == github.repository
+      if: >-
+        steps.pre.outputs.run == 'true' && steps.request.outputs.newest != 'false'
+        && (github.event.pull_request.head.repo.full_name || github.event.workflow_run.head_repository.full_name) == github.repository
       shell: bash
       env:
         GH_TOKEN: ${{ github.token }}
-        PR_NUMBER: ${{ inputs.pull-request }}
         REPO: ${{ github.repository }}
+        PR_NUMBER: ${{ inputs.pull-request }}
+        LABELS: ${{ inputs.labels }}
+        FILMED: ${{ github.event.workflow_run.created_at }}
         MARKER: "<!-- slop-film-report -->"
-      run: '"$SLOPGATE_DIR/scripts/post-comment.sh" "$RUNNER_TEMP/slop-film.md"'
+      run: |
+        newest="$("$SLOPGATE_DIR/scripts/newest-films.sh")"
+        if [ "$newest" = true ]; then
+          "$SLOPGATE_DIR/scripts/post-comment.sh" "$RUNNER_TEMP/slop-film.md"
+        else
+          echo "::notice::slop-film posted nothing: newer films were asked for while it was writing."
+        fi
