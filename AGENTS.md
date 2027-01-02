@@ -17,7 +17,7 @@ owner says yes for that copy. The shared section of `AGENTS.md` is the
 exception: it is written as public text in a private repository, and the
 owner approved its copies here, updates included, on 2026-12-27.
 
-<!-- shared-instructions:start sha256=ec9af53a3b6ab326d9c4d769d53d445cd464c5a42341068ff5434038570ed23a
+<!-- shared-instructions:start sha256=c175905e7168f405b14f591e7cf0d8439b864555d609b5fc257dcfebaa9e6599
 Generated from agents/ in mikejmckinney/projects. Don't edit it here: change the source and sync. -->
 <!-- vale off -->
 
@@ -72,7 +72,11 @@ If you spot a significant out-of-scope improvement (correctness, security, relia
 ## Agent sessions and PRs
 
 - Link what you mention. Every file, issue, commit and PR named in a PR description, an issue or a comment is a link to it: a file as a link to that file at the commit under review (with `#L<line>` when a line is named), a commit as a link to the commit, an issue or PR by its number. A name in code formatting with no link is not enough.
-- Show it. Under "What a user can now do", put before and after screenshots of the change. Under "Walkthrough", put a WebP or MP4 of the walkthrough or its highlights. Take them during the walkthrough itself. Attach them through the owner's Chrome when it is connected (drop the files into a comment box, copy the addresses GitHub gives, clear the box without posting); otherwise put them in the public R2 bucket under `pr-<number>/` and say in the PR that they are there. A change with nothing to see (a refactor, a test-only change) says so in one line instead.
+- Show it. Under "What a user can now do", put before and after screenshots of the change. Under "Walkthrough", put a WebP or MP4 of the walkthrough or its highlights. Take them during the walkthrough itself. A change with nothing to see (a refactor, a test-only change) says so in one line instead. Embed the files, so they show in the page, by the first of these that works. Check for each PR, not once a session:
+  1. `gh pr create` or `gh pr edit` with `--attach`. It needs `gh` 2.99 or later, write access, the login of `gh auth login` or a classic token, and a connection that lets files through. The token that Actions gives a workflow is refused.
+  2. The session's own browser, if it has one that is signed in to GitHub. Drop the files into a comment box, copy the addresses GitHub gives, clear the box without posting.
+  3. The owner's Chrome, the same way. It needs his Mac online.
+  4. A reviewer. Put the files in the public R2 bucket under `pr-<number>/`, link to them in the PR, and ask in a comment there that mentions @mikemckinney3. Write the mention plainly, not as code: a comment without one doesn't wake them. Until the files are embedded, the PR says that they are links.
 - The main session keeps the PR subscriptions; its subagents can't receive PR events. When a PR event wakes it, act only on a blocking event: changes requested, a review comment that holds approval, a failed required check, or a merge conflict. Don't post a chat update for anything else; send one summary when the batch has merged or something needs me.
 - Subagents open the PR, wait for CI with a background command rather than polling, fix CI failures, report back, and stop. They don't wait for reviews, and none is started only to wait.
 - When a reviewer blocks a PR, resume the subagent that wrote it with SendMessage so it fixes the PR with its own context. If that subagent is gone, start a new one with the PR diff and the review.
