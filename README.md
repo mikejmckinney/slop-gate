@@ -60,7 +60,8 @@ download as its `action.yml`, at the ref in your `uses:` line:
 
 The gate and the review stop with an error that names the fix when the
 checkout lacks the PR's base or head commit, or has another commit checked
-out. On events other than `pull_request` they skip with a warning.
+out. On events other than `pull_request` they skip with a warning, except for the
+two that [keep a key from every branch](#keys-that-no-branch-can-read).
 
 ## See it work
 
@@ -589,6 +590,97 @@ the comment has the words only, and names the run whose artifacts hold the files
   nothing to say about three harmless changes. All of these were plain to see,
   so expect it to miss subtler ones. Three stills cost about 3 cents, and a film
   of five scenes where most changed about 10.
+
+## Keys that no branch can read
+
+A `pull_request` workflow comes from the PR, so anybody who may push a branch to
+the repository can change it and read its secrets. To keep the key from them, put
+it in an environment and call the reviews from workflows that GitHub always takes
+from the default branch:
+
+1. In the repository's settings, make an environment, for example `production`.
+   Under "Deployment branches and tags" choose "Selected branches and tags" and
+   add `main` alone. In a private repository that needs GitHub Pro, Team or
+   Enterprise.
+2. Add the key there, change the workflows as below and merge them.
+3. Delete the repository secret of the same name. Until then every branch can
+   still read that one.
+
+The image, audio and documentation review moves to a workflow of its own. It reads
+the PR's files and runs none of them, which is what makes this trigger safe here:
+
+```yaml
+name: slop-judge
+on:
+  pull_request_target:
+    types: [labeled, synchronize]
+permissions: {}
+jobs:
+  slop-judge:
+    if: >-
+      contains(github.event.pull_request.labels.*.name, 'slop-judge')
+      && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    environment:
+      name: production
+      deployment: false
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: mikejmckinney/slop-gate/judge@v1
+        with:
+          openrouter-api-key: ${{ secrets.OPENROUTER_API_KEY }}
+```
+
+Filming runs the PR's code, so it stays in a `pull_request` workflow without
+secrets. A second workflow starts when that one is done:
+
+```yaml
+name: film-report
+on:
+  workflow_run:
+    workflows: [film]
+    types: [completed]
+permissions: {}
+jobs:
+  report:
+    if: >-
+      github.event.workflow_run.conclusion == 'success'
+      && github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: ubuntu-24.04
+    environment:
+      name: production
+      deployment: false
+    permissions:
+      actions: read # the other run's artifact
+      pull-requests: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: film
+          path: film
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+      - uses: mikejmckinney/slop-gate/film@v1
+        with:
+          dir: film
+          pull-request: ${{ github.event.workflow_run.pull_requests[0].number }}
+          openrouter-api-key: ${{ secrets.OPENROUTER_API_KEY }}
+```
+
+What the first workflow hands over was made by the PR's code. Treat it as such:
+never run it, and check its type before you publish any of it.
+
+GitHub [blocks `pull_request_target`](https://github.blog/changelog/2026-11-02-pull_request_target-blocked-by-default-december-2)
+in public repositories unless a policy allows it, and lets a job of that event into an environment
+[by the rules for the default branch](https://github.blog/changelog/2025-11-07-actions-pull_request_target-and-environment-branch-protections-changes/).
 
 ## Listening review (advisory)
 
