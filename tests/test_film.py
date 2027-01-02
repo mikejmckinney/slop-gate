@@ -153,6 +153,20 @@ class FilmTest(unittest.TestCase):
         self.assertNotIn(run, film.report(self.run_film(self.reply()), "https://media.example", run))
         self.assertIn("No defects seen", text)
 
+    def test_report_names_the_commit_that_was_filmed(self):
+        outcome = self.run_film(self.reply())
+        self.assertIn(
+            "\n\nFilmed at `2c30f60`. 1 measured", film.report(outcome, commit="2c30f600952787dbd41f")
+        )
+        self.assertNotIn("Filmed at", film.report(outcome))
+
+    def test_a_list_that_is_a_link_is_refused(self):
+        listed = self.dir / film.MANIFEST
+        listed.rename(self.dir / "elsewhere.json")
+        listed.symlink_to(self.dir / "elsewhere.json")
+        with self.assertRaisesRegex(RuntimeError, "no scenes.json"):
+            self.run_film(self.reply())
+
     def test_model_text_cannot_add_html_or_notify_anybody(self):
         finding = {"still": 1, "kind": "other", "claim": "<img src=x> ask @somebody\n# now", "evidence": ""}
         text = film.report(self.run_film(self.reply([finding])))

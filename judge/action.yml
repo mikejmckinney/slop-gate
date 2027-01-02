@@ -78,15 +78,18 @@ runs:
       shell: bash
       run: '"$SLOPGATE_DIR/scripts/install-ffmpeg.sh"'
 
+    # The checkout is the PR's, so from here on nothing runs in it: Python starts in
+    # the runner's own folder and is told where the checkout is. `-P`, here and
+    # wherever these actions start it, keeps `python -m` from importing a `slopgate`
+    # package out of the working directory in place of this one.
     # Without the key: only the review itself is given it.
     - name: Install Python packages
       if: steps.pre.outputs.run == 'true'
       shell: bash
-      run: python -P -m pip install --disable-pip-version-check --progress-bar off -r "$SLOPGATE_DIR/requirements.txt"
+      run: |
+        cd "$RUNNER_TEMP"
+        python -P -m pip install --disable-pip-version-check --progress-bar off -r "$SLOPGATE_DIR/requirements.txt"
 
-    # `-P`, here and wherever these actions start Python: the working directory
-    # is the PR's checkout, and `python -m` would import a `slopgate` package a
-    # PR put there in place of this one, with the key in its environment.
     - name: Review changed images, audio and documents
       if: steps.pre.outputs.run == 'true'
       shell: bash
@@ -95,7 +98,8 @@ runs:
         BASE_SHA: ${{ github.event.pull_request.base.sha }}
         HEAD_SHA: ${{ github.event.pull_request.head.sha }}
       run: |
-        PYTHONPATH="$SLOPGATE_DIR" python -P -m slopgate judge --repo . --base "$BASE_SHA" --head "$HEAD_SHA" \
+        cd "$RUNNER_TEMP"
+        PYTHONPATH="$SLOPGATE_DIR" python -P -m slopgate judge --repo "$GITHUB_WORKSPACE" --base "$BASE_SHA" --head "$HEAD_SHA" \
           --report-md "$RUNNER_TEMP/slop-judge.md" > /dev/null
         cat "$RUNNER_TEMP/slop-judge.md" >> "$GITHUB_STEP_SUMMARY"
 

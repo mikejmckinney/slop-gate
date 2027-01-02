@@ -19,6 +19,7 @@ from pathlib import Path
 from PIL import Image, ImageChops
 
 from .judge import DEFAULT_EFFORT, _call, _extract_json, _short, encode_image
+from .paths import repo_file
 
 MANIFEST = "scenes.json"
 MARKER = "<!-- slop-film-report -->"
@@ -71,8 +72,8 @@ Reply with JSON only, no prose before or after:
 
 def load(folder: Path) -> list[dict]:
     """The scenes in `folder`, with every file they name checked to be a plain file in it."""
-    path = folder / MANIFEST
-    if not path.is_file():
+    path = repo_file(folder, MANIFEST)
+    if not path:
         raise RuntimeError(f"no {MANIFEST} in {folder}")
     scenes = json.loads(path.read_text(encoding="utf-8")).get("scenes")
     if not isinstance(scenes, list) or not scenes:
@@ -251,7 +252,7 @@ def _plain(text: str) -> str:
     return re.sub(r"@(?=\w)", "@\u200b", text)
 
 
-def report(outcome: dict, media_url: str = "", run_url: str = "") -> str:
+def report(outcome: dict, media_url: str = "", run_url: str = "", commit: str = "") -> str:
     base = media_url.rstrip("/")
 
     def show(label: str, name: str | None, width: int = 380) -> str:
@@ -268,7 +269,8 @@ def report(outcome: dict, media_url: str = "", run_url: str = "") -> str:
         MARKER,
         "## Film review (advisory)",
         "",
-        f"{len(measured)} measured, {len(found) + len(lost)} seen in the stills. "
+        (f"Filmed at `{commit[:7]}`. " if commit else "")
+        + f"{len(measured)} measured, {len(found) + len(lost)} seen in the stills. "
         "This never blocks the merge. Stills don't show motion, so somebody still has to watch the films.",
         "",
     ]
