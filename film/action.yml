@@ -94,12 +94,14 @@ runs:
         MEDIA_URL: ${{ inputs.media-url }}
         # The run that made the films, because its artifacts hold them.
         RUN_URL: ${{ github.event.workflow_run.html_url || format('{0}/{1}/actions/runs/{2}', github.server_url, github.repository, github.run_id) }}
+        # What was filmed. By the time of the report the PR can have newer commits.
+        COMMIT: ${{ github.event.workflow_run.head_sha || github.event.pull_request.head.sha }}
         GH_TOKEN: ${{ github.token }}
         REPO: ${{ github.repository }}
         PR_NUMBER: ${{ inputs.pull-request }}
       run: |
         gh api "repos/$REPO/pulls/$PR_NUMBER" --jq '.title + "\n\n" + (.body // "")' > "$RUNNER_TEMP/slop-film-brief.md"
-        PYTHONPATH="$SLOPGATE_DIR" python -P -m slopgate film "$DIR" --media-url "$MEDIA_URL" --run-url "$RUN_URL" \
+        PYTHONPATH="$SLOPGATE_DIR" python -P -m slopgate film "$DIR" --media-url "$MEDIA_URL" --run-url "$RUN_URL" --commit "$COMMIT" \
           --brief-file "$RUNNER_TEMP/slop-film-brief.md" --report-md "$RUNNER_TEMP/slop-film.md" > /dev/null
         cat "$RUNNER_TEMP/slop-film.md" >> "$GITHUB_STEP_SUMMARY"
 

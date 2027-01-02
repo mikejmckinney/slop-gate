@@ -560,7 +560,7 @@ code never runs beside the key:
     permissions:
       pull-requests: write
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           name: film
           path: film
@@ -629,7 +629,7 @@ jobs:
       contents: read
       pull-requests: write
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.event.pull_request.head.sha }}
           fetch-depth: 0
@@ -640,7 +640,23 @@ jobs:
 ```
 
 Filming runs the PR's code, so it stays in a `pull_request` workflow without
-secrets. A second workflow starts when that one is done:
+secrets. Give it a concurrency group per PR, here with a label `film` that asks
+for it:
+
+```yaml
+name: film
+on:
+  pull_request:
+    types: [labeled]
+permissions: {}
+concurrency:
+  group: film-${{ github.event.pull_request.number }}${{ github.event.label.name != 'film' && format('-other-label-{0}', github.run_id) || '' }}
+  cancel-in-progress: true
+```
+
+A second workflow starts when that one is done. It joins the same group, so
+asking again stops a report that is still being written, and an older film is
+never posted over a newer one:
 
 ```yaml
 name: film-report
@@ -649,6 +665,10 @@ on:
     workflows: [film]
     types: [completed]
 permissions: {}
+# A run that reports nothing stays out of the group, or it would stop the filming.
+concurrency:
+  group: film-${{ github.event.workflow_run.pull_requests[0].number }}${{ github.event.workflow_run.conclusion != 'success' && format('-nothing-to-report-{0}', github.run_id) || '' }}
+  cancel-in-progress: true
 jobs:
   report:
     if: >-
@@ -662,7 +682,7 @@ jobs:
       actions: read # the other run's artifact
       pull-requests: write
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           name: film
           path: film

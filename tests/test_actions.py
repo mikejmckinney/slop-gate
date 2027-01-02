@@ -150,6 +150,13 @@ class ActionsTest(unittest.TestCase):
         self.assertFalse(ran)
         self.assertIn("pull-request", said)
 
+    def test_judge_runs_nothing_in_the_checkout(self):
+        pythons = [s for s in steps(load(ACTIONS["judge/action.yml"])) if "python " in s.get("run", "")]
+        self.assertEqual(len(pythons), 2)
+        for step in pythons:
+            self.assertTrue(step["run"].startswith('cd "$RUNNER_TEMP"\n'), step["name"])
+        self.assertIn('--repo "$GITHUB_WORKSPACE"', pythons[1]["run"])
+
     def test_script_paths_exist(self):
         for name, path in ACTIONS.items():
             runs = [s["run"] for s in steps(load(path)) if "run" in s]
